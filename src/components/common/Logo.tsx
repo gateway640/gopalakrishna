@@ -87,24 +87,28 @@ export const Logo: React.FC<LogoProps> = ({
       {/* Brand Typography */}
       <div className="flex flex-col text-left">
         <span
-          className={`font-brand-display text-base sm:text-lg font-bold tracking-tight leading-none ${
-            isDark ? 'text-white' : 'text-[#FAF8F5]'
+          className={`font-brand-display text-sm sm:text-base font-bold tracking-tight leading-none ${
+            isDark ? 'text-white' : 'text-[#0F2D24]'
           }`}
-          style={{ letterSpacing: '0.02em' }}
+          style={{ letterSpacing: '0.03em' }}
         >
           SRI GOPALA KRISHNA
         </span>
         <div className="flex items-center gap-1.5 mt-0.5">
           <span
-            className="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-[#C49746]"
+            className="text-[9px] sm:text-[11px] font-bold tracking-widest uppercase text-[#B86B45]"
             style={{ letterSpacing: '0.12em' }}
           >
             Nursery
           </span>
           {showSubtitle && (
             <>
-              <span className="text-[10px] text-emerald-400/60">·</span>
-              <span className="text-[9px] sm:text-[10px] font-medium tracking-wider text-stone-300 uppercase">
+              <span className={isDark ? 'text-emerald-400/60 text-[9px]' : 'text-stone-400 text-[9px]'}>·</span>
+              <span
+                className={`text-[8.5px] sm:text-[9.5px] font-medium tracking-wider uppercase ${
+                  isDark ? 'text-stone-300' : 'text-[#536259]'
+                }`}
+              >
                 Kadiyam Plants
               </span>
             </>

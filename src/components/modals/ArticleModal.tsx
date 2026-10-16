@@ -64,9 +64,14 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({ post, onClose }) => 
           </div>
 
           {/* Full Narrative Content */}
-          <div className="space-y-4 text-sm text-stone-700 leading-relaxed font-light">
-            {post.content.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
+          <div className="space-y-6 text-sm text-stone-700 leading-relaxed font-light">
+            {post.sections?.map((sec, idx) => (
+              <div key={idx} className="space-y-2">
+                <h4 className="font-serif-editorial text-lg font-bold text-[#163828]">{sec.heading}</h4>
+                {sec.body.map((p, pIdx) => (
+                  <p key={pIdx}>{p}</p>
+                ))}
+              </div>
             ))}
           </div>
 

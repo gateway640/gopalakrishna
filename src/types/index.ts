@@ -19,11 +19,15 @@ export interface PlantItem {
 export interface PlantCategory {
   id: string;
   name: string;
+  slug: string;
   shortDesc: string;
   longDesc: string;
   varietyCount: string;
   image: string;
   popularVarieties: string[];
+  commercialApplications: string[];
+  packagingMethod: string;
+  soilSuitability: string;
 }
 
 export interface ServiceItem {
@@ -36,6 +40,11 @@ export interface ServiceItem {
   ctaText: string;
 }
 
+export interface BlogArticleSection {
+  heading: string;
+  body: string[];
+}
+
 export interface BlogPost {
   id: string;
   title: string;
@@ -43,10 +52,14 @@ export interface BlogPost {
   category: string;
   readTime: string;
   publishedDate: string;
+  author: string;
   excerpt: string;
-  content: string[];
-  image: string;
+  toc: string[];
   keyTakeaways: string[];
+  sections: BlogArticleSection[];
+  image: string;
+  targetKeyword: string;
+  faqs?: { q: string; a: string }[];
 }
 
 export interface Testimonial {
@@ -74,4 +87,46 @@ export interface StateSupplyInfo {
   transitDays: string;
   popularSupplies: string[];
   minimumBulkLot: string;
+}
+
+export interface CityLocationData {
+  city: string;
+  state: string;
+  zone: string;
+  slug: string;
+  path: string;
+  title: string;
+  metaDesc: string;
+  heroH1: string;
+  heroSub: string;
+  localClimateAdvice: string;
+  topSpeciesRecommended: {
+    categoryName: string;
+    varieties: string[];
+    whySuitable: string;
+  }[];
+  localBuyerSegments: string[];
+  transitTime: string;
+  logisticsRoute: string;
+  localFaqs: { question: string; answer: string }[];
+}
+
+export interface IndustryBuyerData {
+  id: string;
+  title: string;
+  slug: string;
+  path: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  overview: string;
+  keyProcurementRequirements: string[];
+  recommendedCategories: string[];
+  caseStudyExample: {
+    scenario: string;
+    speciesSupplied: string[];
+    logisticsHandling: string;
+    result: string;
+  };
+  procurementChecklist: string[];
+  faqs: { question: string; answer: string }[];
 }

@@ -1,0 +1,248 @@
+import React from 'react';
+import { SeoHead } from '../components/common/SeoHead';
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
+import { BlogPost } from '../types';
+import { SafeImage } from '../components/common/SafeImage';
+import { NURSERY_CONTACT, PLANT_CATEGORIES } from '../data/nurseryData';
+import { BookOpen, Clock, Calendar, CheckCircle2, ShoppingBag, MessageCircle, ArrowRight, User } from 'lucide-react';
+import { Link } from '../context/RouterContext';
+
+interface BlogDetailPageProps {
+  post: BlogPost;
+  onOpenQuoteModal: (topic?: string) => void;
+}
+
+export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuoteModal }) => {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.excerpt,
+    image: post.image,
+    datePublished: post.publishedDate,
+    dateModified: post.publishedDate,
+    author: {
+      '@type': 'Organization',
+      name: 'Sri Gopala Krishna Nursery Editorial Desk',
+    },
+    publisher: {
+      '@type': 'GardenStore',
+      name: 'Sri Gopala Krishna Nursery (Kadiyam Plants Nursery)',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://kadiyamplantsnursery.com/logo.png',
+      },
+    },
+    mainEntityOfPage: `https://kadiyamplantsnursery.com/blog/${post.slug}/`,
+  };
+
+  return (
+    <div className="bg-[#FAF8F5]">
+      <SeoHead
+        title={`${post.title} | Kadiyam Nursery Blog`}
+        description={post.excerpt.slice(0, 155)}
+        canonicalPath={`/blog/${post.slug}/`}
+        ogType="article"
+        jsonLd={schema}
+      />
+
+      <Breadcrumbs
+        items={[
+          { label: 'Resources & Blog', href: '/blog/' },
+          { label: post.title },
+        ]}
+      />
+
+      {/* Article Header */}
+      <header className="py-12 lg:py-16 bg-[#173F32] text-white">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-left">
+          <div className="flex items-center gap-2 text-xs text-[#B86B45] font-semibold uppercase tracking-wider mb-3">
+            <span>{post.category}</span>
+            <span className="text-stone-400">·</span>
+            <span>{post.readTime}</span>
+          </div>
+
+          <h1 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F7F5EE] leading-tight text-balance">
+            {post.title}
+          </h1>
+
+          <div className="mt-5 flex items-center gap-4 text-xs text-stone-300">
+            <span className="flex items-center gap-1.5">
+              <User className="w-3.5 h-3.5 text-[#B86B45]" />
+              <span>{post.author}</span>
+            </span>
+            <span>·</span>
+            <span className="flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-[#B86B45]" />
+              <span>Published: {post.publishedDate}</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content Layout */}
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          {/* Article Body (8 cols) */}
+          <article className="lg:col-span-8 space-y-8">
+            {/* Lead Image */}
+            <div className="rounded-2xl overflow-hidden aspect-[16/10] border border-[#E1E5DC] shadow-sm">
+              <SafeImage
+                src={post.image}
+                alt={post.title}
+                aspectRatio="aspect-[16/10]"
+                categoryTag={post.category}
+                priority={true}
+              />
+            </div>
+
+            {/* Introduction / Excerpt */}
+            <div className="text-base sm:text-lg text-[#242923] font-normal leading-relaxed border-l-4 border-[#356B4B] pl-4 italic">
+              {post.excerpt}
+            </div>
+
+            {/* Table of Contents */}
+            {post.toc && post.toc.length > 0 && (
+              <div className="p-6 bg-[#F7F5EE] rounded-xl border border-[#E1E5DC] space-y-3">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#173F32] flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#B86B45]" />
+                  <span>Table of Contents</span>
+                </div>
+                <ul className="space-y-1.5 text-xs text-[#60685F]">
+                  {post.toc.map((t, i) => (
+                    <li key={i} className="hover:text-[#173F32]">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Key Takeaways Box */}
+            <div className="p-6 bg-[#DCE6D8]/40 rounded-xl border border-[#DCE6D8]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#173F32] mb-3 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#356B4B]" />
+                <span>Key Horticultural Takeaways</span>
+              </div>
+              <ul className="space-y-2 text-xs sm:text-sm text-[#242923]">
+                {post.keyTakeaways.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="text-[#356B4B] font-bold">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Body Sections */}
+            <div className="space-y-8 text-sm sm:text-base text-[#60685F] leading-relaxed">
+              {post.sections.map((sec, idx) => (
+                <div key={idx} className="space-y-3">
+                  <h2 className="font-serif-editorial text-2xl font-bold text-[#173F32] pt-3">
+                    {sec.heading}
+                  </h2>
+                  {sec.body.map((p, pIdx) => (
+                    <p key={pIdx}>{p}</p>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            {/* Contextual FAQs if present */}
+            {post.faqs && post.faqs.length > 0 && (
+              <div className="mt-10 pt-8 border-t border-[#E1E5DC] space-y-4">
+                <h3 className="font-serif-editorial text-2xl font-bold text-[#173F32]">
+                  Frequently Asked Questions
+                </h3>
+                {post.faqs.map((faq, fIdx) => (
+                  <div key={fIdx} className="p-5 bg-white rounded-xl border border-[#E1E5DC]">
+                    <h4 className="font-serif-editorial text-base font-bold text-[#173F32]">
+                      {faq.q}
+                    </h4>
+                    <p className="mt-1.5 text-xs sm:text-sm text-[#60685F] leading-relaxed">
+                      {faq.a}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* In-Article Conversion Banner */}
+            <div className="mt-12 p-8 rounded-2xl bg-[#173F32] text-white flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div>
+                <h3 className="font-serif-editorial text-xl font-bold text-white">
+                  Have a Project Requirement for this Category?
+                </h3>
+                <p className="text-xs text-stone-200 mt-1 max-w-md">
+                  Discuss live nursery stock, container sizes, and truckload rates directly with our Kadiyam horticulturists.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-2.5 shrink-0 w-full sm:w-auto">
+                <button
+                  onClick={() => onOpenQuoteModal(post.title)}
+                  className="btn-primary bg-[#B86B45] hover:bg-[#9E5734] border border-[#d6855b]/40 text-white text-xs py-2.5 px-5"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>Request Quote</span>
+                </button>
+                <a
+                  href={`https://wa.me/919866594908?text=Hello%20Sri%20Gopala%20Krishna%20Nursery,%20I%20am%20reading%20"${encodeURIComponent(post.title)}"%20and%20would%20like%20to%20discuss%20plant%20supply.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-whatsapp text-xs py-2.5 px-4"
+                >
+                  <MessageCircle className="w-4 h-4 fill-current" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          {/* Sidebar (4 cols) */}
+          <aside className="lg:col-span-4 space-y-6">
+            {/* Quick Sourcing Action Box */}
+            <div className="bg-white rounded-xl p-6 border border-[#E1E5DC] shadow-sm space-y-4">
+              <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">
+                Wholesale Sourcing Desk
+              </h3>
+              <p className="text-xs text-[#60685F] leading-relaxed">
+                Sri Gopala Krishna Nursery supplies project-scale botanical stock direct from Kadiyam, Andhra Pradesh to all Indian states.
+              </p>
+
+              <div className="space-y-2 text-xs text-[#242923] pt-2 border-t border-[#E1E5DC]">
+                <div>📞 <strong>Phone:</strong> +91 9866594908</div>
+                <div>💬 <strong>WhatsApp:</strong> Instant BOQ review</div>
+                <div>📍 <strong>Location:</strong> Kadiyam, East Godavari, AP</div>
+              </div>
+
+              <button
+                onClick={() => onOpenQuoteModal(post.title)}
+                className="btn-primary w-full bg-[#173F32] hover:bg-[#123328] text-white text-xs py-3"
+              >
+                <span>Request Bulk Quotation</span>
+              </button>
+            </div>
+
+            {/* Quick Links to Core Categories */}
+            <div className="bg-[#F7F5EE] rounded-xl p-6 border border-[#E1E5DC] space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#173F32]">
+                Explore Plant Categories
+              </div>
+              <ul className="space-y-2 text-xs text-[#60685F]">
+                {PLANT_CATEGORIES.slice(0, 6).map((c) => (
+                  <li key={c.id}>
+                    <Link href={`/${c.slug}/`} className="hover:text-[#173F32] flex items-center justify-between">
+                      <span>{c.name}</span>
+                      <ArrowRight className="w-3 h-3 text-[#B86B45]" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+};

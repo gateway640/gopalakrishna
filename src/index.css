@@ -1,14 +1,36 @@
 @import "tailwindcss";
 
+:root {
+  --color-forest: #0F2D24;
+  --color-forest-dark: #081B15;
+  --color-forest-mid: #163E32;
+  --color-botanical: #2A5C45;
+  --color-ivory: #FAF8F5;
+  --color-ivory-warm: #F4EFE6;
+  --color-white: #FFFFFF;
+  --color-sage: #E2ECE5;
+  --color-sage-dark: #C9DCCE;
+  --color-terracotta: #B86B45;
+  --color-gold: #C49746;
+  --color-charcoal: #14201A;
+  --color-muted-text: #536259;
+  --color-border: #E5E9E2;
+}
+
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #1A2421;
-    background-color: #FAF8F5;
+    color: var(--color-charcoal);
+    background-color: var(--color-ivory);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-display {
     font-family: 'Playfair Display', Georgia, serif;
+    color: var(--color-forest);
     text-wrap: balance;
   }
 }
@@ -25,40 +47,190 @@
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Custom subtle botanical grain and scrim overlays */
-.bg-botanical-dark {
-  background-color: #163828;
+/* Glassmorphism Capsule Navbar */
+.glass-nav-capsule {
+  background: rgba(253, 251, 247, 0.84);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 10px 32px -4px rgba(15, 45, 36, 0.08), 0 2px 8px -2px rgba(15, 45, 36, 0.04);
+  border-radius: 9999px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.bg-botanical-forest {
-  background-color: #1A402E;
+.glass-nav-capsule-scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(226, 236, 229, 0.9);
+  box-shadow: 0 14px 40px -6px rgba(15, 45, 36, 0.12), 0 2px 10px -2px rgba(15, 45, 36, 0.06);
 }
 
-.bg-botanical-deep {
-  background-color: #0E241A;
+/* Glass Dropdown Mega Menu */
+.glass-mega-menu {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(226, 236, 229, 0.9);
+  box-shadow: 0 24px 60px -12px rgba(15, 45, 36, 0.16), 0 8px 24px -4px rgba(15, 45, 36, 0.08);
+  border-radius: 20px;
 }
 
-.bg-botanical-sand {
-  background-color: #F4F0EA;
+/* Botanical Surface Utility Classes */
+.bg-forest {
+  background-color: #0F2D24;
 }
 
-.bg-botanical-ivory {
+.bg-forest-dark {
+  background-color: #081B15;
+}
+
+.bg-botanical {
+  background-color: #2A5C45;
+}
+
+.bg-ivory {
   background-color: #FAF8F5;
+}
+
+.bg-ivory-warm {
+  background-color: #F4EFE6;
+}
+
+.bg-sage {
+  background-color: #E2ECE5;
+}
+
+.bg-sand {
+  background-color: #EFECE3;
+}
+
+.text-forest {
+  color: #0F2D24;
+}
+
+.text-botanical {
+  color: #2A5C45;
+}
+
+.text-charcoal {
+  color: #14201A;
+}
+
+.text-muted-green {
+  color: #536259;
+}
+
+.text-terracotta {
+  color: #B86B45;
+}
+
+.text-gold {
+  color: #C49746;
+}
+
+.border-subtle {
+  border-color: #E5E9E2;
+}
+
+/* Button Design System */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #0F2D24;
+  color: #FFFFFF;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(15, 45, 36, 0.15);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.btn-primary:hover {
+  background-color: #184236;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(15, 45, 36, 0.22);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+.btn-primary:focus-visible {
+  outline: 2px solid #2A5C45;
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #FAF8F5;
+  color: #0F2D24;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(15, 45, 36, 0.3);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background-color: #FFFFFF;
+  border-color: #0F2D24;
+  color: #0F2D24;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(15, 45, 36, 0.08);
+}
+.btn-secondary:focus-visible {
+  outline: 2px solid #2A5C45;
+  outline-offset: 2px;
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #25D366;
+  color: #082A15;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 10px rgba(37, 211, 102, 0.28);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.btn-whatsapp:hover {
+  background-color: #20bd5a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
 }
 
 /* Custom smooth scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F4F0EA;
+  background: #FAF8F5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1d5337;
+  background: #2A5C45;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #163828;
+  background: #0F2D24;
 }
 

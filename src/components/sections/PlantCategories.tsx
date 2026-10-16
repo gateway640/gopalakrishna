@@ -2,87 +2,87 @@ import React from 'react';
 import { PLANT_CATEGORIES } from '../../data/nurseryData';
 import { SafeImage } from '../common/SafeImage';
 import { ArrowRight, Leaf } from 'lucide-react';
+import { Link } from '../../context/RouterContext';
 
-interface PlantCategoriesProps {
-  onSelectCategory: (categoryId: string) => void;
-}
-
-export const PlantCategories: React.FC<PlantCategoriesProps> = ({ onSelectCategory }) => {
+export const PlantCategories: React.FC = () => {
   return (
-    <section id="categories" className="py-20 lg:py-28 bg-[#FAF8F5] text-[#1A2421]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="categories" className="py-16 lg:py-24 bg-white border-b border-[#E1E5DC]">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1d5337] mb-3">
-            <Leaf className="w-3.5 h-3.5 text-[#C49746]" />
-            <span>NURSERY SPECIES & CULTIVARS</span>
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#356B4B] mb-2">
+            <Leaf className="w-3.5 h-3.5 text-[#B86B45]" />
+            <span>COMMERCIAL CATALOGUE</span>
           </div>
-          <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#163828] text-balance">
-            Explore Our Plant Collection
+          <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#173F32]">
+            Explore Our Wholesale Plant Collection
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-stone-600 font-light leading-relaxed text-balance">
-            From fruit-bearing varieties to landscape-ready ornamentals, discover plants cultivated for gardens, farms, resorts and large-scale projects across India.
+          <p className="mt-3 text-base text-[#60685F] font-normal leading-relaxed">
+            Cultivated across acres in Kadiyam’s Godavari delta, our plant collection encompasses 500+ commercial varieties propagated for high vigor, genetic uniformity, and resilience across Indian climates.
           </p>
         </div>
 
-        {/* Categories Asymmetric Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {PLANT_CATEGORIES.map((cat, idx) => {
-            // Give subtle asymmetric prominence to top categories
-            const isLarge = idx === 0 || idx === 1;
-
-            return (
-              <div
-                key={cat.id}
-                onClick={() => onSelectCategory(cat.id)}
-                className={`group cursor-pointer rounded-2xl overflow-hidden bg-white border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between transform hover:-translate-y-1 ${
-                  isLarge ? 'sm:col-span-2 lg:col-span-2' : 'col-span-1'
-                }`}
-              >
-                {/* Image Container with Zoom */}
-                <div className="relative overflow-hidden">
-                  <SafeImage
-                    src={cat.image}
-                    alt={`${cat.name} cultivated at Sri Gopala Krishna Nursery Kadiyam`}
-                    aspectRatio={isLarge ? 'aspect-[16/9]' : 'aspect-[4/3]'}
-                    categoryTag={cat.name}
-                    className="transform transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  {/* Subtle Corner Badge */}
-                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#163828]/85 backdrop-blur-sm text-[11px] font-medium text-stone-200 border border-emerald-800/40">
-                    {cat.varietyCount}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-serif-editorial text-xl font-bold text-[#163828] group-hover:text-[#1d5337] transition-colors">
-                      {cat.name}
-                    </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed font-light line-clamp-2">
-                      {cat.shortDesc}
-                    </p>
-
-                    {/* Popular Varieties Subtext */}
-                    <div className="mt-4 pt-3 border-t border-stone-100 flex flex-wrap gap-1.5 text-[11px] text-stone-500">
-                      {cat.popularVarieties.slice(0, 3).map((v, i) => (
-                        <span key={i} className="after:content-['·'] last:after:content-none after:ml-1">
-                          {v}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Interactive Action Link */}
-                  <div className="mt-5 pt-3 flex items-center justify-between text-xs font-semibold text-[#1d5337] group-hover:text-[#163828]">
-                    <span>View Varieties & Specs</span>
-                    <ArrowRight className="w-4 h-4 transform transition-transform duration-300 group-hover:translate-x-1 text-[#C49746]" />
-                  </div>
+        {/* Categories Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {PLANT_CATEGORIES.map((cat) => (
+            <div
+              key={cat.id}
+              className="group bg-[#FAF8F5] rounded-xl overflow-hidden border border-[#E1E5DC] shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+            >
+              <div className="relative overflow-hidden aspect-[16/10]">
+                <SafeImage
+                  src={cat.image}
+                  alt={`${cat.name} wholesale supply from Kadiyam`}
+                  aspectRatio="aspect-[16/10]"
+                  categoryTag={cat.name}
+                  className="group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[#173F32]/85 text-white text-[11px] font-medium backdrop-blur-sm">
+                  {cat.varietyCount}
                 </div>
               </div>
-            );
-          })}
+
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-serif-editorial text-lg font-bold text-[#173F32] group-hover:text-[#356B4B] transition-colors">
+                    {cat.name}
+                  </h3>
+                  <p className="mt-2 text-xs text-[#60685F] leading-relaxed line-clamp-2">
+                    {cat.shortDesc}
+                  </p>
+
+                  <div className="mt-3 pt-2 border-t border-[#E1E5DC] flex flex-wrap gap-1 text-[11px] text-stone-500">
+                    {cat.popularVarieties.slice(0, 3).map((v, i) => (
+                      <span key={i} className="after:content-['·'] last:after:content-none after:ml-1">
+                        {v}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 pt-3 border-t border-[#E1E5DC]">
+                  <Link
+                    href={`/${cat.slug}/`}
+                    className="inline-flex items-center justify-between w-full text-xs font-semibold text-[#173F32] group-hover:text-[#356B4B]"
+                  >
+                    <span>View Wholesale Catalog</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#B86B45]" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Directory Link */}
+        <div className="mt-12 text-center">
+          <Link
+            href="/plant-categories/"
+            className="btn-secondary"
+          >
+            <span>Browse Complete Plant Categories Directory</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>
