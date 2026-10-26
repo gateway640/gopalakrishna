@@ -1,22 +1,30 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { MapPin, Sparkles } from 'lucide-react';
 import { NURSERY_CONTACT } from '../../data/nurseryData';
+import { motion, useScroll, useTransform } from 'motion/react';
 
 export const CinematicBreak: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
+
   return (
-    <section className="relative py-28 lg:py-36 bg-[#0E241A] text-white overflow-hidden">
+    <section ref={sectionRef} className="relative py-28 lg:py-36 bg-[#06140F] text-white overflow-hidden">
       {/* Background Image with Cinematic Scrim */}
-      <div className="absolute inset-0 z-0">
+      <motion.div style={{ y: bgY }} className="absolute inset-0 z-0 scale-110 overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=2000&q=85"
           alt="Sri Gopala Krishna Nursery lush palm groves in Kadiyam"
-          className="w-full h-full object-cover object-center transform scale-105"
+          className="w-full h-full object-cover object-center"
           referrerPolicy="no-referrer"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0E241A]/95 via-[#163828]/85 to-[#0E241A]/95" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06140F]/95 via-[#163828]/85 to-[#06140F]/95" />
         <div className="absolute inset-0 bg-[radial-gradient(#C49746_1px,transparent_1px)] [background-size:32px_32px] opacity-10" />
-      </div>
+      </motion.div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-[#C49746]/40 text-xs text-[#C49746] mb-6">

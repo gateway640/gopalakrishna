@@ -22,7 +22,7 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
       />
 
       {/* Hero Header */}
-      <section className="py-14 lg:py-20 bg-[#173F32] text-white text-center">
+      <section className="py-14 lg:py-20 bg-[#06140F] text-white text-center">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#B86B45] text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -53,10 +53,10 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="p-7 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC] space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-[#DCE6D8] flex items-center justify-center text-[#173F32] font-bold">
+              <div className="w-10 h-10 rounded-lg bg-[#E2ECE5] flex items-center justify-center text-[#081B15] font-bold">
                 01
               </div>
-              <h3 className="font-serif-editorial text-xl font-bold text-[#173F32]">
+              <h3 className="font-serif-editorial text-xl font-bold text-[#081B15]">
                 Mass Propagation Scale
               </h3>
               <p className="text-xs sm:text-sm text-[#60685F] leading-relaxed">
@@ -65,10 +65,10 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
             </div>
 
             <div className="p-7 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC] space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-[#DCE6D8] flex items-center justify-center text-[#173F32] font-bold">
+              <div className="w-10 h-10 rounded-lg bg-[#E2ECE5] flex items-center justify-center text-[#081B15] font-bold">
                 02
               </div>
-              <h3 className="font-serif-editorial text-xl font-bold text-[#173F32]">
+              <h3 className="font-serif-editorial text-xl font-bold text-[#081B15]">
                 Zero Middlemen Pricing
               </h3>
               <p className="text-xs sm:text-sm text-[#60685F] leading-relaxed">
@@ -77,10 +77,10 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
             </div>
 
             <div className="p-7 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC] space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-[#DCE6D8] flex items-center justify-center text-[#173F32] font-bold">
+              <div className="w-10 h-10 rounded-lg bg-[#E2ECE5] flex items-center justify-center text-[#081B15] font-bold">
                 03
               </div>
-              <h3 className="font-serif-editorial text-xl font-bold text-[#173F32]">
+              <h3 className="font-serif-editorial text-xl font-bold text-[#081B15]">
                 Highway Freight Network
               </h3>
               <p className="text-xs sm:text-sm text-[#60685F] leading-relaxed">
@@ -95,7 +95,7 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
       <section className="py-16 bg-[#F7F5EE] border-b border-[#E1E5DC]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#173F32]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15]">
               Specialized Supply Frameworks by Industry
             </h2>
           </div>
@@ -104,11 +104,11 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
             {BUYER_INDUSTRIES.map((ind) => (
               <div key={ind.id} className="p-6 bg-white rounded-xl border border-[#E1E5DC] flex flex-col justify-between">
                 <div>
-                  <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">{ind.title}</h3>
+                  <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">{ind.title}</h3>
                   <p className="mt-2 text-xs text-[#60685F] line-clamp-2">{ind.heroSubtitle}</p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-[#E1E5DC]">
-                  <Link href={ind.path} className="text-xs font-semibold text-[#356B4B] hover:text-[#173F32] flex items-center justify-between">
+                  <Link href={ind.path} className="text-xs font-semibold text-[#1E4E3B] hover:text-[#081B15] flex items-center justify-between">
                     <span>View Sourcing Specs</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>

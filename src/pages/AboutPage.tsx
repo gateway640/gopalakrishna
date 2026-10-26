@@ -18,7 +18,7 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
       <Breadcrumbs items={[{ label: 'About Us' }]} />
 
       {/* Hero Header */}
-      <section className="py-14 lg:py-20 bg-[#173F32] text-white text-center">
+      <section className="py-14 lg:py-20 bg-[#06140F] text-white text-center">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#B86B45] text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
             <Award className="w-3.5 h-3.5" />
@@ -47,10 +47,10 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
             </div>
 
             <div className="lg:col-span-6 space-y-4 text-sm sm:text-base text-[#60685F] leading-relaxed">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#356B4B]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#1E4E3B]">
                 HERITAGE & LOCATION
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#173F32]">
+              <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#081B15]">
                 Plants Grown with Experience, Supplied with Confidence
               </h2>
               <p>
@@ -71,31 +71,31 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
       <section className="py-16 bg-[#F7F5EE] border-b border-[#E1E5DC]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#173F32]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15]">
               Our Nursery Principles
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-7 bg-white rounded-xl border border-[#E1E5DC] space-y-3">
-              <Sprout className="w-8 h-8 text-[#356B4B]" />
-              <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">Root Health Over Cosmetic Height</h3>
+              <Sprout className="w-8 h-8 text-[#1E4E3B]" />
+              <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">Root Health Over Cosmetic Height</h3>
               <p className="text-xs text-[#60685F] leading-relaxed">
                 We cultivate plants in deep field containers and fertile alluvial mixes that promote fibrous feeder roots, ensuring rapid site establishment rather than fragile top growth.
               </p>
             </div>
 
             <div className="p-7 bg-white rounded-xl border border-[#E1E5DC] space-y-3">
-              <ShieldCheck className="w-8 h-8 text-[#356B4B]" />
-              <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">Authentic Botanical Strains</h3>
+              <ShieldCheck className="w-8 h-8 text-[#1E4E3B]" />
+              <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">Authentic Botanical Strains</h3>
               <p className="text-xs text-[#60685F] leading-relaxed">
                 We propagate directly from certified mother blocks to ensure true-to-type fruit yields, exact flower colors, and predictable tree growth habits.
               </p>
             </div>
 
             <div className="p-7 bg-white rounded-xl border border-[#E1E5DC] space-y-3">
-              <Truck className="w-8 h-8 text-[#356B4B]" />
-              <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">Safe Highway Logistics</h3>
+              <Truck className="w-8 h-8 text-[#1E4E3B]" />
+              <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">Safe Highway Logistics</h3>
               <p className="text-xs text-[#60685F] leading-relaxed">
                 We treat live plants as delicate cargo. From burlap root wraps to ventilated multi-tier trucks, we protect plants from wind scorch and moisture dehydration.
               </p>
@@ -105,7 +105,7 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
       </section>
 
       {/* Contact & Location Strip */}
-      <section className="py-14 bg-[#173F32] text-white text-center">
+      <section className="py-14 bg-[#06140F] text-white text-center">
         <div className="max-w-2xl mx-auto px-4">
           <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-white">
             Visit Our Nursery in Kadiyam

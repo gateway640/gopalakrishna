@@ -47,11 +47,11 @@ export const WholesaleGuidesSection: React.FC = () => {
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#356B4B] mb-2">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1E4E3B] mb-2">
               <BookOpen className="w-3.5 h-3.5 text-[#B86B45]" />
               <span>HORTICULTURAL PROCUREMENT INTELLIGENCE</span>
             </div>
-            <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#173F32]">
+            <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#081B15]">
               Everything Bulk Buyers Need to Know
             </h2>
           </div>
@@ -68,10 +68,10 @@ export const WholesaleGuidesSection: React.FC = () => {
               className="bg-[#FAF8F5] rounded-xl p-6 border border-[#E1E5DC] shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
             >
               <div>
-                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#356B4B]">
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#1E4E3B]">
                   {guide.tag}
                 </span>
-                <h3 className="font-serif-editorial text-lg font-bold text-[#173F32] mt-2 group-hover:text-[#356B4B] transition-colors leading-snug">
+                <h3 className="font-serif-editorial text-lg font-bold text-[#081B15] mt-2 group-hover:text-[#1E4E3B] transition-colors leading-snug">
                   {guide.title}
                 </h3>
                 <p className="mt-2.5 text-xs text-[#60685F] leading-relaxed font-light">
@@ -82,7 +82,7 @@ export const WholesaleGuidesSection: React.FC = () => {
               <div className="mt-5 pt-3 border-t border-[#E1E5DC]">
                 <Link
                   href={guide.slug}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#173F32] group-hover:text-[#356B4B] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#081B15] group-hover:text-[#1E4E3B] transition-colors"
                 >
                   <span>Read Full Article</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#B86B45]" />

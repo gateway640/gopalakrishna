@@ -1,18 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --color-forest: #0F2D24;
-  --color-forest-dark: #081B15;
-  --color-forest-mid: #163E32;
-  --color-botanical: #2A5C45;
-  --color-ivory: #FAF8F5;
-  --color-ivory-warm: #F4EFE6;
+  --forest: #102F25;
+  --forest-light: #1C4938;
+  --moss: #617D45;
+  --lime-muted: #D5E6A2;
+  --ivory: #F4F1E7;
+  --paper: #FCFBF6;
+  --ink: #20271F;
+  --muted: #AAB8A9;
+  --glass-border: rgba(235, 245, 221, 0.24);
+  --glass-surface: rgba(13, 39, 29, 0.76);
+  --color-forest: #102F25;
+  --color-forest-dark: #0A1F18;
+  --color-forest-mid: #143A2E;
+  --color-forest-rich: #1C4938;
+  --color-botanical: #1E4E3B;
+  --color-ivory: #F4F1E7;
+  --color-ivory-warm: #EFECE3;
   --color-white: #FFFFFF;
   --color-sage: #E2ECE5;
   --color-sage-dark: #C9DCCE;
   --color-terracotta: #B86B45;
   --color-gold: #C49746;
-  --color-charcoal: #14201A;
+  --color-gold-light: #DFC07A;
+  --color-charcoal: #20271F;
   --color-muted-text: #536259;
   --color-border: #E5E9E2;
 }
@@ -47,50 +59,77 @@
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Glassmorphism Capsule Navbar */
+/* Dark Botanical Glassmorphism Capsule Navbar */
 .glass-nav-capsule {
-  background: rgba(253, 251, 247, 0.84);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 10px 32px -4px rgba(15, 45, 36, 0.08), 0 2px 8px -2px rgba(15, 45, 36, 0.04);
+  background: rgba(13, 39, 29, 0.88);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(235, 245, 221, 0.30);
+  box-shadow: 0 20px 45px -8px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.3);
   border-radius: 9999px;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-nav-capsule-scrolled {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(226, 236, 229, 0.9);
-  box-shadow: 0 14px 40px -6px rgba(15, 45, 36, 0.12), 0 2px 10px -2px rgba(15, 45, 36, 0.06);
+  background: rgba(10, 31, 24, 0.96);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(235, 245, 221, 0.36);
+  box-shadow: 0 24px 56px -10px rgba(0, 0, 0, 0.7), 0 6px 20px rgba(0, 0, 0, 0.35);
+  border-radius: 9999px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Glass Dropdown Mega Menu */
+/* Dark Botanical Glass Dropdown Mega Menu */
 .glass-mega-menu {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(226, 236, 229, 0.9);
-  box-shadow: 0 24px 60px -12px rgba(15, 45, 36, 0.16), 0 8px 24px -4px rgba(15, 45, 36, 0.08);
-  border-radius: 20px;
+  background: rgba(12, 36, 27, 0.96);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(235, 245, 221, 0.22);
+  box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.55), 0 8px 24px -4px rgba(0, 0, 0, 0.3);
+  border-radius: 24px;
+}
+
+/* Botanical Glass Panel */
+.glass-panel-dark {
+  background: rgba(13, 39, 29, 0.76);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(235, 245, 221, 0.20);
+  box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.35);
 }
 
 /* Botanical Surface Utility Classes */
 .bg-forest {
-  background-color: #0F2D24;
+  background-color: #102F25;
 }
 
 .bg-forest-dark {
-  background-color: #081B15;
+  background-color: #0A1F18;
+}
+
+.bg-forest-mid {
+  background-color: #143A2E;
 }
 
 .bg-botanical {
-  background-color: #2A5C45;
+  background-color: #1E4E3B;
+}
+
+.bg-lime-muted {
+  background-color: #D5E6A2;
+}
+
+.text-lime-muted {
+  color: #D5E6A2;
 }
 
 .bg-ivory {
-  background-color: #FAF8F5;
+  background-color: #F4F1E7;
+}
+
+.bg-paper {
+  background-color: #FCFBF6;
 }
 
 .bg-ivory-warm {
@@ -106,11 +145,11 @@
 }
 
 .text-forest {
-  color: #0F2D24;
+  color: #081B15;
 }
 
 .text-botanical {
-  color: #2A5C45;
+  color: #1E4E3B;
 }
 
 .text-charcoal {
@@ -139,29 +178,35 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #0F2D24;
-  color: #FFFFFF;
-  font-weight: 500;
+  background-color: #D5E6A2;
+  color: #102F25;
+  font-weight: 600;
   font-size: 0.9375rem;
   min-height: 48px;
   padding: 0.75rem 1.75rem;
   border-radius: 9999px;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 6px rgba(15, 45, 36, 0.15);
+  box-shadow: 0 4px 14px rgba(16, 47, 37, 0.15);
   text-decoration: none;
   cursor: pointer;
-  border: 1px solid transparent;
+  border: 1px solid rgba(16, 47, 37, 0.08);
 }
 .btn-primary:hover {
-  background-color: #184236;
+  background-color: #C3DA86;
   transform: translateY(-1.5px);
-  box-shadow: 0 6px 16px rgba(15, 45, 36, 0.22);
+  box-shadow: 0 8px 22px rgba(16, 47, 37, 0.22);
+}
+.btn-primary:hover svg {
+  transform: translateX(3px);
+}
+.btn-primary svg {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .btn-primary:active {
   transform: translateY(0);
 }
 .btn-primary:focus-visible {
-  outline: 2px solid #2A5C45;
+  outline: 2px solid #102F25;
   outline-offset: 2px;
 }
 
@@ -170,52 +215,80 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #FAF8F5;
-  color: #0F2D24;
+  background-color: transparent;
+  color: #102F25;
   font-weight: 500;
   font-size: 0.9375rem;
   min-height: 48px;
   padding: 0.75rem 1.75rem;
   border-radius: 9999px;
-  border: 1.5px solid rgba(15, 45, 36, 0.3);
+  border: 1.5px solid rgba(16, 47, 37, 0.28);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
   cursor: pointer;
 }
 .btn-secondary:hover {
-  background-color: #FFFFFF;
-  border-color: #0F2D24;
-  color: #0F2D24;
+  background-color: rgba(16, 47, 37, 0.04);
+  border-color: #102F25;
   transform: translateY(-1.5px);
-  box-shadow: 0 4px 12px rgba(15, 45, 36, 0.08);
+  box-shadow: 0 4px 12px rgba(16, 47, 37, 0.08);
 }
 .btn-secondary:focus-visible {
-  outline: 2px solid #2A5C45;
+  outline: 2px solid #102F25;
   outline-offset: 2px;
 }
 
+/* Hero Glass Secondary Button */
+.btn-glass-hero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: rgba(13, 39, 29, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #F4F1E7;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(235, 245, 221, 0.25);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-glass-hero:hover {
+  background-color: rgba(16, 47, 37, 0.85);
+  border-color: rgba(235, 245, 221, 0.45);
+  color: #FFFFFF;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* Tasteful, dignified WhatsApp styling */
 .btn-whatsapp {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #25D366;
-  color: #082A15;
-  font-weight: 600;
+  background-color: #128C7E;
+  color: #FFFFFF;
+  font-weight: 500;
   font-size: 0.9375rem;
   min-height: 48px;
   padding: 0.75rem 1.5rem;
   border-radius: 9999px;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 10px rgba(37, 211, 102, 0.28);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(18, 140, 126, 0.25);
   text-decoration: none;
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 .btn-whatsapp:hover {
-  background-color: #20bd5a;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  background-color: #0E7569;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(18, 140, 126, 0.35);
 }
 
 /* Custom smooth scrollbar */

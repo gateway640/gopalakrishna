@@ -59,6 +59,19 @@ export const PLANT_CATEGORIES: PlantCategory[] = [
     soilSuitability: 'Deep alluvial, red loamy, and well-drained sandy-clay soils.',
   },
   {
+    id: 'flowering-plants',
+    name: 'Flowering Plants & Shrubs',
+    slug: 'wholesale-flowering-plants',
+    shortDesc: 'Continuous blooming bougainvilleas, exotic hibiscus hybrids, fragrant jasmines, and perennial landscape bloomers.',
+    longDesc: 'Cultivated in custom compost-rich potting media to encourage dense branching and year-round floral displays. Supplied in bulk lots of 500 to 20,000 units for compound perimeter hedges, resorts, and civic medians.',
+    varietyCount: '80+ Varieties',
+    image: 'https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=1000&q=80',
+    popularVarieties: ['Bougainvillea Hybrids (5 colors)', 'Hawaiian Grafted Hibiscus', 'Mogra & Arabian Jasmine', 'Plumeria Pudica & Alba', 'Tecoma Stans & Gaudi Chaudi', 'Ixora Singapore Red & Yellow'],
+    commercialApplications: ['Compound Boundary Hedges', 'Resort Floral Borders', 'Median Planters', 'Clubhouse Terraces'],
+    packagingMethod: 'Sturdy black nursery polybags packed upright in multi-tier wooden truck shelving.',
+    soilSuitability: 'Full sunlight, well-aerated soil with regular organic dressing.',
+  },
+  {
     id: 'avenue-trees',
     name: 'Avenue Trees & Shade Trees',
     slug: 'wholesale-avenue-trees',
@@ -70,19 +83,6 @@ export const PLANT_CATEGORIES: PlantCategory[] = [
     commercialApplications: ['Township Boulevards', 'Highway Green Corridors', 'Industrial SEZs', 'Public Botanical Parks'],
     packagingMethod: 'Bare-root with root dips for immediate planting, or large 14"-18" root-balled blocks for crane offloading.',
     soilSuitability: 'Hardy across diverse soils, tolerating urban compaction and tropical monsoon cycles.',
-  },
-  {
-    id: 'flowering-plants',
-    name: 'Flowering Plants & Shrubs',
-    slug: 'wholesale-flowering-plants',
-    shortDesc: 'Continuous blooming bougainvilleas, exotic hibiscus hybrids, fragrant jasmines, and perennial landscape bloomers.',
-    longDesc: 'Cultivated in custom compost-rich potting media to encourage dense branching and year-round floral displays. Supplied in bulk lots of 500 to 20,000 units for compound perimeter hedges and resort grounds.',
-    varietyCount: '80+ Varieties',
-    image: 'https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=1000&q=80',
-    popularVarieties: ['Bougainvillea Hybrids (5 colors)', 'Hawaiian Grafted Hibiscus', 'Mogra & Arabian Jasmine', 'Plumeria Pudica & Alba', 'Tecoma Stans & Gaudi Chaudi', 'Ixora Singapore Red & Yellow'],
-    commercialApplications: ['Compound Boundary Hedges', 'Resort Floral Borders', 'Median Planters', 'Clubhouse Terraces'],
-    packagingMethod: 'Sturdy black nursery polybags packed upright in multi-tier wooden truck shelving.',
-    soilSuitability: 'Full sunlight, well-aerated soil with regular organic dressing.',
   },
   {
     id: 'ornamental-plants',
@@ -124,8 +124,60 @@ export const PLANT_CATEGORIES: PlantCategory[] = [
     soilSuitability: 'Moist, fertile loamy soil in full sun.',
   },
   {
+    id: 'indoor-plants',
+    name: 'Indoor Plants & Air-Purifiers',
+    slug: 'wholesale-indoor-plants',
+    shortDesc: 'Shade-acclimatized interior foliage, snake plants, ZZ plants, and exotic low-light plants for commercial buildings.',
+    longDesc: 'Raised in controlled 75% shade-net polyhouses in Kadiyam to build high chlorophyll reserves, preventing leaf-drop when placed in indoor air-conditioned environments.',
+    varietyCount: '40+ Varieties',
+    image: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1000&q=80',
+    popularVarieties: ['Sansevieria Trifasciata (Snake Plant)', 'Zamioculcas Zamiifolia (ZZ Plant)', 'Aglaonema Pink & Snow White', 'Ficus Lyrata (Fiddle Leaf Fig)', 'Monstera Deliciosa', 'Peace Lily (Spathiphyllum)'],
+    commercialApplications: ['IT Offices & Co-working Spaces', 'Hospitality Lobbies', 'Airport Terminals', 'Luxury Apartment Interiors'],
+    packagingMethod: 'Clean nursery pots nestled into protective corrugated cell dividers.',
+    soilSuitability: 'Indoor potting media with cocopeat, perlite, and slow-release fertilizer.',
+  },
+  {
+    id: 'outdoor-plants',
+    name: 'Outdoor Plants & Hardy Shrubs',
+    slug: 'wholesale-outdoor-plants',
+    shortDesc: 'Sun-hardened perennial shrubs, topiaries, and landscape borders built for intense heat and outdoor durability.',
+    longDesc: 'Grown under open sky conditions in Kadiyam to build high sun tolerance, thick cuticle foliage, and wind resilience before dispatch to commercial projects across India.',
+    varietyCount: '60+ Varieties',
+    image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80',
+    popularVarieties: ['Conocarpus Erectus', 'Duranta Gold', 'Ficus Panda', 'Nerium Oleander', 'Tecoma Capensis', 'Hamamelis'],
+    commercialApplications: ['Highway Dividers', 'Commercial Perimeter Hedges', 'Industrial SEZ Buffer Zones', 'Civic Parks'],
+    packagingMethod: 'Rigid polybags with reinforced bases packed in multi-level truck racks.',
+    soilSuitability: 'Adaptable to alkaline, clay, and arid soils.',
+  },
+  {
+    id: 'bonsai-topiary',
+    name: 'Bonsai and Topiary Specimens',
+    slug: 'wholesale-bonsai-topiary',
+    shortDesc: 'Architectural Ficus panda topiary spheres, cones, tiered pyramids, and trained landscape bonsai trees.',
+    longDesc: 'Carefully shaped and pruned over 4 to 8 years by experienced nursery artisans in Kadiyam. Provides instantaneous sculptural focal points for hotel drop-offs and luxury villa gardens.',
+    varietyCount: '25+ Varieties',
+    image: 'https://images.unsplash.com/photo-1512428813834-c702c7702b78?auto=format&fit=crop&w=1000&q=80',
+    popularVarieties: ['Ficus Microcarpa Topiary Ball', 'Ficus Panda Tiered Pagoda', 'Casuarina Bonsai Style', 'Bougainvillea Cascading Specimen'],
+    commercialApplications: ['Hotel Portico Entrances', 'Clubhouse Focal Courtyards', 'Executive Boardroom Terraces', 'Luxury Residential Lawns'],
+    packagingMethod: 'Individually crated and secured with protective branch mesh for crane offloading.',
+    soilSuitability: 'Porous potting media with regular organic micronutrient feeds.',
+  },
+  {
+    id: 'ground-covers',
+    name: 'Ground Covers and Shrubs',
+    slug: 'wholesale-ground-covers',
+    shortDesc: 'Lush erosion-controlling ground covers, decorative grasses, and low-maintenance carpet foliage.',
+    longDesc: 'Rapidly spreading botanical covers that suppress weeds, retain slope soil moisture, and replace high-water grass lawns in commercial and residential landscapes.',
+    varietyCount: '35+ Varieties',
+    image: 'https://images.unsplash.com/photo-1598880940371-c756e015faf1?auto=format&fit=crop&w=1000&q=80',
+    popularVarieties: ['Wedelia Trilobata', 'Ophiopogon Mondo Grass', 'Alpinia Zerumbet Variegated', 'Alternanthera Red & Green', 'Asparagus Densiflorus'],
+    commercialApplications: ['Embankment Soil Stabilization', 'Under-Canopy Shaded Carpets', 'Boulevard Median Ground Cover', 'Terrace Planters'],
+    packagingMethod: 'Packed in flats of 50 to 100 root plugs or 4" polybag bundles.',
+    soilSuitability: 'Wide tolerance across rocky, sandy, and moisture-rich soils.',
+  },
+  {
     id: 'landscaping-plants',
-    name: 'Landscaping Plants & Ground Covers',
+    name: 'Landscaping Plants & BOQ Varieties',
     slug: 'wholesale-landscaping-plants',
     shortDesc: 'Comprehensive plant selection for landscape architects: architectural borders, hedges, turf, and ground covers.',
     longDesc: 'Curated specifically for landscape contractors executing master bills of quantities (BOQs). Uniform sizing, hardened root balls, and identical heights ensure flawless site implementation.',
@@ -137,17 +189,17 @@ export const PLANT_CATEGORIES: PlantCategory[] = [
     soilSuitability: 'Wide adaptation across regional Indian soil profiles.',
   },
   {
-    id: 'indoor-plants',
-    name: 'Indoor & Air-Purifying Foliage',
-    slug: 'wholesale-ornamental-plants',
-    shortDesc: 'Shade-acclimatized interior foliage, snake plants, ZZ plants, and exotic low-light plants for commercial buildings.',
-    longDesc: 'Raised in controlled 75% shade-net polyhouses in Kadiyam to build high chlorophyll reserves, preventing leaf-drop when placed in indoor air-conditioned environments.',
-    varietyCount: '40+ Varieties',
-    image: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1000&q=80',
-    popularVarieties: ['Sansevieria Trifasciata (Snake Plant)', 'Zamioculcas Zamiifolia (ZZ Plant)', 'Aglaonema Pink & Snow White', 'Ficus Lyrata (Fiddle Leaf Fig)', 'Monstera Deliciosa', 'Peace Lily (Spathiphyllum)'],
-    commercialApplications: ['IT Offices & Co-working Spaces', 'Hospitality Lobbies', 'Airport Terminals', 'Luxury Apartment Interiors'],
-    packagingMethod: 'Clean nursery pots nestled into protective corrugated cell dividers.',
-    soilSuitability: 'Indoor potting media with cocopeat, perlite, and slow-release fertilizer.',
+    id: 'agroforestry-plants',
+    name: 'Agroforestry & Timber Plants',
+    slug: 'wholesale-agroforestry-plants',
+    shortDesc: 'Commercial timber saplings, sandalwood, teak, red sanders, and mahogany for farm wealth generation.',
+    longDesc: 'Certified mother-tree sourced saplings raised for long-term timber, bio-fencing, and farm boundary investment across southern and central Indian agricultural lands.',
+    varietyCount: '20+ Varieties',
+    image: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80',
+    popularVarieties: ['Burma Teak (Tectona Grandis)', 'Red Sanders (Pterocarpus Santalinus)', 'African Mahogany (Khaya)', 'Sandalwood (Santalum Album)', 'Malabar Neem (Melia Dubia)'],
+    commercialApplications: ['Agro-Forestry Plantations', 'Farm Perimeter Windbreaks', 'Long-Term Timber Wealth', 'Carbon Credit Green Belts'],
+    packagingMethod: 'Polybag rooted saplings bundled in 50-unit ventilated farm crates.',
+    soilSuitability: 'Deep well-drained loamy red and alluvial soils.',
   },
 ];
 
@@ -685,367 +737,632 @@ export const CITY_LOCATIONS: CityLocationData[] = [
       },
     ],
   },
+  {
+    city: 'Guntur',
+    state: 'Andhra Pradesh',
+    zone: 'Krishna-Godavari Agro Belt',
+    slug: 'guntur',
+    path: '/wholesale-plants-india/andhra-pradesh/guntur/',
+    title: 'Wholesale Plants in Guntur | Kadiyam Nursery Direct Farm Supply',
+    metaDesc: 'Direct wholesale plant supply from Kadiyam to Guntur and Amaravati capital region. Fast same-day truck delivery of avenue trees, fruit grafts, and landscape shrubs.',
+    heroH1: 'Wholesale Plants in Guntur & Amaravati Capital Region',
+    heroSub: 'Supplying educational campuses, commercial township developers, and agricultural estates across Guntur, Mangalagiri, and Tenali.',
+    localClimateAdvice: 'Guntur features hot tropical summer conditions with rich black cotton and alluvial soils. Hardy deep-rooted avenue trees and acclimatized commercial fruit grafts adapt with virtually zero mortality.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Drought-Hardy Avenue Trees',
+        varieties: ['Tabebuia Rosea', 'Peltophorum', 'Gulmohar', 'Neem'],
+        whySuitable: 'Resilient deep taproots suited for black cotton soil conditions in Guntur.'
+      },
+      {
+        categoryName: 'Commercial Fruit Grafts',
+        varieties: ['Banganapalli Mango', 'Taiwan Pink Guava', 'Sweet Lime (Batavia)'],
+        whySuitable: 'Proven commercial cultivars with rapid fruiting in local Krishna delta agro-climate.'
+      }
+    ],
+    localBuyerSegments: ['Amaravati Township Infrastructure Contractors', 'Highway Greening Agencies', 'Orchard & Farmhouse Owners in Guntur & Tenali', 'Retail Plant Resellers'],
+    transitTime: 'Same Day (3–4 Hours via NH-16)',
+    logisticsRoute: 'Direct freight via NH-16 from Kadiyam crossing Vijayawada bypass into Guntur.',
+    localFaqs: [
+      {
+        question: 'How quickly can plants be delivered to Guntur from Kadiyam?',
+        answer: 'Because Kadiyam is only ~165 km from Guntur via NH-16, trucks loaded in the morning arrive for afternoon site offloading.'
+      }
+    ]
+  },
+  {
+    city: 'Rajahmundry',
+    state: 'Andhra Pradesh',
+    zone: 'Godavari Cultural & Commercial Center',
+    slug: 'rajahmundry',
+    path: '/wholesale-plants-india/andhra-pradesh/rajahmundry/',
+    title: 'Wholesale Plants in Rajahmundry | Direct Kadiyam Nursery Desk',
+    metaDesc: 'Wholesale nursery plants in Rajahmundry. Direct local farm-gate supply of avenue trees, fruit grafts, ornamental palms, and landscape plants from neighboring Kadiyam.',
+    heroH1: 'Wholesale Plants in Rajahmundry — Direct from Kadiyam Fields',
+    heroSub: 'Serving commercial developers, riverside resorts, institutions, and home landscape projects across Rajahmundry, Dowleswaram, and Diwancheruvu.',
+    localClimateAdvice: 'Rajahmundry shares the exact climate, Godavari alluvial silt, and water profile of our Kadiyam nursery acres, providing 100% immediate transplant adaptation.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Riverside & Resort Palms',
+        varieties: ['Foxtail Palm', 'Royal Palm', 'Areca Palm', 'Traveller Palm'],
+        whySuitable: 'Lush tropical aesthetic along the Godavari riverbanks.'
+      },
+      {
+        categoryName: 'Alluvial Fruit & Flowering Plants',
+        varieties: ['Grafted Mango', 'Water Apple', 'Bougainvillea Hybrids', 'Plumeria'],
+        whySuitable: 'Thrives in native deltaic soils with profuse year-round growth.'
+      }
+    ],
+    localBuyerSegments: ['Godavari Riverfront Resorts & Hotels', 'Commercial Builders in Morampudi & Hukumpeta', 'Farmhouses along Rajahmundry-Kakinada Corridor', 'Local Retail Nurseries'],
+    transitTime: 'Immediate / Same Day (30–45 Minutes via Veeravaram Road)',
+    logisticsRoute: 'Direct 14 km route along Veeravaram Road into Rajahmundry city center.',
+    localFaqs: [
+      {
+        question: 'Can we visit the nursery acres in Kadiyam directly from Rajahmundry?',
+        answer: 'Yes, our nursery is just a 20-minute drive from Rajahmundry railway station and 30 minutes from Rajahmundry Airport.'
+      }
+    ]
+  },
+  {
+    city: 'Coimbatore',
+    state: 'Tamil Nadu',
+    zone: 'Kongu Industrial Hub',
+    slug: 'coimbatore',
+    path: '/wholesale-plants-india/tamil-nadu/coimbatore/',
+    title: 'Wholesale Plants in Coimbatore | Kadiyam Nursery Wholesale Supply',
+    metaDesc: 'Bulk wholesale plant supply from Kadiyam to Coimbatore. Avenue trees, textile SEZ green belts, villa landscaping palms, and flowering shrubs with reliable truck delivery.',
+    heroH1: 'Wholesale Plants in Coimbatore — Sourced from Kadiyam',
+    heroSub: 'Supplying textile and industrial SEZ parks, residential gated villas, and institutional campuses across Coimbatore, Pollachi, and Tirupur.',
+    localClimateAdvice: 'Coimbatore benefits from a pleasant semi-arid climate influenced by the Palghat Gap. Hardy flowering shrubs, tropical shade trees, and specimen palms perform exceptionally well in red loam soils.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Industrial Green Belt Trees',
+        varieties: ['Tabebuia Rosea', 'Peltophorum', 'Conocarpus', 'Millingtonia'],
+        whySuitable: 'Rapid foliage canopy providing industrial dust buffer and shade.'
+      },
+      {
+        categoryName: 'Villa & Resort Palms',
+        varieties: ['Foxtail Palm', 'Bismarckia Nobilis', 'Golden Bamboo'],
+        whySuitable: 'Elegant architectural foliage for upscale properties near Western Ghats foothills.'
+      }
+    ],
+    localBuyerSegments: ['Textile & Engineering SEZ Campuses', 'Gated Villa Communities in Saravanampatti & Race Course', 'Institutions in Peelamedu', 'Retail Garden Resellers'],
+    transitTime: '2 Days via NH-16 / NH-544 Corridor',
+    logisticsRoute: 'Direct highway route via Chennai bypass or Salem straight into Coimbatore.',
+    localFaqs: [
+      {
+        question: 'How do you coordinate long-distance freight to Coimbatore?',
+        answer: 'We dispatch dedicated ventilated trucks with moisture polymer root treatments that sustain plants in transit for up to 48 hours.'
+      }
+    ]
+  },
+  {
+    city: 'Mysuru',
+    state: 'Karnataka',
+    zone: 'Heritage Garden Corridor',
+    slug: 'mysuru',
+    path: '/wholesale-plants-india/karnataka/mysuru/',
+    title: 'Wholesale Plants in Mysuru | Direct Kadiyam Plant Nursery Supply',
+    metaDesc: 'Wholesale nursery plants delivered to Mysuru and Chamundi foothills. Heritage boulevard trees, ornamental foliage, and resort palms from Kadiyam grower acres.',
+    heroH1: 'Wholesale Plants in Mysuru — Direct from Kadiyam Nursery',
+    heroSub: 'Supplying heritage resort properties, cultural institutions, and residential townships across Mysuru, Nanjangud, and Hunsur.',
+    localClimateAdvice: 'Mysuru has a moderate tropical savanna climate at 770m altitude with well-aerated red loamy soils, ideal for flowering trees, ornamental foliage, and fruit orchards.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Heritage Boulevard Avenue Trees',
+        varieties: ['Tabebuia Rosea & Aurea', 'Jacaranda', 'Gulmohar', 'Cassia Fistula'],
+        whySuitable: 'Spectacular seasonal floral canopies complementing Mysuru royal garden heritage.'
+      },
+      {
+        categoryName: 'Resort & Farmhouse Palms',
+        varieties: ['Royal Palm', 'Foxtail Palm', 'Areca Palm', 'Bamboo Screens'],
+        whySuitable: 'Lush tropical definition for wellness retreats near Kabini and Chamundi.'
+      }
+    ],
+    localBuyerSegments: ['Heritage Resorts & Wellness Retreats', 'Residential Layout Developers on Ring Road', 'Farmhouse Owners along Hunsur Road', 'Retail Garden Nurseries'],
+    transitTime: '2 Days via Bengaluru-Mysuru Expressway',
+    logisticsRoute: 'Direct freight corridor through Vijayawada, Bengaluru bypass, and the 10-lane expressway into Mysuru.',
+    localFaqs: [
+      {
+        question: 'Do Kadiyam plants thrive in Mysuru climate?',
+        answer: 'Yes, plants grown in Godavari delta soils establish deep root systems that thrive in Mysuru mild elevation.'
+      }
+    ]
+  },
+  {
+    city: 'Kochi',
+    state: 'Kerala',
+    zone: 'Malabar Coastal Hub',
+    slug: 'kochi',
+    path: '/wholesale-plants-india/kerala/kochi/',
+    title: 'Wholesale Plants in Kochi | Kadiyam Plant Nursery Direct Supply',
+    metaDesc: 'Direct wholesale plant supply from Kadiyam to Kochi & Ernakulam. Tropical resort palms, exotic flowering shrubs, bamboo, and indoor foliage delivered by truck.',
+    heroH1: 'Wholesale Plants in Kochi — Sourced Direct from Kadiyam',
+    heroSub: 'Supplying backwater resorts, waterfront luxury apartments, and commercial complexes across Kochi, Ernakulam, Kakkanad InfoPark, and Aluva.',
+    localClimateAdvice: 'Kochi features a tropical monsoon coastal climate with heavy seasonal rains and high humidity. Coastal-hardened palms, heliconias, bamboos, and tropical foliage thrive year-round.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Waterfront Resort Palms',
+        varieties: ['Foxtail Palm', 'Royal Palm', 'Bismarckia Nobilis', 'Traveller Palm'],
+        whySuitable: 'Resistant to maritime air and heavy coastal monsoon rainfall.'
+      },
+      {
+        categoryName: 'Lush Tropical Foliage & Bamboos',
+        varieties: ['Golden Bamboo', 'Heliconia Rostrata', 'Dracaena Colorama', 'Ficus Panda'],
+        whySuitable: 'Dense emerald growth creating instant tropical paradise ambience.'
+      }
+    ],
+    localBuyerSegments: ['Backwater Luxury Resorts & Eco-Hotels', 'Kakkanad IT Tech Park Campuses', 'Marine Drive & Panampilly Nagar Developers', 'Retail Nurseries across Central Kerala'],
+    transitTime: '2 – 3 Days via Southern Highway Corridor',
+    logisticsRoute: 'Direct freight via Chennai/Coimbatore corridor straight into Ernakulam and Kochi.',
+    localFaqs: [
+      {
+        question: 'Can plants survive interstate transit to Kerala?',
+        answer: 'Yes, we drench root balls in moisture-retention polymers and cover trucks with protective shade netting to prevent heat stress.'
+      }
+    ]
+  },
+  {
+    city: 'Ahmedabad',
+    state: 'Gujarat',
+    zone: 'Sabarmati Commercial Corridor',
+    slug: 'ahmedabad',
+    path: '/wholesale-plants-india/gujarat/ahmedabad/',
+    title: 'Wholesale Plants in Ahmedabad | Kadiyam Nursery Wholesale Supply',
+    metaDesc: 'Wholesale plants supplied from Kadiyam to Ahmedabad & Gandhinagar. Heat-resistant avenue trees, bougainvillea, palms, and farmhouse fruit grafts with dedicated road freight.',
+    heroH1: 'Wholesale Plants in Ahmedabad — Direct from Kadiyam Nursery',
+    heroSub: 'Serving GIFT City developers, commercial infrastructure projects, farmhouses, and retail nurseries across Ahmedabad, Gandhinagar, and Sanand.',
+    localClimateAdvice: 'Ahmedabad has a hot semi-arid climate with extreme summer temperatures. Deep-rooting avenue trees, drought-tolerant bougainvilleas, and sun-hardened palms perform best.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Extreme Heat-Resistant Avenue Trees',
+        varieties: ['Peltophorum', 'Neem', 'Conocarpus', 'Tabebuia Rosea'],
+        whySuitable: 'Deep downward taproots and high summer heat resistance.'
+      },
+      {
+        categoryName: 'Farmhouse Bougainvilleas & Fruit Grafts',
+        varieties: ['Bougainvillea Hybrids', 'Banganapalli Mango', 'Taiwan Pink Guava'],
+        whySuitable: 'Profuse floral display and sweet fruit yields in sandy-loam soils.'
+      }
+    ],
+    localBuyerSegments: ['GIFT City & SG Highway Commercial Developers', 'Sanand Industrial SEZ Greening Projects', 'Farmhouse Estates along Thol & Rancharda', 'Retail Plant Markets in Ahmedabad'],
+    transitTime: '3 – 4 Days via Western Freight Corridor',
+    logisticsRoute: 'Direct truck transit via Hyderabad, Pune, Surat expressway into Ahmedabad bypass.',
+    localFaqs: [
+      {
+        question: 'Are Kadiyam plants acclimatized for Gujarat summer heat?',
+        answer: 'Yes, our plants are cultivated outdoors under full sub-tropical sun and build thick cuticle foliage that resists dry heat.'
+      }
+    ]
+  },
+
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    id: 'wholesale-plants-india-buyers-guide',
-    title: 'Wholesale Plants in India: A Bulk Buyer’s Guide to Selecting the Right Nursery Supplier',
-    slug: 'wholesale-plants-india-buyers-guide',
-    targetKeyword: 'wholesale plants India',
-    category: 'Procurement Guide',
-    readTime: '8 min read',
-    publishedDate: '2026-10-15',
-    author: 'Horticultural Strategy Desk',
-    excerpt: 'A comprehensive operational guide for landscape architects, builders, and farm owners on evaluating plant suppliers, container standards, pricing tiers, and interstate logistics in India.',
+    id: 'wholesale-plant-nursery-india-bulk-buyer-guide',
+    title: 'Wholesale Plant Nursery in India: A Complete Guide for Bulk Buyers',
+    slug: 'wholesale-plant-nursery-india-bulk-buyer-guide',
+    targetKeyword: 'Wholesale Plant Nursery',
+    category: 'Procurement Strategy',
+    readTime: '9 min read',
+    publishedDate: '2026-10-20',
+    author: 'Commercial Nursery Desk',
+    excerpt: 'An authoritative operational guide for landscape architects, contractors, builders, and farm owners on evaluating a wholesale plant nursery in India, confirming specifications, and managing bulk dispatch.',
     toc: [
-      '1. The Economics of Direct Nursery Procurement in India',
-      '2. Key Supplier Evaluation Criteria for Bulk Buyers',
-      '3. Understanding Plant Specifications: Caliper, Root-Ball & Bag Sizes',
-      '4. Root System Quality: Godavari Delta Soil vs Dryland Media',
-      '5. Packaging Protocols for Long-Distance Interstate Transit',
-      '6. Receiving & On-Site Acclimatization Checklist',
-      '7. Frequently Asked Questions',
+      '1. What a True Wholesale Plant Nursery Supplies',
+      '2. Evaluating a Wholesale Nursery Supplier in India',
+      '3. Plant Categories, Container Specifications and Caliper',
+      '4. Bulk Order Planning & Quantity Estimations',
+      '5. Confirming Live Nursery Stock Before Finalizing',
+      '6. Interstate Road Transportation & Dispatch Protocols',
+      '7. How to Request a Comprehensive Bulk Quotation',
+      '8. Frequently Asked Questions for Bulk Buyers',
     ],
     keyTakeaways: [
-      'Direct farm-gate sourcing from primary hubs like Kadiyam eliminates 25%–40% in distributor markups.',
-      'Always verify stem caliper and root container volume rather than relying solely on plant height.',
-      'Proper root-ball burlap wrapping with moisture polymers ensures 95%+ survival across 1,500+ km road transit.',
-      'Prepare on-site nursery staging pits and hydration before delivery trucks arrive.',
+      'Direct farm-gate procurement from primary hubs like Kadiyam eliminates 25%–40% in regional middleman markups.',
+      'Always specify trunk caliper and container volume rather than relying solely on shoot height.',
+      'Ventilated container trucks with moisture polymer root treatments ensure 95%+ survival over 1,500+ km transit.',
+      'Prepare site unloading labor or hydra cranes before delivery vehicles arrive.',
     ],
     sections: [
       {
-        heading: '1. The Economics of Direct Nursery Procurement in India',
+        heading: '1. What a True Wholesale Plant Nursery Supplies',
         body: [
-          'Large-scale landscape projects, gated communities, and commercial orchards require thousands of healthy plants delivered in synchronized phases. Sourcing through multiple regional intermediaries often results in uneven growth, mixed genetic varieties, high mortality rates, and inflated project costs.',
-          'By partnering directly with grower nurseries in recognized horticultural hubs such as Kadiyam, procurement managers gain direct access to vast cultivation acreage, volume price tiers, uniform stock standards, and dedicated freight logistics.',
+          'A true wholesale plant nursery in India is not a retail garden shop with extra stock. It is a large-scale agricultural cultivation facility spanning contiguous acreage with specialized mother blocks, polyhouse propagation zones, shade-net hardening areas, and commercial truck-loading bays.',
+          'Wholesale nurseries supply thousands of uniform plants grown to exact landscape architecture specifications: root-balled avenue trees with straight central trunks, multi-stem palms for resort grand entrances, disease-resistant fruit grafts for commercial orchards, and volume flowering shrubs for township perimeters.',
         ],
       },
       {
-        heading: '2. Key Supplier Evaluation Criteria for Bulk Buyers',
+        heading: '2. Evaluating a Wholesale Nursery Supplier in India',
         body: [
-          'When evaluating wholesale plant suppliers in India, consider more than just headline unit prices. Inquire into propagation methods (air-layering, budding, certified grafting vs. random seed-grown stock), root containment practices, pest management protocols, and multi-state delivery experience.',
-          'A reliable wholesale nursery should readily provide real batch photographs, clear bag and caliper dimensions, and transparent logistics timelines prior to order finalization.',
+          'When choosing a wholesale plant nursery partner for commercial projects, evaluate more than headline unit prices. Inquire into propagation integrity (air-layering, wedge grafting, certified rootstocks vs. uncontrolled seed stock), root containment practices, pest management records, and multi-state delivery logistics.',
+          'An established grower should readily supply live batch photographs showing current batch heights, stem calipers, and root-ball conditions rather than stock catalog images.',
         ],
       },
       {
-        heading: '3. Understanding Plant Specifications: Caliper, Root-Ball & Bag Sizes',
+        heading: '3. Plant Categories, Container Specifications and Caliper',
         body: [
-          'Professional landscape architects avoid specifying plants by height alone. A tall, spindly sapling grown in a small 6" polybag has a weak root-to-shoot ratio and often fails to survive high winds. Specify trunk caliper at 1 foot above soil line, container diameter and depth (e.g. 10", 14", 18" bags), and branching clearance height.',
-          'For mature palms and specimen avenue trees, specify root-ball diameter and whether crane offloading points will be required on site.',
+          'Professional landscape architects avoid specifying plants by height alone. A tall sapling grown in an undersized 6" polybag has a weak root-to-shoot ratio and often suffers severe transplant shock. Specify trunk caliper at 1 foot above soil line, container diameter and depth (e.g., 10", 14", 18" bags), and branching clearance height.',
+          'For avenue shade trees and mature palms, specify root-ball diameter and whether crane offloading points will be required on site.',
         ],
       },
       {
-        heading: '4. Packaging Protocols for Long-Distance Interstate Transit',
+        heading: '4. Bulk Order Planning & Quantity Estimations',
+        body: [
+          'Bulk plant procurement requires forward planning. Commercial projects should share their Bill of Quantities (BOQ) 45 to 90 days prior to site readiness. This allows the nursery to tag, harden, and reserve matching specimen batches.',
+          'Always incorporate a 5% to 10% contingency buffer for on-site civil damage, transit adjustments, or unexpected layout expansions.',
+        ],
+      },
+      {
+        heading: '5. Confirming Live Nursery Stock Before Finalizing',
+        body: [
+          'Before transferring order confirmation advances, request verified video walkthroughs or current date-stamped photographs of the reserved nursery rows. Check for active root tips, clean foliage without pest infestations, and sturdy staking on upright avenue trees.',
+        ],
+      },
+      {
+        heading: '6. Interstate Road Transportation & Dispatch Protocols',
         body: [
           'Transporting live plants across Indian highways over 2 to 4 days requires engineered packing methods. Root balls must be thoroughly hydrated, wrapped with organic burlap, and sealed with moisture-retention membranes. Potted shrubs must be stacked in multi-tier wooden battens or crates to prevent leaf abrasion, and truck beds must be covered with breathable green shade nets to avoid wind scorch.',
         ],
       },
       {
-        heading: '5. Receiving & On-Site Acclimatization Checklist',
+        heading: '7. How to Request a Comprehensive Bulk Quotation',
         body: [
-          'Upon delivery at the project site, unload plants into a designated shaded holding area immediately. Administer a light foliar spray and root soaking before planting. Never leave freshly arrived root-balled trees exposed to direct harsh midday sun without watering.',
+          'To receive a rapid, itemized quotation from Kadiyam Plants Nursery, share: 1) Complete species list with botanical Latin names, 2) Required bag sizes and heights, 3) Estimated quantities per species, 4) Project delivery city and state, and 5) Target site delivery date. Our wholesale desk responds with farm-gate pricing and freight estimates within 2 to 4 business hours.',
         ],
       },
     ],
     image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80',
     faqs: [
       {
-        q: 'What is the standard payment and dispatch terms for bulk wholesale nursery orders?',
-        a: 'Typically, wholesale nurseries operate on order confirmation advances with balance cleared upon vehicle loading and sharing of transport bilty / e-way bill.',
+        q: 'What is the minimum order size for wholesale plant supply from Kadiyam?',
+        a: 'Wholesale farm-gate rates generally apply to orders of 50+ mature trees or palms, or 200–500+ units of shrubs and fruit grafts. We also assemble consolidated full truckloads (FTL) for multi-variety project BOQs.'
       },
       {
-        q: 'How many plants can fit in a standard 32-foot container truck?',
-        a: 'A 32-ft multi-tier truck typically accommodates between 3,000 to 6,000 potted shrubs (8"-10" bags), or 250 to 500 mature root-balled avenue trees depending on height.',
-      },
+        q: 'Can we inspect the nursery fields in Kadiyam in person before dispatch?',
+        a: 'Yes, landscape architects, project managers, and estate owners are warmly welcomed to visit our Kadiyam nursery acres to inspect batches and tag individual specimen trees.'
+      }
     ],
   },
   {
     id: 'how-to-buy-wholesale-plants-from-kadiyam',
-    title: 'How to Buy Wholesale Plants from Kadiyam for Projects Across India',
+    title: 'How to Buy Wholesale Plants from Kadiyam Nursery',
     slug: 'how-to-buy-wholesale-plants-from-kadiyam',
-    targetKeyword: 'Kadiyam wholesale plants',
-    category: 'Sourcing & Logistics',
+    targetKeyword: 'Kadiyam wholesale plant nursery',
+    category: 'Procurement Process',
     readTime: '7 min read',
-    publishedDate: '2026-10-10',
+    publishedDate: '2026-10-18',
     author: 'Kadiyam Logistics Team',
-    excerpt: 'Step-by-step instructions on preparing your plant schedule, verifying nursery stock in Kadiyam, securing wholesale quotes, and organizing nationwide road transport.',
+    excerpt: 'A practical, step-by-step roadmap on preparing your plant list, verifying nursery stock in Kadiyam, securing wholesale quotes, and organizing nationwide road transport.',
     toc: [
-      '1. Why Kadiyam is India’s Horticultural Epicenter',
-      '2. Step 1: Preparing Your Bill of Quantities (BOQ)',
+      '1. Why Sourcing Directly from Kadiyam Delivers Superior Value',
+      '2. Step 1: Preparing Your Species Schedule & Container Sizes',
       '3. Step 2: Requesting Quotations & Confirming Live Inventory',
-      '4. Step 3: Packing & Transportation Logistics',
-      '5. Step 4: Documentation & Interstate E-Way Bills',
+      '4. Step 3: Packing Protocols & Dedicated Truck Sizing',
+      '5. Step 4: Interstate Transit Passes & E-Way Bills',
+      '6. Step 5: Receiving & On-Site Acclimatization',
     ],
     keyTakeaways: [
-      'Godavari river alluvial soil gives Kadiyam nursery plants superior fibrous root strength.',
-      'Share botanical Latin names to eliminate regional common-name confusion.',
-      'Coordinate dedicated full-truckloads (FTL) for lowest per-plant freight cost.',
+      'Godavari river alluvial silt creates plants with dense fibrous root systems that anchor rapidly.',
+      'Share Latin botanical names alongside common names to avoid variety confusion.',
+      'Direct highway freight along NH-16 reaches major South and West Indian hubs in 12 to 36 hours.',
     ],
     sections: [
       {
-        heading: '1. Why Kadiyam is India’s Horticultural Epicenter',
+        heading: '1. Why Sourcing Directly from Kadiyam Delivers Superior Value',
         body: [
-          'Kadiyam mandal in Andhra Pradesh spans thousands of acres of contiguous nursery cultivation. The nutrient-rich alluvial silt of the Godavari river delta, combined with an abundant shallow water table and year-round sub-tropical sunshine, creates ideal propagation conditions.',
-          'Plants grown here develop dense root systems that adapt readily to regional soils across North, South, East, and West India.',
+          'Kadiyam mandal in Andhra Pradesh spans contiguous cultivation acres along the fertile Godavari river delta. Continuous alluvial silt deposition, sub-tropical humidity, and abundant groundwater create exceptional propagation conditions. Plants grown here build vigorous fibrous root systems that adapt smoothly to soils nationwide.',
         ],
       },
       {
-        heading: '2. Step 1: Preparing Your Bill of Quantities (BOQ)',
+        heading: '2. Step 1: Preparing Your Species Schedule & Container Sizes',
         body: [
-          'To receive an accurate and timely wholesale quote, prepare a structured plant list. Include botanical names alongside common names, required container sizes (polybag diameter or pot size), approximate stem heights, and total quantities per variety.',
+          'Organize your plant list into a clean schedule. List botanical species names, container specifications (e.g., 8" polybag, 14" bag, 12-ft root-balled), and target quantities. Distinguish between priority evergreen screening plants and seasonal flowering varieties.',
         ],
       },
       {
         heading: '3. Step 2: Requesting Quotations & Confirming Live Inventory',
         body: [
-          'Send your plant list via WhatsApp or our online bulk quote portal. Our nursery team checks field availability, confirms current batch heights, and sends itemized rates along with estimated transport charges to your destination city.',
+          'Submit your plant schedule via our bulk quote portal or directly to our nursery team on WhatsApp (+91 9866594908). We verify field availability, share live batch photos, and calculate optimized container truck sizing.',
+        ],
+      },
+      {
+        heading: '4. Step 3: Packing Protocols & Dedicated Truck Sizing',
+        body: [
+          'Depending on volume, we assign 20ft (small/medium project), 24ft (standard project), or 32ft multi-tier container trucks. Plants are watered, burlap-wrapped, and staged in wooden tiers to eliminate stacking pressure on delicate foliage.',
+        ],
+      },
+      {
+        heading: '5. Step 4: Interstate Transit Passes & E-Way Bills',
+        body: [
+          'All dispatches carry official GST invoices, transit passes, and active e-way bills for unimpeded highway transit through commercial checkposts.',
+        ],
+      },
+      {
+        heading: '6. Step 5: Receiving & On-Site Acclimatization',
+        body: [
+          'Unload delivery trucks into a shaded holding trench or temporary holding zone immediately. Drench root balls with water and allow plants 24 to 48 hours to rest before field transplanting.',
         ],
       },
     ],
     image: 'https://images.unsplash.com/photo-1598880940371-c756e015faf1?auto=format&fit=crop&w=1200&q=80',
+    faqs: [
+      {
+        q: 'How long does road delivery take from Kadiyam to major Indian cities?',
+        a: 'Hyderabad and Vijayawada take 12–16 hours; Chennai and Bengaluru take 20–24 hours; Pune and Mumbai take 36–48 hours; Delhi NCR takes 3–4 days via NH-16 freight corridors.'
+      }
+    ],
   },
   {
-    id: 'bulk-plant-procurement-landscaping-checklist',
-    title: 'Bulk Plant Procurement for Landscaping Projects: A Practical Checklist',
-    slug: 'bulk-plant-procurement-landscaping-checklist',
-    targetKeyword: 'bulk plants for landscaping projects',
-    category: 'Landscape Architecture',
-    readTime: '6 min read',
-    publishedDate: '2026-10-05',
+    id: 'wholesale-plants-india-landscapers-builders-guide',
+    title: 'Wholesale Plants in India: A Procurement Guide for Landscapers and Builders',
+    slug: 'wholesale-plants-india-landscapers-builders-guide',
+    targetKeyword: 'wholesale plants India landscapers builders',
+    category: 'Commercial Landscape',
+    readTime: '8 min read',
+    publishedDate: '2026-10-15',
     author: 'Landscape Operations Specialist',
-    excerpt: 'An architect’s practical roadmap covering species selection, sizing standards, staged deliveries, and on-site handling for commercial landscaping.',
+    excerpt: 'Detailed operational strategies for contractors executing large landscape BOQs: sizing standards, batch uniformities, phased deliveries, and civil synchronization.',
     toc: [
-      '1. Aligning Planting Schedules with Civil Milestones',
-      '2. The Importance of 10% Contingency Buffers',
-      '3. Soil Preparation Before Plant Arrival',
-      '4. Staged Deliveries for Phased Handover',
+      '1. The High Cost of Unreliable Nursery Quality',
+      '2. Matching Architect Specifications: Caliper, Height & Bag Volumes',
+      '3. Synchronizing Deliveries with Civil Milestones',
+      '4. Setting Up On-Site Holding Zones & Hydration',
+      '5. Managing Handover and Survival Guarantees',
     ],
     keyTakeaways: [
-      'Schedule plant delivery only after soil grading, sub-surface irrigation, and path hardscaping are complete.',
-      'Maintain an on-site nursery nursery holding trench for staged planting.',
-      'Incorporate a 5-10% allowance for site contingency and transit adjustments.',
+      'Never dispatch plants to site before irrigation lines and planting pits are completed.',
+      'Demand single-batch specimen uniformity for avenue boulevards and boundary hedges.',
+      'Reserve critical specimen stock 60 to 90 days in advance of civil project handover.',
     ],
     sections: [
       {
-        heading: '1. Aligning Planting Schedules with Civil Milestones',
+        heading: '1. The High Cost of Unreliable Nursery Quality',
         body: [
-          'Premature plant delivery is one of the most common causes of site mortality. Plants left sitting in baking sun on active construction sites suffer root dehydration. Coordinate with civil contractors so that planting pits are excavated, composted, and drip lines tested before nursery trucks pull up to the site.',
+          'Commercial landscape projects often run on tight margins and strict penalty clauses. Procuring plants through multiple disparate local retail sellers causes uneven heights, mixed genetic strains, high post-transplant mortality, and expensive site replacements.',
+          'Partnering with a primary grower wholesale nursery in Kadiyam ensures single-source batch consistency and uniform vitality.',
+        ],
+      },
+      {
+        heading: '2. Matching Architect Specifications: Caliper, Height & Bag Volumes',
+        body: [
+          'Architects specify trees by trunk diameter and root-ball size to ensure wind resistance and structural vigor. We measure caliper at 1ft above soil grade and verify root-ball diameter before loading.',
+        ],
+      },
+      {
+        heading: '3. Synchronizing Deliveries with Civil Milestones',
+        body: [
+          'Premature plant delivery causes dehydration while plants sit on dusty construction sites. Stagger your delivery schedule: Avenue trees first, perimeter hedges second, and delicate groundcovers/lawn turf last.',
         ],
       },
     ],
     image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80',
   },
   {
-    id: 'wholesale-fruit-plants-commercial-orchards-india',
-    title: 'Wholesale Fruit Plants for Farms and Commercial Orchards in India',
-    slug: 'wholesale-fruit-plants-commercial-orchards-india',
-    targetKeyword: 'wholesale fruit plants India',
-    category: 'Orchard & Agriculture',
-    readTime: '7 min read',
-    publishedDate: '2026-09-28',
-    author: 'Senior Pomologist',
-    excerpt: 'How commercial orchardists select certified grafted fruit saplings, high-density varieties, and climate-matched cultivars for rapid commercial yields.',
-    toc: [
-      '1. Seed-Grown vs Grafted Fruit Stock: The Commercial Reality',
-      '2. High-Yield Commercial Varieties (Mango, Guava, Citrus)',
-      '3. Spacing, Pit Preparation & Bio-Fertilizers',
-      '4. Managing Interstate Plant Quarantine & Soil Health',
-    ],
-    keyTakeaways: [
-      'Grafted fruit trees fruit within 24 to 36 months compared to 7–10 years for seedlings.',
-      'Select certified rootstocks with disease tolerance and uniform vigor.',
-      'Taiwan Pink Guava and Banganapalli Mango offer strong return on investment in farm orchards.',
-    ],
-    sections: [
-      {
-        heading: '1. Seed-Grown vs Grafted Fruit Stock: The Commercial Reality',
-        body: [
-          'Commercial farming requires genetic uniformity, early fruiting, and predictable fruit quality. Seed-grown fruit trees exhibit wide genetic variation and can take up to a decade to yield harvestable crops. We propagate through wedge grafting and air-layering from mature mother blocks.',
-        ],
-      },
-    ],
-    image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=1200&q=80',
-  },
-  {
-    id: 'source-avenue-trees-roads-resorts-developments',
-    title: 'How to Source Avenue Trees for Roads, Resorts and Large Developments',
-    slug: 'source-avenue-trees-roads-resorts-developments',
-    targetKeyword: 'wholesale avenue trees',
-    category: 'Urban Forestry',
+    id: 'how-to-choose-wholesale-plant-nursery',
+    title: 'How to Choose a Wholesale Plant Nursery for Your Business',
+    slug: 'how-to-choose-wholesale-plant-nursery',
+    targetKeyword: 'choose wholesale plant nursery',
+    category: 'Supplier Selection',
     readTime: '6 min read',
-    publishedDate: '2026-09-20',
-    author: 'Urban Landscape Architect',
-    excerpt: 'Selecting straight-stemmed, wind-resistant avenue trees with non-invasive taproots for highway green belts, commercial townships, and resort boulevards.',
+    publishedDate: '2026-10-12',
+    author: 'Procurement Audit Desk',
+    excerpt: 'A 7-point audit checklist for purchasing managers, resort directors, and retail garden centers evaluating wholesale nursery suppliers across India.',
     toc: [
-      '1. Root Architecture: Protecting Sidewalks & Underground Utilities',
-      '2. Flowering Canopies vs Evergreen Windbreaks',
-      '3. Sizing Standards for Highway vs Residential Avenues',
+      '1. Farm-Gate Grower vs Plant Reseller Broker',
+      '2. Propagation Quality & Mother-Tree Documentation',
+      '3. Acclimatization Infrastructure (Polyhouse & Shade Nets)',
+      '4. Packaging Standards for Highway Transit',
+      '5. Transparent Logistics & Tax Compliance',
     ],
     keyTakeaways: [
-      'Prioritize deep taproot species like Tabebuia and Peltophorum to avoid pavement lifting.',
-      'Ensure saplings have a clear central trunk leader up to 8 feet before branching.',
-      'Establish stakes and tree guards immediately after field planting.',
+      'Verify whether the supplier owns real cultivation land or merely brokers other nurseries stock.',
+      'Check if root-ball wrapping and transport netting are included in quoted freight rates.',
+      'Inspect past commercial project references in your climate zone.',
     ],
     sections: [
       {
-        heading: '1. Root Architecture: Protecting Sidewalks & Underground Utilities',
+        heading: '1. Farm-Gate Grower vs Plant Reseller Broker',
         body: [
-          'Selecting the wrong tree species for roadsides can cause millions of rupees in pavement and stormwater drain repairs. Trees with aggressive shallow surface roots like certain Ficus species must be avoided near paved lanes. Instead, select species with downward taproots that anchor deeply into the soil.',
-        ],
-      },
-    ],
-    image: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1200&q=80',
-  },
-  {
-    id: 'hotels-resorts-bulk-ornamental-plant-purchases',
-    title: 'How Hotels and Resorts Can Plan Bulk Ornamental Plant Purchases',
-    slug: 'hotels-resorts-bulk-ornamental-plant-purchases',
-    targetKeyword: 'bulk ornamental plants for resorts',
-    category: 'Hospitality Landscape',
-    readTime: '6 min read',
-    publishedDate: '2026-09-12',
-    author: 'Hospitality Horticulture Lead',
-    excerpt: 'Creating unforgettable guest arrival experiences with architectural palms, tropical foliage, and fragrant night gardens while controlling maintenance budgets.',
-    toc: [
-      '1. The Psychology of Resort Arrival Landscapes',
-      '2. Selecting Non-Messy Species for Pool Decks',
-      '3. Natural Privacy Screens for Guest Villas',
-    ],
-    keyTakeaways: [
-      'Use self-cleaning palms near swimming pools to prevent filter clogging.',
-      'Plant fragrant jasmines and plumerias along evening pedestrian walkways.',
-      'Use bamboo bio-screens to create intimate outdoor shower and pool spaces.',
-    ],
-    sections: [
-      {
-        heading: '1. The Psychology of Resort Arrival Landscapes',
-        body: [
-          'From the moment a guest vehicle enters the property gate, the landscape sets the tone for luxury and serenity. Tall architectural palms, manicured topiary, and lush flowering borders create an immediate sense of arrival and escape.',
-        ],
-      },
-    ],
-    image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1200&q=80',
-  },
-  {
-    id: 'wholesale-flowering-plants-india-selection-seasonality',
-    title: 'Wholesale Flowering Plants in India: Selection, Seasonality and Bulk Orders',
-    slug: 'wholesale-flowering-plants-india-selection-seasonality',
-    targetKeyword: 'wholesale flowering plants India',
-    category: 'Floral Horticulture',
-    readTime: '5 min read',
-    publishedDate: '2026-09-02',
-    author: 'Floriculture Specialist',
-    excerpt: 'Navigating bloom cycles, heat tolerance, and mass floral color schemes for gated communities, public gardens, and hotel landscapes across India.',
-    toc: [
-      '1. Continuous Bloomers vs Seasonal Flush Varieties',
-      '2. Top Drought-Hardy Flowering Shrubs for Indian Summers',
-      '3. Mass Planting Tactics for Maximum Visual Impact',
-    ],
-    keyTakeaways: [
-      'Bougainvillea and Tecoma offer the most resilient year-round flowering across central and southern India.',
-      'Plant in uniform monochromatic swathes of 50+ plants for striking visual contrast.',
-      'Incorporate organic compost dressing twice yearly to sustain continuous floral flushes.',
-    ],
-    sections: [
-      {
-        heading: '1. Continuous Bloomers vs Seasonal Flush Varieties',
-        body: [
-          'For commercial properties, landscapes must look colorful 12 months a year rather than looking bare between seasons. By balancing continuous blooming bougainvilleas, adeniums, and ixoras with seasonal flowering canopies, property managers maintain continuous curb appeal.',
-        ],
-      },
-    ],
-    image: 'https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=1200&q=80',
-  },
-  {
-    id: 'ordering-wholesale-plants-interstate-transport-checklist',
-    title: 'Ordering Wholesale Plants from Another State: Transportation and Receiving Checklist',
-    slug: 'ordering-wholesale-plants-interstate-transport-checklist',
-    targetKeyword: 'wholesale plant supplier India',
-    category: 'Logistics & Compliance',
-    readTime: '6 min read',
-    publishedDate: '2026-08-22',
-    author: 'Logistics Compliance Officer',
-    excerpt: 'Everything buyers need to know about freight options (FTL vs PTL), transit moisture protection, transport permits, and safe unloading protocols.',
-    toc: [
-      '1. Dedicated Full Truckload (FTL) vs Part Load (PTL)',
-      '2. Transit Documentation: E-Way Bills & Agricultural Declarations',
-      '3. What to Inspect at the Time of Offloading',
-    ],
-    keyTakeaways: [
-      'FTL offers fastest transit with zero intermediate cross-dock handling.',
-      'Check root ball dampness immediately upon offloading before signing delivery bilty.',
-      'Maintain clear communication with truck drivers through highway checkpoints.',
-    ],
-    sections: [
-      {
-        heading: '1. Dedicated Full Truckload (FTL) vs Part Load (PTL)',
-        body: [
-          'For orders of 500+ shrubs or large avenue trees, dedicated full truckloads are the most economical and safe method of transport. The vehicle travels directly from our Kadiyam nursery gates to your site without being transferred or re-handled in logistics hubs.',
+          'Many online plant directories are brokers who mark up prices without possessing physical nursery acreage. A real grower like Kadiyam Plants Nursery manages proprietary mother blocks, root fields, and staging infrastructure in Kadiyam, Andhra Pradesh.',
         ],
       },
     ],
     image: 'https://images.unsplash.com/photo-1598880940371-c756e015faf1?auto=format&fit=crop&w=1200&q=80',
   },
   {
-    id: 'how-builders-prepare-plant-procurement-schedule',
-    title: 'How Builders Can Prepare a Plant Procurement Schedule for Landscaping',
-    slug: 'how-builders-prepare-plant-procurement-schedule',
-    targetKeyword: 'bulk landscaping plants',
-    category: 'Construction Management',
-    readTime: '6 min read',
-    publishedDate: '2026-08-14',
-    author: 'Civil Landscape Advisor',
-    excerpt: 'A step-by-step framework for real estate project managers to forecast plant quantities, schedule nursery reservations, and avoid project handover delays.',
+    id: 'wholesale-fruit-plants-commercial-orchards-india',
+    title: 'Wholesale Fruit Plants for Farms and Commercial Orchards in India',
+    slug: 'wholesale-fruit-plants-commercial-orchards-india',
+    targetKeyword: 'wholesale fruit plants India',
+    category: 'Commercial Agriculture',
+    readTime: '7 min read',
+    publishedDate: '2026-10-08',
+    author: 'Senior Pomologist',
+    excerpt: 'Commercial variety selection, grafted rootstocks, high-density orchard spacing, and soil preparation for commercial fruit farming in India.',
     toc: [
-      '1. Backward Scheduling from Occupancy Certificate Target',
-      '2. Reserving Nursery Stock 60 to 90 Days in Advance',
-      '3. Coordinating Phased Staging Across Multi-Tower Sites',
+      '1. Commercial Grafting vs Seed-Grown Fruit Plants',
+      '2. High-Yield Commercial Mango Cultivars (Banganapalli, Himayat)',
+      '3. Taiwan Pink Guava, Water Apple & Hybrid Coconut Grafts',
+      '4. Planting Pit Preparation, Spacing & Micro-Irrigation',
     ],
     keyTakeaways: [
-      'Reserve mature specimen palms and avenue trees 2–3 months before planting season.',
-      'Sync groundcover and hedge delivery with external painting completion to avoid paint overspray on leaves.',
-      'Ensure water hookups and perimeter irrigation lines are tested before plants arrive.',
+      'Grafted fruit trees fruit in 24–36 months compared to 7–10 years for seedlings.',
+      'Banganapalli and Taiwan Guava offer high yield and strong post-harvest market demand.',
+      'Acclimatized alluvial root systems establish in farm soils with minimal transplant shock.',
     ],
     sections: [
       {
-        heading: '1. Backward Scheduling from Occupancy Certificate Target',
+        heading: '1. Commercial Grafting vs Seed-Grown Fruit Plants',
         body: [
-          'Municipal environmental inspectors require living green coverage before approving final completion certificates. Plan backward by at least 60 days to allow newly planted turf, shrubs, and avenue trees to settle, green up, and establish active growth.',
+          'Commercial fruit farms cannot risk the genetic variability of seed-grown trees. Wedge grafting and air-layering from verified mother trees guarantee early commercial yields, uniform fruit size, and high disease tolerance.',
         ],
       },
     ],
-    image: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=1200&q=80',
   },
   {
-    id: 'wholesale-nursery-plants-vs-retail-plants',
-    title: 'Wholesale Nursery Plants vs Retail Plants: What Bulk Buyers Should Compare',
-    slug: 'wholesale-nursery-plants-vs-retail-plants',
-    targetKeyword: 'wholesale nursery India',
-    category: 'Procurement Economics',
-    readTime: '5 min read',
-    publishedDate: '2026-08-01',
-    author: 'Nursery Operations Director',
-    excerpt: 'Detailed comparison of root volume, acclimatization, pricing, and longevity between field-grown wholesale nursery stock and retail potted plants.',
+    id: 'wholesale-avenue-trees-roads-resorts',
+    title: 'Wholesale Avenue Trees for Roads, Resorts and Commercial Projects',
+    slug: 'wholesale-avenue-trees-roads-resorts',
+    targetKeyword: 'wholesale avenue trees',
+    category: 'Urban Forestry',
+    readTime: '7 min read',
+    publishedDate: '2026-10-05',
+    author: 'Urban Forestry Specialist',
+    excerpt: 'Selecting straight-stemmed, wind-firm avenue trees with non-invasive taproots for highway greenways, township boulevards, and resort drives.',
     toc: [
-      '1. Root Volume & Container Differences',
-      '2. Acclimatization: Full Field Sun vs Polyhouse Display',
-      '3. Total Cost of Ownership: Unit Cost vs Replacement Rate',
+      '1. Protecting Sidewalks & Underground Utilities with Taproots',
+      '2. Year-Round Floral Canopies: Tabebuia, Gulmohar, Peltophorum',
+      '3. Staking, Root Pruning & Highway Delivery Specifications',
     ],
     keyTakeaways: [
-      'Retail plants are often root-bound in undersized plastic pots for decorative shelf life.',
-      'Field-grown wholesale stock from Kadiyam has extensive fibrous feeder roots designed for rapid field establishment.',
-      'Wholesale direct procurement reduces total landscape project cost by 30% to 45%.',
+      'Select species like Tabebuia and Peltophorum with deep taproots that do not buckle road asphalt.',
+      'Ensure saplings have a clear central leader up to 8–10 feet before primary lateral branching.',
+      'Transport bare-root or in heavy burlap root-balls with moisture seals.',
     ],
     sections: [
       {
-        heading: '1. Root Volume & Container Differences',
+        heading: '1. Protecting Sidewalks & Underground Utilities with Taproots',
         body: [
-          'Retail garden centers sell plants tailored for decorative home appeal in small pots. In contrast, wholesale nursery plants grown for landscape projects are cultivated in deeper, nutrient-dense field bags that promote taproot and lateral root health.',
+          'Surface-rooting trees can crack pavements, lift curb stones, and damage stormwater drains. We cultivate avenue species with deep downward taproot profiles that anchor deeply into subsoil layers.',
+        ],
+      },
+    ],
+    image: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1200&q=80',
+  },
+  {
+    id: 'wholesale-flowering-plants-selection-guide',
+    title: 'Wholesale Flowering Plants: A Bulk Buyer’s Selection Guide',
+    slug: 'wholesale-flowering-plants-selection-guide',
+    targetKeyword: 'wholesale flowering plants',
+    category: 'Floral Horticulture',
+    readTime: '6 min read',
+    publishedDate: '2026-10-01',
+    author: 'Floriculture Desk',
+    excerpt: 'Managing continuous flowering cycles, sun and heat tolerance, mass border plantings, and bulk hedge orders for commercial landscapes.',
+    toc: [
+      '1. Continuous Bloomers vs Seasonal Flush Flowering Shrubs',
+      '2. Resilient Heat-Hardy Species: Bougainvillea, Tecoma, Ixora',
+      '3. Fragrant Night Bloomers for Hospitality Pathways',
+      '4. Packing and Staging 500 to 10,000 Potted Shrubs in Trucks',
+    ],
+    keyTakeaways: [
+      'Bougainvillea hybrids provide virtually uninterrupted color even through dry summer heat.',
+      'Mass monochromatic groupings of 100+ units produce dramatic architectural visual impact.',
+      'Multi-tier truck decks prevent stem breakage and leaf bruising during interstate haulage.',
+    ],
+    sections: [
+      {
+        heading: '1. Continuous Bloomers vs Seasonal Flush Flowering Shrubs',
+        body: [
+          'Commercial landscapes require predictable floral color throughout the year. Species like dwarf Bougainvillea, Tecoma gaudi chaudi, and Ixora Singapore bloom across 10 to 12 months in tropical Indian zones.',
+        ],
+      },
+    ],
+    image: 'https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=1200&q=80',
+  },
+  {
+    id: 'how-to-plan-transportation-wholesale-nursery-plants',
+    title: 'How to Plan Transportation When Ordering Wholesale Nursery Plants',
+    slug: 'how-to-plan-transportation-wholesale-nursery-plants',
+    targetKeyword: 'plan transportation wholesale nursery plants',
+    category: 'Logistics & Supply Chain',
+    readTime: '8 min read',
+    publishedDate: '2026-09-25',
+    author: 'Logistics Operations Lead',
+    excerpt: 'Truck capacity calculations, multi-tier shelving, root moisture polymers, e-way bills, and receiving checklists for long-distance plant freight in India.',
+    toc: [
+      '1. Truck Sizing: 20ft, 24ft, and 32ft Container Capacities',
+      '2. Ventilated Shade Netting vs Enclosed Hard Vans',
+      '3. Root-Ball Drenching & Moisture Polymer Membranes',
+      '4. E-Way Bills, Interstate Bilty & Tax Invoices',
+      '5. Site Offloading Protocol & Plant Recovery',
+    ],
+    keyTakeaways: [
+      'A 32ft multi-tier truck holds 3,000 to 6,000 potted shrubs or 250 to 500 specimen trees.',
+      'Never transport living plants in airtight closed metal containers; continuous airflow is mandatory.',
+      'Check roots immediately upon delivery and administer deep root irrigation.',
+    ],
+    sections: [
+      {
+        heading: '1. Truck Sizing: 20ft, 24ft, and 32ft Container Capacities',
+        body: [
+          'Optimizing truck capacity directly reduces your landed per-plant procurement cost. Dedicated full truckloads (FTL) provide lowest freight ratios and direct transit without intermediate cargo transfers.',
         ],
       },
     ],
     image: 'https://images.unsplash.com/photo-1516205651411-aef33a44f7c2?auto=format&fit=crop&w=1200&q=80',
+  },
+  {
+    id: 'wholesale-ornamental-plants-hotels-resorts',
+    title: 'Wholesale Ornamental Plants for Hotels, Resorts and Large Landscapes',
+    slug: 'wholesale-ornamental-plants-hotels-resorts',
+    targetKeyword: 'wholesale ornamental plants resorts hotels',
+    category: 'Hospitality Architecture',
+    readTime: '7 min read',
+    publishedDate: '2026-09-18',
+    author: 'Hospitality Greenery Consultant',
+    excerpt: 'Curating luxury guest arrival experiences with mature palms, non-messy poolside foliage, privacy bio-screens, and indoor living walls.',
+    toc: [
+      '1. The Architectural Impact of Resort Botanical Landscapes',
+      '2. Selecting Clean, Self-Cleaning Palms for Swimming Pools',
+      '3. Acoustic and Visual Bamboo Buffers for Private Villas',
+      '4. Indoor Foliage for Lobbies and Air-Conditioned Atriums',
+    ],
+    keyTakeaways: [
+      'Foxtail and Royal palms drop minimal leaf debris into pool filtration units.',
+      'Golden bamboo clumping varieties form dense 15-ft evergreen acoustic privacy screens.',
+      'Use shade-acclimatized Kadiyam foliage to prevent interior leaf drop in hotel lobbies.',
+    ],
+    sections: [
+      {
+        heading: '1. The Architectural Impact of Resort Botanical Landscapes',
+        body: [
+          'In hospitality, the landscape creates the primary brand impression and emotional relaxation response for guests. Grand entry drives framed with mature palms and layered tropical foliage immediately signal luxury and serenity.',
+        ],
+      },
+    ],
+    image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1200&q=80',
+  },
+  {
+    id: 'kadiyam-plant-nursery-bulk-order-guide',
+    title: 'Kadiyam Plant Nursery: What Buyers Should Know Before Placing a Bulk Order',
+    slug: 'kadiyam-plant-nursery-bulk-order-guide',
+    targetKeyword: 'Kadiyam plant nursery bulk order',
+    category: 'Buyer Guide',
+    readTime: '7 min read',
+    publishedDate: '2026-09-10',
+    author: 'Nursery Founder & Head Grower',
+    excerpt: 'Essential advice directly from Kadiyam master growers on order timelines, seasonal availability, batch tagging, payment milestones, and post-delivery care.',
+    toc: [
+      '1. Kadiyam’s Godavari Delta Microclimate Advantage',
+      '2. Best Sourcing Seasons (Monsoon, Post-Monsoon & Spring)',
+      '3. What to Include in Your First Bulk Enquiry',
+      '4. On-Site Inspection, Tagging & Loading Audits',
+      '5. Essential Post-Delivery Unloading & Rehydration',
+    ],
+    keyTakeaways: [
+      'Plan bulk avenue tree procurement for early monsoon (June–August) or post-monsoon (September–November) for fastest root establishment.',
+      'Tagging trips to Kadiyam can be arranged for large commercial contracts.',
+      'Clear e-way bills and bilty documentation accompany every vehicle leaving Kadiyam.',
+    ],
+    sections: [
+      {
+        heading: '1. Kadiyam’s Godavari Delta Microclimate Advantage',
+        body: [
+          'Located in East Godavari, Andhra Pradesh, Kadiyam benefits from fertile alluvial silt deposited by the river, abundant groundwater, and sub-tropical humidity. This biological environment produces plants with thick fibrous feeder root systems that adapt readily to regional soils across India.',
+        ],
+      },
+    ],
+    image: 'https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1200&q=80',
+    faqs: [
+      {
+        q: 'Can we place orders combining different plant categories in one truckload?',
+        a: 'Yes, we frequently load consolidated truckloads carrying specimen trees, root-balled palms, shrubs, and indoor foliage in designated multi-tier zones.'
+      }
+    ],
   },
 ];
 

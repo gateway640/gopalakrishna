@@ -32,7 +32,7 @@ export const BlogListingPage: React.FC = () => {
       <Breadcrumbs items={[{ label: 'Resources & Blog' }]} />
 
       {/* Hero Header */}
-      <section className="py-14 lg:py-20 bg-[#173F32] text-white">
+      <section className="py-14 lg:py-20 bg-[#06140F] text-white">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#B86B45] text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
             <BookOpen className="w-3.5 h-3.5" />
@@ -57,8 +57,8 @@ export const BlogListingPage: React.FC = () => {
                 onClick={() => setSelectedCategory(c)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                   selectedCategory === c
-                    ? 'bg-[#173F32] text-white'
-                    : 'bg-[#FAF8F5] text-[#242923] hover:bg-[#DCE6D8]/50'
+                    ? 'bg-[#06140F] text-white'
+                    : 'bg-[#FAF8F5] text-[#242923] hover:bg-[#E2ECE5]/50'
                 }`}
               >
                 {c}
@@ -73,7 +73,7 @@ export const BlogListingPage: React.FC = () => {
               placeholder="Search articles..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAF8F5] rounded-lg border border-[#E1E5DC] text-[#242923] focus:outline-none focus:ring-1 focus:ring-[#173F32]"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAF8F5] rounded-lg border border-[#E1E5DC] text-[#242923] focus:outline-none focus:ring-1 focus:ring-[#081B15]"
             />
           </div>
         </div>
@@ -101,12 +101,12 @@ export const BlogListingPage: React.FC = () => {
 
                   <div className="p-6">
                     <div className="flex items-center gap-2 text-[11px] text-[#60685F] font-medium mb-2">
-                      <span className="text-[#356B4B] font-semibold">{post.category}</span>
+                      <span className="text-[#1E4E3B] font-semibold">{post.category}</span>
                       <span>·</span>
                       <span>{post.readTime}</span>
                     </div>
 
-                    <h2 className="font-serif-editorial text-xl font-bold text-[#173F32] group-hover:text-[#356B4B] transition-colors leading-snug">
+                    <h2 className="font-serif-editorial text-xl font-bold text-[#081B15] group-hover:text-[#1E4E3B] transition-colors leading-snug">
                       <Link href={`/blog/${post.slug}/`}>
                         {post.title}
                       </Link>
@@ -119,7 +119,7 @@ export const BlogListingPage: React.FC = () => {
                 </div>
 
                 <div className="p-6 pt-0">
-                  <div className="pt-3 border-t border-[#E1E5DC] flex items-center justify-between text-xs font-semibold text-[#173F32] group-hover:text-[#356B4B]">
+                  <div className="pt-3 border-t border-[#E1E5DC] flex items-center justify-between text-xs font-semibold text-[#081B15] group-hover:text-[#1E4E3B]">
                     <Link href={`/blog/${post.slug}/`} className="flex items-center gap-1">
                       <span>Read Full Article</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#B86B45]" />

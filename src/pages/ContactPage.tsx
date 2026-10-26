@@ -54,7 +54,7 @@ export const ContactPage: React.FC = () => {
       <Breadcrumbs items={[{ label: 'Contact Us' }]} />
 
       {/* Hero Header */}
-      <section className="py-14 lg:py-20 bg-[#173F32] text-white text-center">
+      <section className="py-14 lg:py-20 bg-[#06140F] text-white text-center">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#B86B45] text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
             <MapPin className="w-3.5 h-3.5" />
@@ -77,14 +77,14 @@ export const ContactPage: React.FC = () => {
             <div className="lg:col-span-5 space-y-6">
               <div className="p-7 bg-[#FAF8F5] rounded-2xl border border-[#E1E5DC] space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#173F32] flex items-center justify-center text-white">
+                  <div className="w-10 h-10 rounded-lg bg-[#06140F] flex items-center justify-center text-white">
                     <MapPin className="w-5 h-5 text-[#B86B45]" />
                   </div>
                   <div>
-                    <h2 className="font-serif-editorial text-xl font-bold text-[#173F32]">
+                    <h2 className="font-serif-editorial text-xl font-bold text-[#081B15]">
                       {NURSERY_CONTACT.businessName}
                     </h2>
-                    <div className="text-xs text-[#356B4B] font-medium">({NURSERY_CONTACT.tradeName})</div>
+                    <div className="text-xs text-[#1E4E3B] font-medium">({NURSERY_CONTACT.tradeName})</div>
                   </div>
                 </div>
 
@@ -95,7 +95,7 @@ export const ContactPage: React.FC = () => {
                 </p>
 
                 <div className="pt-3 border-t border-[#E1E5DC] flex items-center gap-2 text-xs text-[#60685F]">
-                  <Clock className="w-4 h-4 text-[#356B4B]" />
+                  <Clock className="w-4 h-4 text-[#1E4E3B]" />
                   <span>{NURSERY_CONTACT.operatingHours}</span>
                 </div>
               </div>
@@ -104,11 +104,11 @@ export const ContactPage: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-5 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC] flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#173F32] mb-1">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#081B15] mb-1">
                       <Phone className="w-4 h-4 text-[#B86B45]" />
                       <span>Direct Calls</span>
                     </div>
-                    <div className="font-mono text-xs font-bold text-[#173F32] mt-2 space-y-1">
+                    <div className="font-mono text-xs font-bold text-[#081B15] mt-2 space-y-1">
                       <div><a href="tel:+919866594908" className="hover:underline">+91 9866594908</a></div>
                       <div><a href="tel:+918688645451" className="hover:underline">+91 8688645451</a></div>
                     </div>
@@ -120,7 +120,7 @@ export const ContactPage: React.FC = () => {
 
                 <div className="p-5 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC] flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#173F32] mb-1">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#081B15] mb-1">
                       <MessageCircle className="w-4 h-4 text-emerald-500" />
                       <span>WhatsApp BOQ</span>
                     </div>
@@ -142,12 +142,12 @@ export const ContactPage: React.FC = () => {
               {/* Email */}
               <div className="p-5 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC] flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#DCE6D8] flex items-center justify-center text-[#173F32]">
-                    <Mail className="w-4 h-4 text-[#356B4B]" />
+                  <div className="w-8 h-8 rounded-lg bg-[#E2ECE5] flex items-center justify-center text-[#081B15]">
+                    <Mail className="w-4 h-4 text-[#1E4E3B]" />
                   </div>
                   <div>
                     <div className="text-[11px] text-[#60685F] font-medium">Official Inquiry Email</div>
-                    <a href={`mailto:${NURSERY_CONTACT.email}`} className="text-xs font-semibold text-[#173F32] hover:underline">
+                    <a href={`mailto:${NURSERY_CONTACT.email}`} className="text-xs font-semibold text-[#081B15] hover:underline">
                       {NURSERY_CONTACT.email}
                     </a>
                   </div>
@@ -158,20 +158,20 @@ export const ContactPage: React.FC = () => {
               </div>
 
               {/* Transit Distance Info */}
-              <div className="p-5 bg-[#DCE6D8]/30 rounded-xl border border-[#DCE6D8] text-xs text-[#242923] space-y-2">
-                <div className="font-bold text-[#173F32] uppercase tracking-wider text-[11px] mb-1">
+              <div className="p-5 bg-[#E2ECE5]/30 rounded-xl border border-[#E2ECE5] text-xs text-[#242923] space-y-2">
+                <div className="font-bold text-[#081B15] uppercase tracking-wider text-[11px] mb-1">
                   Visitor Transport Connectivity:
                 </div>
                 <div className="flex items-center gap-2">
-                  <Plane className="w-3.5 h-3.5 text-[#356B4B]" />
+                  <Plane className="w-3.5 h-3.5 text-[#1E4E3B]" />
                   <span>{NURSERY_CONTACT.logistics.nearestAirport}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Train className="w-3.5 h-3.5 text-[#356B4B]" />
+                  <Train className="w-3.5 h-3.5 text-[#1E4E3B]" />
                   <span>{NURSERY_CONTACT.logistics.nearestRailway}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Navigation className="w-3.5 h-3.5 text-[#356B4B]" />
+                  <Navigation className="w-3.5 h-3.5 text-[#1E4E3B]" />
                   <span>{NURSERY_CONTACT.logistics.highwayAccess}</span>
                 </div>
               </div>
@@ -181,7 +181,7 @@ export const ContactPage: React.FC = () => {
             <div className="lg:col-span-7 space-y-8">
               {/* Form */}
               <div className="bg-[#FAF8F5] p-7 rounded-2xl border border-[#E1E5DC]">
-                <h3 className="font-serif-editorial text-xl font-bold text-[#173F32] mb-1">
+                <h3 className="font-serif-editorial text-xl font-bold text-[#081B15] mb-1">
                   Send a Message to the Nursery
                 </h3>
                 <p className="text-xs text-[#60685F] mb-6">
@@ -199,7 +199,7 @@ export const ContactPage: React.FC = () => {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="e.g. Ramesh Reddy"
-                          className="w-full text-xs px-3.5 py-2.5 bg-white rounded-lg border border-[#E1E5DC] focus:outline-none focus:ring-1 focus:ring-[#173F32]"
+                          className="w-full text-xs px-3.5 py-2.5 bg-white rounded-lg border border-[#E1E5DC] focus:outline-none focus:ring-1 focus:ring-[#081B15]"
                         />
                       </div>
                       <div>
@@ -210,7 +210,7 @@ export const ContactPage: React.FC = () => {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="e.g. +91 9876543210"
-                          className="w-full text-xs px-3.5 py-2.5 bg-white rounded-lg border border-[#E1E5DC] focus:outline-none focus:ring-1 focus:ring-[#173F32]"
+                          className="w-full text-xs px-3.5 py-2.5 bg-white rounded-lg border border-[#E1E5DC] focus:outline-none focus:ring-1 focus:ring-[#081B15]"
                         />
                       </div>
                     </div>
@@ -223,7 +223,7 @@ export const ContactPage: React.FC = () => {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="e.g. contact@domain.com"
-                          className="w-full text-xs px-3.5 py-2.5 bg-white rounded-lg border border-[#E1E5DC] focus:outline-none focus:ring-1 focus:ring-[#173F32]"
+                          className="w-full text-xs px-3.5 py-2.5 bg-white rounded-lg border border-[#E1E5DC] focus:outline-none focus:ring-1 focus:ring-[#081B15]"
                         />
                       </div>
                       <div>
@@ -233,7 +233,7 @@ export const ContactPage: React.FC = () => {
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
                           placeholder="e.g. Hyderabad / Bengaluru"
-                          className="w-full text-xs px-3.5 py-2.5 bg-white rounded-lg border border-[#E1E5DC] focus:outline-none focus:ring-1 focus:ring-[#173F32]"
+                          className="w-full text-xs px-3.5 py-2.5 bg-white rounded-lg border border-[#E1E5DC] focus:outline-none focus:ring-1 focus:ring-[#081B15]"
                         />
                       </div>
                     </div>
@@ -245,19 +245,19 @@ export const ContactPage: React.FC = () => {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Mention plant varieties, quantities, or project details..."
-                        className="w-full text-xs px-3.5 py-2.5 bg-white rounded-lg border border-[#E1E5DC] focus:outline-none focus:ring-1 focus:ring-[#173F32]"
+                        className="w-full text-xs px-3.5 py-2.5 bg-white rounded-lg border border-[#E1E5DC] focus:outline-none focus:ring-1 focus:ring-[#081B15]"
                       />
                     </div>
 
-                    <button type="submit" className="btn-primary w-full bg-[#173F32] text-white py-3 text-xs">
+                    <button type="submit" className="btn-primary w-full bg-[#06140F] text-white py-3 text-xs">
                       <Send className="w-4 h-4" />
                       <span>Send Direct Enquiry</span>
                     </button>
                   </form>
                 ) : (
                   <div className="py-6 text-center space-y-2">
-                    <CheckCircle2 className="w-10 h-10 text-[#356B4B] mx-auto" />
-                    <h4 className="font-serif-editorial text-lg font-bold text-[#173F32]">
+                    <CheckCircle2 className="w-10 h-10 text-[#1E4E3B] mx-auto" />
+                    <h4 className="font-serif-editorial text-lg font-bold text-[#081B15]">
                       Thank you for contacting us, {name}!
                     </h4>
                     <p className="text-xs text-[#60685F] max-w-sm mx-auto">

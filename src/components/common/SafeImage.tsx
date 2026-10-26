@@ -45,7 +45,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
         </>
       ) : (
         /* Graceful Botanical Fallback UI */
-        <div className="absolute inset-0 bg-gradient-to-br from-[#163828] via-[#1A402E] to-[#0E241A] p-6 flex flex-col justify-between text-white select-none">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#163828] via-[#1A402E] to-[#06140F] p-6 flex flex-col justify-between text-white select-none">
           <div className="flex justify-between items-start">
             <span className="text-[10px] tracking-widest uppercase font-mono text-[#C49746]">
               {categoryTag || 'Kadiyam Nursery Stock'}

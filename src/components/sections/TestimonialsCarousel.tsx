@@ -50,7 +50,7 @@ export const TestimonialsCarousel: React.FC = () => {
         </div>
 
         {/* Testimonial Stage Card */}
-        <div className="relative bg-[#0E241A]/90 backdrop-blur-md rounded-3xl p-8 sm:p-12 lg:p-16 border border-emerald-800/40 shadow-2xl flex flex-col items-center text-center">
+        <div className="relative bg-[#06140F]/90 backdrop-blur-md rounded-3xl p-8 sm:p-12 lg:p-16 border border-emerald-800/40 shadow-2xl flex flex-col items-center text-center">
           <Quote className="w-12 h-12 text-[#C49746]/40 mb-6" />
 
           {/* 5-Star Rating Indicators */}

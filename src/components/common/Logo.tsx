@@ -4,80 +4,52 @@ interface LogoProps {
   variant?: 'light' | 'dark';
   className?: string;
   showSubtitle?: boolean;
+  primaryTitle?: string;
+  descriptor?: string;
 }
 
 export const Logo: React.FC<LogoProps> = ({
   variant = 'light',
   className = '',
   showSubtitle = true,
+  primaryTitle = 'KADIYAM',
+  descriptor = 'PLANTS NURSERY',
 }) => {
   const isDark = variant === 'dark';
 
   return (
     <div className={`flex items-center gap-3 select-none ${className}`}>
-      {/* Authentic Nursery Botanical Icon Emblem */}
+      {/* Authentic Nursery Botanical Icon Emblem (Triple Leaf Silhouette) */}
       <div className="relative flex items-center justify-center shrink-0">
         <svg
-          width="42"
-          height="42"
-          viewBox="0 0 100 100"
+          width="36"
+          height="36"
+          viewBox="0 0 64 64"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="transition-transform duration-300 group-hover:scale-105"
         >
-          {/* Outer Sun / Heritage Arc */}
-          <circle
-            cx="50"
-            cy="50"
-            r="46"
-            stroke={isDark ? '#2D7A4C' : '#C49746'}
-            strokeWidth="2.5"
-            strokeDasharray="4 2"
-            opacity="0.6"
-          />
-          {/* Inner Solid Ring */}
-          <circle
-            cx="50"
-            cy="50"
-            r="41"
-            fill={isDark ? '#0E241A' : '#163828'}
-            stroke={isDark ? '#C49746' : '#2D7A4C'}
-            strokeWidth="1.5"
-          />
-          
-          {/* Central Godavari Sprouting Palm & Leaf Motif */}
+          {/* Left Arching Botanical Leaf */}
           <path
-            d="M50 82V32"
-            stroke="#C49746"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-          {/* Left Arching Leaf */}
-          <path
-            d="M50 62C40 60 26 50 24 35C38 35 48 48 50 62Z"
-            fill="#4ADE80"
+            d="M32 46C24 40 12 34 14 18C28 18 32 34 32 46Z"
+            fill={isDark ? '#D5E6A2' : '#617D45'}
             opacity="0.9"
           />
-          {/* Right Arching Leaf */}
+          {/* Right Arching Botanical Leaf */}
           <path
-            d="M50 54C60 52 74 42 76 27C62 27 52 40 50 54Z"
-            fill="#22C55E"
+            d="M32 46C40 40 52 34 50 18C36 18 32 34 32 46Z"
+            fill={isDark ? '#A6C868' : '#1E4E3B'}
             opacity="0.95"
           />
-          {/* Top Sprout / Palm Crown */}
+          {/* Center Tall Upright Leaf */}
           <path
-            d="M50 42C44 32 36 24 40 16C48 20 50 30 50 42Z"
-            fill="#86EFAC"
+            d="M32 50C32 34 27 18 32 10C37 18 32 34 32 50Z"
+            fill={isDark ? '#F4F1E7' : '#C49746'}
           />
+          {/* Base Stem Accent */}
           <path
-            d="M50 42C56 32 64 24 60 16C52 20 50 30 50 42Z"
-            fill="#4ADE80"
-          />
-
-          {/* Root Base Arc */}
-          <path
-            d="M32 80C42 84 58 84 68 80"
-            stroke="#C49746"
+            d="M32 50V56"
+            stroke={isDark ? '#D5E6A2' : '#C49746'}
             strokeWidth="2.5"
             strokeLinecap="round"
           />
@@ -87,33 +59,21 @@ export const Logo: React.FC<LogoProps> = ({
       {/* Brand Typography */}
       <div className="flex flex-col text-left">
         <span
-          className={`font-brand-display text-sm sm:text-base font-bold tracking-tight leading-none ${
-            isDark ? 'text-white' : 'text-[#0F2D24]'
+          className={`font-serif-editorial text-[16px] sm:text-[18px] font-bold tracking-[0.12em] uppercase leading-tight ${
+            isDark ? 'text-[#F4F1E7]' : 'text-[#102F25]'
           }`}
-          style={{ letterSpacing: '0.03em' }}
         >
-          SRI GOPALA KRISHNA
+          {primaryTitle}
         </span>
-        <div className="flex items-center gap-1.5 mt-0.5">
+        {showSubtitle && (
           <span
-            className="text-[9px] sm:text-[11px] font-bold tracking-widest uppercase text-[#B86B45]"
-            style={{ letterSpacing: '0.12em' }}
+            className={`text-[9px] sm:text-[10px] font-semibold tracking-[0.22em] uppercase leading-tight mt-0.5 ${
+              isDark ? 'text-[#D5E6A2]' : 'text-[#617D45]'
+            }`}
           >
-            Nursery
+            {descriptor}
           </span>
-          {showSubtitle && (
-            <>
-              <span className={isDark ? 'text-emerald-400/60 text-[9px]' : 'text-stone-400 text-[9px]'}>·</span>
-              <span
-                className={`text-[8.5px] sm:text-[9.5px] font-medium tracking-wider uppercase ${
-                  isDark ? 'text-stone-300' : 'text-[#536259]'
-                }`}
-              >
-                Kadiyam Plants
-              </span>
-            </>
-          )}
-        </div>
+        )}
       </div>
     </div>
   );

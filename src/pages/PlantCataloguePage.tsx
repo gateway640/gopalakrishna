@@ -1,0 +1,349 @@
+import React, { useState, useMemo } from 'react';
+import { SeoHead } from '../components/common/SeoHead';
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
+import { PLANT_CATEGORIES, FEATURED_PLANTS, NURSERY_CONTACT } from '../data/nurseryData';
+import { SafeImage } from '../components/common/SafeImage';
+import { 
+  ShoppingBag, 
+  ArrowRight, 
+  CheckCircle2, 
+  Search, 
+  Filter, 
+  MessageCircle, 
+  Truck, 
+  Sparkles,
+  TreePine,
+  Flower2,
+  Trees,
+  Leaf,
+  Palmtree
+} from 'lucide-react';
+import { Link } from '../context/RouterContext';
+
+interface PlantCataloguePageProps {
+  onOpenQuoteModal: (topic?: string) => void;
+}
+
+export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQuoteModal }) => {
+  const [selectedFilter, setSelectedFilter] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  const filterTabs = [
+    { id: 'all', label: 'All Plant Categories' },
+    { id: 'fruit', label: 'Fruit Plants' },
+    { id: 'flowering', label: 'Flowering Plants' },
+    { id: 'avenue', label: 'Avenue Trees' },
+    { id: 'ornamental', label: 'Ornamental Plants' },
+    { id: 'palms', label: 'Palms & Cycads' },
+    { id: 'bamboo', label: 'Bamboo Plants' },
+    { id: 'indoor', label: 'Indoor Foliage' },
+    { id: 'landscape', label: 'Landscaping Plants' },
+  ];
+
+  const filteredCategories = useMemo(() => {
+    return PLANT_CATEGORIES.filter((cat) => {
+      const matchesSearch = 
+        cat.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        cat.shortDesc.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        cat.popularVarieties.some(v => v.toLowerCase().includes(searchQuery.toLowerCase()));
+
+      if (!matchesSearch) return false;
+
+      if (selectedFilter === 'all') return true;
+      if (selectedFilter === 'fruit' && cat.id.includes('fruit')) return true;
+      if (selectedFilter === 'flowering' && cat.id.includes('flowering')) return true;
+      if (selectedFilter === 'avenue' && cat.id.includes('avenue')) return true;
+      if (selectedFilter === 'ornamental' && cat.id.includes('ornamental')) return true;
+      if (selectedFilter === 'palms' && cat.id.includes('palm')) return true;
+      if (selectedFilter === 'bamboo' && cat.id.includes('bamboo')) return true;
+      if (selectedFilter === 'indoor' && (cat.id.includes('indoor') || cat.id.includes('ornamental'))) return true;
+      if (selectedFilter === 'landscape' && (cat.id.includes('landscaping') || cat.id.includes('avenue'))) return true;
+
+      return true;
+    });
+  }, [selectedFilter, searchQuery]);
+
+  return (
+    <div className="bg-[#FAF8F5]">
+      <SeoHead
+        title="Plant Catalogue — Wholesale Plant Nursery | Kadiyam Plants Nursery"
+        description="Explore the complete wholesale nursery plant catalogue from Kadiyam, Andhra Pradesh. Fruit plants, avenue trees, flowering shrubs, landscape palms, bamboo, and indoor foliage for bulk project procurement."
+        canonicalPath="/plant-catalogue/"
+      />
+
+      <Breadcrumbs items={[{ label: 'Plant Catalogue' }]} />
+
+      {/* Header Banner */}
+      <section className="py-14 lg:py-20 bg-[#081B15] text-white relative overflow-hidden">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center relative z-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-[#DFC07A] text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
+            <Sparkles className="w-3.5 h-3.5 text-[#DFC07A]" />
+            <span>KADIYAM WHOLESALE INVENTORY BROWSER</span>
+          </div>
+
+          <h1 className="font-serif-editorial text-3xl sm:text-5xl lg:text-6xl font-bold text-[#FAF8F5] leading-tight text-balance">
+            Nursery Plant Catalogue for Bulk Purchasing
+          </h1>
+
+          <p className="mt-4 text-base sm:text-lg text-stone-300 font-light leading-relaxed text-balance">
+            Explore commercial plant categories cultivated in the fertile Godavari delta of Kadiyam. Supplied in volume for landscape contractors, commercial developers, resorts, farmhouses, and regional retail nurseries.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs text-stone-300">
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#DFC07A]" /> Farm-Gate Wholesale Pricing
+            </span>
+            <span className="text-stone-500">·</span>
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#DFC07A]" /> Dedicated 20ft/32ft Container Trucks
+            </span>
+            <span className="text-stone-500">·</span>
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#DFC07A]" /> Direct Nursery Field Dispatch
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Filter and Search Bar */}
+      <section className="bg-white border-b border-[#E5E9E2] sticky top-20 z-30 shadow-xs">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            {/* Filter Tabs */}
+            <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
+              {filterTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setSelectedFilter(tab.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                    selectedFilter === tab.id
+                      ? 'bg-[#081B15] text-white shadow-xs'
+                      : 'bg-[#FAF8F5] text-[#536259] hover:text-[#081B15] hover:bg-stone-200/60 border border-[#E5E9E2]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Search Input */}
+            <div className="relative w-full md:w-72 shrink-0">
+              <Search className="w-4 h-4 text-[#536259] absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search species or varieties..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAF8F5] rounded-lg border border-[#E5E9E2] text-[#081B15] placeholder-stone-500 focus:outline-none focus:ring-1 focus:ring-[#081B15] focus:bg-white"
+              />
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Main Inventory Categories Grid */}
+      <section className="py-16 bg-[#FAF8F5] border-b border-[#E5E9E2]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="mb-8 flex items-center justify-between">
+            <div>
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15]">
+                Available Plant Categories
+              </h2>
+              <p className="text-xs text-[#536259] mt-1">
+                Showing {filteredCategories.length} core botanical categories cultivated for wholesale dispatch
+              </p>
+            </div>
+            
+            <button
+              onClick={() => onOpenQuoteModal('Plant Catalogue')}
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#081B15] bg-white border border-[#E5E9E2] px-3.5 py-2 rounded-lg hover:bg-stone-50"
+            >
+              <ShoppingBag className="w-3.5 h-3.5 text-[#B86B45]" />
+              <span>Request Master Plant Schedule Quote</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredCategories.map((cat) => (
+              <div
+                key={cat.id}
+                className="bg-white rounded-2xl border border-[#E5E9E2] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow group"
+              >
+                <div>
+                  <div className="aspect-[16/10] overflow-hidden relative bg-stone-100">
+                    <SafeImage
+                      src={cat.image}
+                      alt={cat.name}
+                      aspectRatio="aspect-[16/10]"
+                      categoryTag={cat.name}
+                    />
+                    <div className="absolute top-3 left-3 bg-[#081B15]/85 backdrop-blur-xs text-[#DFC07A] text-[10.5px] font-semibold px-2.5 py-1 rounded-md border border-white/10 uppercase tracking-wider">
+                      Wholesale Dispatch
+                    </div>
+                  </div>
+
+                  <div className="p-6">
+                    <h3 className="font-serif-editorial text-xl font-bold text-[#081B15] group-hover:text-[#1E4E3B] transition-colors">
+                      {cat.name}
+                    </h3>
+                    
+                    <p className="mt-2 text-xs text-[#536259] leading-relaxed line-clamp-3">
+                      {cat.shortDesc}
+                    </p>
+
+                    {/* Popular Cultivars Badge List */}
+                    <div className="mt-4 pt-3 border-t border-[#E5E9E2]">
+                      <div className="text-[11px] font-bold text-[#081B15] uppercase tracking-wider mb-1.5">
+                        Popular Varieties Cultivated:
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {cat.popularVarieties.slice(0, 4).map((v, i) => (
+                          <span
+                            key={i}
+                            className="text-[10.5px] bg-[#FAF8F5] text-[#1E3027] px-2 py-0.5 rounded border border-[#E5E9E2]"
+                          >
+                            {v}
+                          </span>
+                        ))}
+                        {cat.popularVarieties.length > 4 && (
+                          <span className="text-[10.5px] text-[#8A5A36] font-semibold self-center">
+                            +{cat.popularVarieties.length - 4} more
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Sizing & Packaging */}
+                    <div className="mt-3 text-[11px] text-[#536259]">
+                      <span className="font-semibold text-[#081B15]">Packaging: </span>
+                      <span>{cat.packagingMethod}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Actions */}
+                <div className="p-6 pt-0 border-t border-[#E5E9E2]/60 mt-2 flex items-center justify-between gap-3">
+                  <Link
+                    href={`/${cat.slug}/`}
+                    className="text-xs font-semibold text-[#081B15] hover:text-[#1E4E3B] flex items-center gap-1"
+                  >
+                    <span>View Specifications</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenQuoteModal(cat.name)}
+                    className="btn-primary text-xs py-2 px-3.5 min-h-[38px] rounded-lg"
+                  >
+                    <span>Enquire Bulk Orders</span>
+                  </button>
+                </div>
+
+              </div>
+            ))}
+          </div>
+
+          {filteredCategories.length === 0 && (
+            <div className="text-center py-16 bg-white rounded-2xl border border-[#E5E9E2] p-8">
+              <Search className="w-8 h-8 text-stone-400 mx-auto mb-3" />
+              <h3 className="text-lg font-bold text-[#081B15]">No plant categories matched your search</h3>
+              <p className="text-xs text-[#536259] mt-1 max-w-sm mx-auto">
+                Try searching for general terms like "Palms", "Mango", "Bougainvillea", or clear your filter to browse all available nursery categories.
+              </p>
+              <button
+                onClick={() => {
+                  setSelectedFilter('all');
+                  setSearchQuery('');
+                }}
+                className="mt-4 px-4 py-2 bg-[#081B15] text-white text-xs font-semibold rounded-lg"
+              >
+                Reset Search Filters
+              </button>
+            </div>
+          )}
+
+        </div>
+      </section>
+
+      {/* Bulk Sourcing Protocol Strip */}
+      <section className="py-12 bg-white border-b border-[#E5E9E2]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div className="p-6 rounded-xl bg-[#FAF8F5] border border-[#E5E9E2] flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-[#E2ECE5] text-[#081B15] flex items-center justify-center shrink-0">
+                <Truck className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[#081B15]">Container Truck Staging</h4>
+                <p className="text-xs text-[#536259] mt-1 leading-relaxed">
+                  Consolidate trees, shrubs, and groundcovers in dedicated 20ft, 24ft, or 32ft ventilated container trucks.
+                </p>
+              </div>
+            </div>
+
+            <div className="p-6 rounded-xl bg-[#FAF8F5] border border-[#E5E9E2] flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-[#E2ECE5] text-[#081B15] flex items-center justify-center shrink-0">
+                <CheckCircle2 className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[#081B15]">Real-Time Stock Verification</h4>
+                <p className="text-xs text-[#536259] mt-1 leading-relaxed">
+                  Before confirming orders, our team inspects field batches and shares real photographic evidence of current heights and caliper.
+                </p>
+              </div>
+            </div>
+
+            <div className="p-6 rounded-xl bg-[#FAF8F5] border border-[#E5E9E2] flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-lg bg-[#E2ECE5] text-[#081B15] flex items-center justify-center shrink-0">
+                <MessageCircle className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[#081B15]">WhatsApp BOQ Review</h4>
+                <p className="text-xs text-[#536259] mt-1 leading-relaxed">
+                  Send your landscape architect's BOQ or plant schedule directly to our desk on WhatsApp for fast turn-around.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA Block */}
+      <section className="py-14 bg-[#081B15] text-white">
+        <div className="max-w-3xl mx-auto px-4 text-center">
+          <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#FAF8F5]">
+            Need Specific Plant Sizes or Architect Sizing?
+          </h2>
+          <p className="mt-3 text-xs sm:text-sm text-stone-300 leading-relaxed">
+            Connect directly with our Kadiyam nursery desk. We verify bag diameter, clear stem height, and root-ball readiness for your project timeline.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <button
+              onClick={() => onOpenQuoteModal('Custom Sizing')}
+              className="btn-primary bg-[#B86B45] hover:bg-[#A35936] text-white text-xs py-2.5 px-6 border border-[#DFC07A]/30"
+            >
+              <ShoppingBag className="w-3.5 h-3.5" />
+              <span>Request Wholesale Quotation</span>
+            </button>
+            <a
+              href={NURSERY_CONTACT.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-whatsapp text-xs py-2.5 px-6"
+            >
+              <MessageCircle className="w-3.5 h-3.5 fill-current" />
+              <span>Consult on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  );
+};

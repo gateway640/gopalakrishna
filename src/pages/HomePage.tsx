@@ -1,14 +1,16 @@
 import React from 'react';
 import { SeoHead } from '../components/common/SeoHead';
 import { Hero } from '../components/sections/Hero';
-import { BuyerCategoriesSection } from '../components/sections/BuyerCategoriesSection';
+import { NurseryIntroSection } from '../components/sections/NurseryIntroSection';
 import { PlantCategories } from '../components/sections/PlantCategories';
-import { WhyKadiyamSection } from '../components/sections/WhyKadiyamSection';
-import { BulkOrderSection } from '../components/sections/BulkOrderSection';
+import { WholesaleB2BSection } from '../components/sections/WholesaleB2BSection';
 import { GalleryMasonry } from '../components/sections/GalleryMasonry';
+import { PlantsByCategoryDirectory } from '../components/sections/PlantsByCategoryDirectory';
+import { BuyerCategoriesSection } from '../components/sections/BuyerCategoriesSection';
 import { WholesaleGuidesSection } from '../components/sections/WholesaleGuidesSection';
 import { PanIndiaSupply } from '../components/sections/PanIndiaSupply';
-import { TestimonialsCarousel } from '../components/sections/TestimonialsCarousel';
+import { WhyKadiyamSection } from '../components/sections/WhyKadiyamSection';
+import { BulkOrderSection } from '../components/sections/BulkOrderSection';
 import { FaqAccordion } from '../components/sections/FaqAccordion';
 import { FinalCta } from '../components/sections/FinalCta';
 
@@ -20,10 +22,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'GardenStore',
-    name: 'Sri Gopala Krishna Nursery — Kadiyam Plants Nursery',
+    name: 'Kadiyam Plants Nursery — India’s Wholesale Plant Supplier',
+    alternateName: 'Sri Gopala Krishna Nursery',
     image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80',
     description:
-      'Premier wholesale plant nursery in Kadiyam, Andhra Pradesh supplying 500+ botanical plant varieties, avenue trees, palms, and fruit grafts across India.',
+      'Established wholesale plant nursery in Kadiyam, Andhra Pradesh. Supplying commercial nursery plants, avenue trees, palms, fruit grafts, and landscape plants to bulk buyers across India.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '257/7, Veeravaram Road',
@@ -47,43 +50,49 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
   return (
     <>
       <SeoHead
-        title="Wholesale Plants India | Sri Gopala Krishna Nursery Kadiyam"
-        description="Source wholesale plants in India direct from Kadiyam, Andhra Pradesh. 500+ varieties of avenue trees, palms, fruit grafts & landscape shrubs for projects nationwide."
+        title="India’s Wholesale Plant Nursery | Kadiyam Plants Nursery"
+        description="Kadiyam Plants Nursery is an established wholesale plant nursery in Kadiyam, Andhra Pradesh. Supplying wholesale nursery plants, avenue trees, palms, fruit grafts, and landscaping plants to buyers across India."
         canonicalPath="/"
         jsonLd={schema}
       />
 
-      {/* Section B — Wholesale Hero */}
+      {/* SECTION 1 — IMMERSIVE HERO WITH CATEGORY RAIL */}
       <Hero onOpenQuoteModal={onOpenQuoteModal} />
 
-      {/* Section C — Wholesale Buyer Categories */}
-      <BuyerCategoriesSection />
+      {/* SECTION 2 — NURSERY IDENTITY: "Rooted in Kadiyam. Ready for Wholesale Enquiries." */}
+      <NurseryIntroSection onOpenQuoteModal={onOpenQuoteModal} />
 
-      {/* Section D — Plant Category Catalogue */}
+      {/* SECTION 3 — PLANT COLLECTIONS: Asymmetrical Catalogue Grid */}
       <PlantCategories />
 
-      {/* Section E — Why Source Plants from Kadiyam? */}
-      <WhyKadiyamSection />
+      {/* SECTION 4 — WHOLESALE SUPPLY: "Wholesale Plants for Projects Across India" */}
+      <WholesaleB2BSection onOpenQuoteModal={onOpenQuoteModal} />
 
-      {/* Section F — Bulk-Order Conversion Block */}
-      <BulkOrderSection />
-
-      {/* Section G — Project and Nursery Imagery */}
+      {/* SECTION 5 — NURSERY PHOTOGRAPHIC STORY: Magazine Collage */}
       <GalleryMasonry />
 
-      {/* Section H — Wholesale Buying Guide */}
+      {/* SECTION 6 — PLANTS BY CATEGORY: 12-Category Complete Directory */}
+      <PlantsByCategoryDirectory />
+
+      {/* SECTION 7 — WHO BUYS FROM A WHOLESALE NURSERY? */}
+      <BuyerCategoriesSection />
+
+      {/* GODAVARI DELTA ROOTS & ADVANTAGE */}
+      <WhyKadiyamSection />
+
+      {/* SECTION 8 — WHOLESALE BUYING GUIDES */}
       <WholesaleGuidesSection />
 
-      {/* Section I — Nationwide Service & State Routes */}
+      {/* SECTION 9 — NATIONWIDE CORRIDORS & LOGISTICS */}
       <PanIndiaSupply />
 
-      {/* Client Testimonials */}
-      <TestimonialsCarousel />
+      {/* SECTION 10 — BULK ENQUIRY (Dark Botanical Glass Architecture) */}
+      <BulkOrderSection />
 
-      {/* Section J — FAQs */}
+      {/* FAQS & ACCORDION */}
       <FaqAccordion />
 
-      {/* Section K — Final CTA */}
+      {/* FINAL DIRECT CONSULTATION CTA */}
       <FinalCta onOpenQuoteModal={onOpenQuoteModal} />
     </>
   );

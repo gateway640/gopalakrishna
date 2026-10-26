@@ -18,7 +18,7 @@ export const CategoriesDirectoryPage: React.FC<{ onOpenQuoteModal: (cat?: string
       <Breadcrumbs items={[{ label: 'Plant Categories' }]} />
 
       {/* Hero Header */}
-      <section className="py-14 lg:py-20 bg-[#173F32] text-white">
+      <section className="py-14 lg:py-20 bg-[#06140F] text-white">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#B86B45] text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
             <Leaf className="w-3.5 h-3.5" />
@@ -57,12 +57,12 @@ export const CategoriesDirectoryPage: React.FC<{ onOpenQuoteModal: (cat?: string
                       <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#B86B45]">
                         {cat.varietyCount} in Stock
                       </span>
-                      <span className="text-xs font-semibold px-2 py-0.5 rounded bg-white border border-[#E1E5DC] text-[#356B4B]">
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded bg-white border border-[#E1E5DC] text-[#1E4E3B]">
                         Wholesale & Bulk Ready
                       </span>
                     </div>
 
-                    <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#173F32] mt-1.5">
+                    <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15] mt-1.5">
                       {cat.name}
                     </h2>
 
@@ -72,11 +72,11 @@ export const CategoriesDirectoryPage: React.FC<{ onOpenQuoteModal: (cat?: string
 
                     <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-3 border-t border-[#E1E5DC]">
                       <div>
-                        <strong className="text-[#173F32]">Popular Cultivars: </strong>
+                        <strong className="text-[#081B15]">Popular Cultivars: </strong>
                         <span className="text-[#60685F]">{cat.popularVarieties.join(', ')}</span>
                       </div>
                       <div>
-                        <strong className="text-[#173F32]">Packaging: </strong>
+                        <strong className="text-[#081B15]">Packaging: </strong>
                         <span className="text-[#60685F]">{cat.packagingMethod}</span>
                       </div>
                     </div>

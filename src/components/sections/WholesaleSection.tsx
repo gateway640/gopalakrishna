@@ -53,7 +53,7 @@ export const WholesaleSection: React.FC<WholesaleSectionProps> = ({ onOpenQuoteM
                 {buyerSegments.map((segment, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2.5 py-2 px-3 rounded-lg bg-[#0E241A]/60 border border-emerald-900/50 text-xs text-stone-200"
+                    className="flex items-center gap-2.5 py-2 px-3 rounded-lg bg-[#06140F]/60 border border-emerald-900/50 text-xs text-stone-200"
                   >
                     <div className="w-1.5 h-1.5 rounded-full bg-[#C49746]" />
                     <span className="font-medium">{segment}</span>
@@ -114,7 +114,7 @@ export const WholesaleSection: React.FC<WholesaleSectionProps> = ({ onOpenQuoteM
               />
 
               {/* Floating Logistics Stat Badge */}
-              <div className="absolute bottom-6 left-6 right-6 p-5 bg-[#0E241A]/95 backdrop-blur-md rounded-xl border border-emerald-900/80 text-left">
+              <div className="absolute bottom-6 left-6 right-6 p-5 bg-[#06140F]/95 backdrop-blur-md rounded-xl border border-emerald-900/80 text-left">
                 <div className="text-[11px] font-mono text-[#C49746] uppercase tracking-wider mb-1">
                   Dedicated Transport Fleet
                 </div>

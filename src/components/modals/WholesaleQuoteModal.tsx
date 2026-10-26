@@ -276,7 +276,7 @@ export const WholesaleQuoteModal: React.FC<WholesaleQuoteModalProps> = ({
             <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
               <button
                 type="submit"
-                className="w-full sm:flex-1 py-3.5 px-4 text-xs font-semibold text-white bg-[#163828] hover:bg-[#1d5337] rounded-xl transition-all shadow flex items-center justify-center gap-2"
+                className="btn-primary w-full sm:flex-1 py-3 px-4 text-xs font-semibold"
               >
                 <Send className="w-4 h-4" />
                 <span>Submit Quote Request</span>
@@ -286,7 +286,7 @@ export const WholesaleQuoteModal: React.FC<WholesaleQuoteModalProps> = ({
                 href={generateWhatsAppMessage()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto py-3.5 px-6 text-xs font-semibold text-emerald-950 bg-emerald-400 hover:bg-emerald-300 rounded-xl transition-all shadow flex items-center justify-center gap-2"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-semibold text-white bg-[#1B5E20] hover:bg-[#2E7D32] transition-all shadow border border-[#4CAF50]/30"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
                 <span>Send via WhatsApp</span>
@@ -296,15 +296,15 @@ export const WholesaleQuoteModal: React.FC<WholesaleQuoteModalProps> = ({
         ) : (
           /* Confirmation State */
           <div className="p-8 sm:p-12 text-center flex flex-col items-center">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 text-[#1d5337] flex items-center justify-center mb-4">
-              <CheckCircle2 className="w-8 h-8" />
+            <div className="w-16 h-16 rounded-full bg-[#D5E6A2]/20 text-[#102F25] flex items-center justify-center mb-4 border border-[#D5E6A2]/40">
+              <CheckCircle2 className="w-8 h-8 text-[#102F25]" />
             </div>
 
-            <h4 className="font-serif-editorial text-2xl font-bold text-[#163828]">
+            <h4 className="font-serif-editorial text-2xl font-bold text-[#102F25]">
               Quote Request Generated!
             </h4>
-            <p className="text-xs sm:text-sm text-stone-600 mt-2 max-w-md">
-              Thank you, {fullName || 'Valued Partner'}. Our Kadiyam wholesale desk has logged your requirement for {destinationState}. We will contact you at <span className="font-mono font-bold text-[#163828]">{phone}</span> within 2–4 business hours with an itemized rate estimate.
+            <p className="text-xs sm:text-sm text-[#536259] mt-2 max-w-md">
+              Thank you, {fullName || 'Valued Partner'}. Our Kadiyam wholesale desk has logged your requirement for {destinationState}. We will contact you at <span className="font-mono font-bold text-[#102F25]">{phone}</span> within 2–4 business hours with an itemized rate estimate.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
@@ -312,7 +312,7 @@ export const WholesaleQuoteModal: React.FC<WholesaleQuoteModalProps> = ({
                 href={generateWhatsAppMessage()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 text-xs font-semibold text-emerald-950 bg-emerald-400 hover:bg-emerald-300 rounded-xl transition-all flex items-center gap-2 shadow"
+                className="btn-primary px-6 py-3 text-xs"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
                 <span>Fast-Track on WhatsApp</span>
@@ -320,7 +320,7 @@ export const WholesaleQuoteModal: React.FC<WholesaleQuoteModalProps> = ({
 
               <button
                 onClick={onClose}
-                className="px-6 py-3 text-xs font-semibold text-stone-700 bg-stone-200 hover:bg-stone-300 rounded-xl transition-all"
+                className="btn-secondary px-6 py-3 text-xs"
               >
                 Close Window
               </button>

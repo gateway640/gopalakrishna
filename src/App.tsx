@@ -7,7 +7,9 @@ import { WholesaleQuoteModal } from './components/modals/WholesaleQuoteModal';
 // Pages
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
+import { PlantCataloguePage } from './pages/PlantCataloguePage';
 import { CategoriesDirectoryPage } from './pages/CategoriesDirectoryPage';
+import { WholesaleNurseryIndiaPage } from './pages/WholesaleNurseryIndiaPage';
 import { WholesalePillarPage } from './pages/WholesalePillarPage';
 import { WholesaleSupplierPage } from './pages/WholesaleSupplierPage';
 import { CategoryDetailPage } from './pages/CategoryDetailPage';
@@ -48,10 +50,17 @@ function AppContent() {
       return <ContactPage />;
     }
 
-    if (currentPath === '/plant-categories/') {
-      return <CategoriesDirectoryPage onOpenQuoteModal={handleOpenQuoteModal} />;
+    // Dedicated Plant Catalogue (Section 6)
+    if (currentPath === '/plant-catalogue/' || currentPath === '/plant-categories/') {
+      return <PlantCataloguePage onOpenQuoteModal={handleOpenQuoteModal} />;
     }
 
+    // Core Wholesale Landing Page (Section 7)
+    if (currentPath === '/wholesale-plant-nursery-india/') {
+      return <WholesaleNurseryIndiaPage onOpenQuoteModal={handleOpenQuoteModal} />;
+    }
+
+    // Wholesale Plants Sourcing & Nationwide Supply Page
     if (currentPath === '/wholesale-plants-india/') {
       return <WholesalePillarPage onOpenQuoteModal={() => handleOpenQuoteModal()} />;
     }
@@ -60,9 +69,10 @@ function AppContent() {
       return <WholesaleSupplierPage onOpenQuoteModal={() => handleOpenQuoteModal()} />;
     }
 
-    // 3. Category Detail Pages (e.g. /wholesale-fruit-plants/)
+    // 3. Category Detail Pages (e.g. /wholesale-fruit-plants/, /wholesale-palm-plants/, /wholesale-palm-trees/)
     const matchedCategory = PLANT_CATEGORIES.find(
-      (cat) => `/${cat.slug}/` === currentPath
+      (cat) => `/${cat.slug}/` === currentPath || 
+               (cat.slug === 'wholesale-palm-plants' && currentPath === '/wholesale-palm-trees/')
     );
     if (matchedCategory) {
       return <CategoryDetailPage category={matchedCategory} onOpenQuoteModal={handleOpenQuoteModal} />;
@@ -94,7 +104,7 @@ function AppContent() {
       return <BlogListingPage />;
     }
 
-    // 8. Blog Detail Pages (e.g. /blog/wholesale-plants-india-buyers-guide/)
+    // 8. Blog Detail Pages (e.g. /blog/wholesale-plant-nursery-india-bulk-buyer-guide/)
     if (currentPath.startsWith('/blog/')) {
       const slug = currentPath.replace(/^\/blog\//, '').replace(/\/$/, '');
       const matchedPost = BLOG_POSTS.find((p) => p.slug === slug);
@@ -105,18 +115,18 @@ function AppContent() {
 
     // 9. 404 Not Found Page
     return (
-      <div className="py-24 text-center px-4 max-w-xl mx-auto space-y-4">
-        <h1 className="font-serif-editorial text-4xl font-bold text-[#173F32]">Page Not Found</h1>
-        <p className="text-sm text-[#60685F]">
-          The page you are looking for does not exist or may have been relocated.
+      <div className="pt-24 pb-20 text-center px-4 max-w-xl mx-auto space-y-4">
+        <h1 className="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#081B15]">Page Not Found</h1>
+        <p className="text-sm text-[#536259]">
+          The page you requested could not be located. Explore our wholesale plant categories or return to the homepage.
         </p>
         <div className="pt-4 flex flex-wrap justify-center gap-3">
           <Link href="/" className="btn-primary">
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Homepage</span>
           </Link>
-          <Link href="/plant-categories/" className="btn-secondary">
-            <span>Explore Plant Categories</span>
+          <Link href="/plant-catalogue/" className="btn-secondary">
+            <span>Browse Plant Catalogue</span>
           </Link>
         </div>
       </div>
@@ -124,8 +134,8 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#242923]">
-      {/* Sticky Header */}
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#14201A]">
+      {/* Rebuilt Sticky Navigation Bar */}
       <Navbar onOpenQuoteModal={handleOpenQuoteModal} />
 
       {/* Main Routed Content */}
@@ -133,17 +143,17 @@ function AppContent() {
         {renderCurrentRoute()}
       </main>
 
-      {/* Footer */}
-      <Footer />
+      {/* Rebuilt Footer */}
+      <Footer onOpenQuoteModal={handleOpenQuoteModal} />
 
-      {/* Floating Action Button (Clean, Non-intrusive) */}
-      <div className="fixed bottom-6 right-6 z-30 flex flex-col items-end gap-3 pointer-events-auto">
+      {/* Floating Action Button (Dignified, Non-intrusive) */}
+      <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2.5 pointer-events-auto">
         <button
           onClick={() => handleOpenQuoteModal()}
-          className="hidden md:flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#173F32] text-white text-xs font-semibold shadow-xl border border-emerald-800 hover:bg-[#123328] transition-all transform hover:scale-105"
+          className="hidden md:flex items-center gap-2 px-4.5 py-2.5 rounded-full bg-[#D5E6A2] text-[#102F25] text-xs font-semibold shadow-xl border border-[#102F25]/20 hover:bg-[#c2d787] transition-all transform hover:-translate-y-0.5 cursor-pointer"
         >
-          <ShoppingBag className="w-4 h-4 text-[#B86B45]" />
-          <span>Bulk Quote</span>
+          <ShoppingBag className="w-4 h-4 text-[#102F25]" />
+          <span>REQUEST BULK QUOTE</span>
         </button>
 
         <a
@@ -151,9 +161,11 @@ function AppContent() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Direct WhatsApp Chat"
-          className="w-13 h-13 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-[#0B3319] shadow-2xl flex items-center justify-center transition-all transform hover:scale-110 border-2 border-white"
+          className="w-12 h-12 rounded-full bg-[#1B5E20] hover:bg-[#2E7D32] text-white shadow-xl flex items-center justify-center transition-all transform hover:scale-105 border-2 border-white/80"
         >
-          <MessageCircle className="w-7 h-7 fill-current" />
+          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.53 1.771.82 2.796.82 3.18 0 5.767-2.587 5.768-5.766.001-3.182-2.585-5.767-5.768-5.767zm7.575 5.766c-.002 4.175-3.4 7.572-7.575 7.572-1.328 0-2.483-.344-3.528-.963l-4.143 1.087 1.107-4.041c-.689-1.096-1.011-2.298-1.01-3.655.002-4.175 3.4-7.572 7.576-7.572 4.174 0 7.573 3.398 7.573 7.572z"/>
+          </svg>
         </a>
       </div>
 

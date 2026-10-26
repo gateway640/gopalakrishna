@@ -51,13 +51,13 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({ category
 
       <Breadcrumbs
         items={[
-          { label: 'Plant Categories', href: '/plant-categories/' },
+          { label: 'Plant Catalogue', href: '/plant-catalogue/' },
           { label: category.name },
         ]}
       />
 
       {/* Hero Banner */}
-      <section className="py-14 lg:py-20 bg-[#173F32] text-white">
+      <section className="py-14 lg:py-20 bg-[#06140F] text-white">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
@@ -111,13 +111,13 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({ category
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC]">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#356B4B] mb-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#1E4E3B] mb-2">
                 Commercial Uses
               </div>
               <ul className="space-y-1.5 text-xs text-[#242923]">
                 {category.commercialApplications.map((app, i) => (
                   <li key={i} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#356B4B] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1E4E3B] shrink-0" />
                     <span>{app}</span>
                   </li>
                 ))}
@@ -125,7 +125,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({ category
             </div>
 
             <div className="p-6 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC]">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#356B4B] mb-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#1E4E3B] mb-2">
                 Packaging & Road Transit
               </div>
               <p className="text-xs text-[#60685F] leading-relaxed">
@@ -134,7 +134,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({ category
             </div>
 
             <div className="p-6 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC]">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#356B4B] mb-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#1E4E3B] mb-2">
                 Soil & Site Suitability
               </div>
               <p className="text-xs text-[#60685F] leading-relaxed">
@@ -149,7 +149,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({ category
       <section className="py-16 bg-[#F7F5EE] border-b border-[#E1E5DC]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#173F32]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15]">
               Popular {category.name} Cultivars in Stock
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-[#60685F]">
@@ -164,12 +164,12 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({ category
                 className="p-4 bg-white rounded-xl border border-[#E1E5DC] shadow-sm flex items-center justify-between"
               >
                 <div>
-                  <div className="font-semibold text-sm text-[#173F32]">{variety}</div>
+                  <div className="font-semibold text-sm text-[#081B15]">{variety}</div>
                   <div className="text-[11px] text-[#60685F]">Grown in Kadiyam Delta soil</div>
                 </div>
                 <button
                   onClick={() => onOpenQuoteModal(variety)}
-                  className="text-xs font-semibold text-[#356B4B] hover:text-[#173F32] flex items-center gap-1"
+                  className="text-xs font-semibold text-[#1E4E3B] hover:text-[#081B15] flex items-center gap-1"
                 >
                   <span>Quote</span>
                   <ArrowRight className="w-3 h-3" />
@@ -181,7 +181,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({ category
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-14 bg-[#173F32] text-white text-center">
+      <section className="py-14 bg-[#06140F] text-white text-center">
         <div className="max-w-2xl mx-auto px-4">
           <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-white">
             Need Wholesale {category.name} for Your Project?

@@ -1,27 +1,27 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Logo } from '../common/Logo';
+import { NURSERY_CONTACT } from '../../data/nurseryData';
 import { 
-  MessageCircle, 
+  ChevronDown, 
   Menu, 
   X, 
-  ChevronDown, 
-  ArrowUpRight, 
   ArrowRight,
-  Sprout,
-  Truck,
+  ArrowUpRight,
+  Search,
+  TreePine,
+  Flower2,
+  Trees,
+  Leaf,
+  Palmtree,
+  Sparkles,
   Building2,
+  Hotel,
+  Landmark,
   MapPin,
-  BookOpen,
-  ShieldCheck,
-  PhoneCall
+  Compass
 } from 'lucide-react';
-import { 
-  NURSERY_CONTACT, 
-  PLANT_CATEGORIES, 
-  BUYER_INDUSTRIES, 
-  CITY_LOCATIONS 
-} from '../../data/nurseryData';
 import { Link, useRouter } from '../../context/RouterContext';
+import { PlantSearchModal } from '../modals/PlantSearchModal';
 
 interface NavbarProps {
   onOpenQuoteModal: (topic?: string) => void;
@@ -29,22 +29,57 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
   const { currentPath } = useRouter();
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<'catalogue' | 'wholesale' | 'locations' | 'guides' | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const navRef = useRef<HTMLDivElement>(null);
+  const [searchModalOpen, setSearchModalOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  
+  const [mobileAccordion, setMobileAccordion] = useState<{
+    catalogue: boolean;
+    wholesale: boolean;
+    locations: boolean;
+  }>({
+    catalogue: false,
+    wholesale: false,
+    locations: false,
+  });
 
+  const navRef = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Monitor scroll for subtle height / background opacity transition
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 25);
+      setIsScrolled(window.scrollY > 24);
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Handle escape key to close menus
+  // Handle body scroll-lock when mobile drawer is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
+  // Handle outside click to close dropdowns
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setActiveDropdown(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Escape key handler
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -56,678 +91,687 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Handle outside click
-  useEffect(() => {
-    const handleOutsideClick = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setActiveDropdown(null);
-      }
-    };
-    document.addEventListener('click', handleOutsideClick);
-    return () => document.removeEventListener('click', handleOutsideClick);
-  }, []);
-
-  // Hover management with smooth delay to avoid flicker
-  const handleMouseEnter = (menuKey: string) => {
-    if (dropdownTimeoutRef.current) {
-      clearTimeout(dropdownTimeoutRef.current);
-    }
-    setActiveDropdown(menuKey);
+  const handleMouseEnter = (menu: 'catalogue' | 'wholesale' | 'locations' | 'guides') => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setActiveDropdown(menu);
   };
 
   const handleMouseLeave = () => {
-    dropdownTimeoutRef.current = setTimeout(() => {
+    timeoutRef.current = setTimeout(() => {
       setActiveDropdown(null);
     }, 180);
   };
 
   const closeMenus = () => {
-    if (dropdownTimeoutRef.current) {
-      clearTimeout(dropdownTimeoutRef.current);
-    }
     setActiveDropdown(null);
     setMobileMenuOpen(false);
   };
 
-  // Top featured categories for mega menu preview
-  const featuredCategories = PLANT_CATEGORIES.slice(0, 8);
-  const topIndustries = BUYER_INDUSTRIES.slice(0, 5);
-  const primaryCities = CITY_LOCATIONS.slice(0, 8);
+  const plantCategoriesList = [
+    { name: 'Fruit Plants', slug: 'wholesale-fruit-plants', icon: TreePine, desc: 'Mangoes, guavas, coconuts & commercial orchard grafts' },
+    { name: 'Flowering Plants', slug: 'wholesale-flowering-plants', icon: Flower2, desc: 'Bougainvillea, hibiscus, plumeria & flowering hedges' },
+    { name: 'Avenue Trees', slug: 'wholesale-avenue-trees', icon: Trees, desc: 'Tabebuia, peltophorum, gulmohar & civic shade trees' },
+    { name: 'Ornamental Plants', slug: 'wholesale-ornamental-plants', icon: Leaf, desc: 'Crotons, dracaena, cordylines & colorful foliage' },
+    { name: 'Palms & Cycads', slug: 'wholesale-palm-plants', icon: Palmtree, desc: 'Royal, foxtail, areca, bismarckia & cycads' },
+    { name: 'Bamboo Plants', slug: 'wholesale-bamboo-plants', icon: Sparkles, desc: 'Golden, privacy & boundary windbreak bamboos' },
+    { name: 'Indoor Plants', slug: 'wholesale-indoor-plants', icon: Leaf, desc: 'Air-purifiers, snake plants, ZZ plants & atriums' },
+    { name: 'Outdoor Plants', slug: 'wholesale-outdoor-plants', icon: Trees, desc: 'Hardened sun-loving shrubs & boundary hedges' },
+    { name: 'Bonsai & Topiary', slug: 'wholesale-bonsai-topiary', icon: Sparkles, desc: 'Ficus panda globes, cones & architectural specimens' },
+    { name: 'Ground Covers', slug: 'wholesale-ground-covers', icon: Leaf, desc: 'Wedelia, mondo grass & low-maintenance lawns' },
+  ];
+
+  const wholesaleSupplyList = [
+    { title: 'Wholesale Plant Nursery in India', path: '/wholesale-plant-nursery-india/', desc: 'Direct farm-gate supply overview and Kadiyam operations' },
+    { title: 'Bulk Plant Orders (National)', path: '/wholesale-plants-india/', desc: 'Volume procurement process and consolidated container dispatch' },
+    { title: 'Plants for Landscaping Projects', path: '/bulk-plants-for-landscaping-projects/', desc: 'BOQ fulfillment for commercial landscape contractors' },
+    { title: 'Plants for Resorts & Hotels', path: '/plant-supply-for-resorts/', desc: 'Lush tropical aesthetics, poolside palms & fragrant borders' },
+    { title: 'Plants for Builders & Developers', path: '/plant-supply-for-builders/', desc: 'Direct supply for townships, IT parks & gated communities' },
+  ];
+
+  const priorityLocations = [
+    { state: 'Andhra Pradesh', path: '/wholesale-plants-india/andhra-pradesh/vijayawada/', hub: 'Vijayawada, Vizag, Guntur, Rajahmundry' },
+    { state: 'Telangana', path: '/wholesale-plants-india/telangana/hyderabad/', hub: 'Hyderabad, Warangal, Medchal' },
+    { state: 'Karnataka', path: '/wholesale-plants-india/karnataka/bengaluru/', hub: 'Bengaluru, Mysuru, Hubballi' },
+    { state: 'Tamil Nadu', path: '/wholesale-plants-india/tamil-nadu/chennai/', hub: 'Chennai, Coimbatore, Madurai' },
+    { state: 'Maharashtra', path: '/wholesale-plants-india/maharashtra/mumbai/', hub: 'Mumbai, Pune, Nagpur, Nashik' },
+    { state: 'Delhi NCR', path: '/wholesale-plants-india/delhi-ncr/', hub: 'Delhi, Gurugram, Noida, Faridabad' },
+  ];
 
   return (
     <>
-      {/* Floating Glassmorphic Navigation Capsule */}
-      <div 
+      {/* Floating Dark Botanical Glass Capsule Container */}
+      <header
         ref={navRef}
-        className="fixed top-3.5 sm:top-5 left-0 right-0 z-50 px-3 sm:px-6 lg:px-8 max-w-[1360px] mx-auto pointer-events-none"
+        className={`fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 lg:px-8 pointer-events-none transition-all duration-300 ${
+          isScrolled ? 'pt-2 sm:pt-3' : 'pt-4 sm:pt-5 lg:pt-6'
+        }`}
       >
-        <header
-          className={`pointer-events-auto transition-all duration-300 w-full flex items-center justify-between ${
-            isScrolled
-              ? 'glass-nav-capsule-scrolled py-2.5 px-4 sm:px-6'
-              : 'glass-nav-capsule py-3 px-4 sm:px-6'
-          }`}
-          style={{ minHeight: isScrolled ? '68px' : '74px' }}
-        >
-          {/* Zone 1: Exact Original Logo */}
-          <Link
-            href="/"
-            onClick={closeMenus}
-            className="flex items-center shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2A5C45] rounded-lg"
+        <div className="max-w-[1440px] mx-auto pointer-events-auto">
+          {/* Main Floating Capsule */}
+          <div
+            className={`w-full transition-all duration-300 rounded-full ${
+              isScrolled ? 'glass-nav-capsule-scrolled' : 'glass-nav-capsule'
+            } px-4 sm:px-6 flex items-center justify-between ${
+              isScrolled ? 'h-[66px] sm:h-[70px]' : 'h-[72px] sm:h-[78px]'
+            }`}
           >
-            <Logo variant="light" showSubtitle={true} />
-          </Link>
-
-          {/* Zone 2: Single-Line Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-1 text-[13.5px] font-medium text-[#14201A]">
-            {/* 1. Plants Mega Menu */}
-            <div 
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('plants')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveDropdown(activeDropdown === 'plants' ? null : 'plants')}
-                className={`flex items-center gap-1 px-3 py-2 rounded-xl transition-colors duration-150 ${
-                  activeDropdown === 'plants'
-                    ? 'bg-[#0F2D24]/10 text-[#0F2D24] font-semibold'
-                    : 'text-[#2A3831] hover:text-[#0F2D24] hover:bg-[#0F2D24]/5'
-                }`}
-                aria-expanded={activeDropdown === 'plants'}
-              >
-                <span>Plants</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 text-[#536259] ${activeDropdown === 'plants' ? 'rotate-180 text-[#0F2D24]' : ''}`} />
-              </button>
-
-              {/* Plants Floating Mega Dropdown */}
-              {activeDropdown === 'plants' && (
-                <div 
-                  className="absolute top-full left-0 mt-3 w-[620px] glass-mega-menu p-6 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
-                  onMouseEnter={() => handleMouseEnter('plants')}
-                  onMouseLeave={handleMouseLeave}
-                >
-                  <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-[#E5E9E2]">
-                    <div className="flex items-center gap-2">
-                      <Sprout className="w-4 h-4 text-[#2A5C45]" />
-                      <span className="text-xs font-semibold tracking-wider uppercase text-[#0F2D24]">
-                        Plant Collections Grown in Kadiyam
-                      </span>
-                    </div>
-                    <Link
-                      href="/plant-categories/"
-                      onClick={closeMenus}
-                      className="text-xs font-medium text-[#2A5C45] hover:text-[#0F2D24] flex items-center gap-1 group/link"
-                    >
-                      <span>All 13 Categories</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 transition-transform" />
-                    </Link>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {featuredCategories.map((cat) => (
-                      <Link
-                        key={cat.id}
-                        href={`/${cat.slug}/`}
-                        onClick={closeMenus}
-                        className="p-2.5 rounded-xl hover:bg-[#0F2D24]/5 transition-colors group flex items-start gap-2.5"
-                      >
-                        <div className="w-9 h-9 rounded-lg bg-[#E2ECE5] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#2A5C45] group-hover:text-white text-[#0F2D24] transition-colors">
-                          <Sprout className="w-4 h-4" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="text-xs font-semibold text-[#0F2D24] group-hover:text-[#2A5C45] truncate">
-                            {cat.name}
-                          </div>
-                          <div className="text-[11px] text-[#536259] line-clamp-1 font-normal mt-0.5">
-                            {cat.shortDesc}
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-[#E5E9E2] flex items-center justify-between bg-[#F4EFE6]/70 p-3 rounded-xl">
-                    <span className="text-xs text-[#536259]">
-                      Need custom root-balled mature specimens or avenue trees?
-                    </span>
-                    <button
-                      onClick={() => {
-                        closeMenus();
-                        onOpenQuoteModal('Wholesale Plant Enquiry');
-                      }}
-                      className="text-xs font-semibold text-[#0F2D24] hover:text-[#2A5C45] flex items-center gap-1 underline underline-offset-2"
-                    >
-                      <span>Inquire Variety</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 2. Wholesale Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('wholesale')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveDropdown(activeDropdown === 'wholesale' ? null : 'wholesale')}
-                className={`flex items-center gap-1 px-3 py-2 rounded-xl transition-colors duration-150 ${
-                  activeDropdown === 'wholesale'
-                    ? 'bg-[#0F2D24]/10 text-[#0F2D24] font-semibold'
-                    : 'text-[#2A3831] hover:text-[#0F2D24] hover:bg-[#0F2D24]/5'
-                }`}
-                aria-expanded={activeDropdown === 'wholesale'}
-              >
-                <span>Wholesale</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 text-[#536259] ${activeDropdown === 'wholesale' ? 'rotate-180 text-[#0F2D24]' : ''}`} />
-              </button>
-
-              {activeDropdown === 'wholesale' && (
-                <div 
-                  className="absolute top-full left-0 mt-3 w-[460px] glass-mega-menu p-5 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
-                  onMouseEnter={() => handleMouseEnter('wholesale')}
-                  onMouseLeave={handleMouseLeave}
-                >
-                  <div className="space-y-1.5">
-                    <Link
-                      href="/wholesale-plants-india/"
-                      onClick={closeMenus}
-                      className="p-3 rounded-xl hover:bg-[#0F2D24]/5 transition-colors group flex items-start gap-3"
-                    >
-                      <div className="w-9 h-9 rounded-lg bg-[#E2ECE5] flex items-center justify-center shrink-0 text-[#0F2D24] group-hover:bg-[#0F2D24] group-hover:text-white transition-colors">
-                        <Truck className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-[#0F2D24] group-hover:text-[#2A5C45]">
-                          Wholesale Plants India — Main Hub
-                        </div>
-                        <div className="text-[11px] text-[#536259] mt-0.5">
-                          Full nursery capabilities, root-balled trees, farm gate pricing, and pan-India logistics.
-                        </div>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/wholesale-plant-supplier-india/"
-                      onClick={closeMenus}
-                      className="p-3 rounded-xl hover:bg-[#0F2D24]/5 transition-colors group flex items-start gap-3"
-                    >
-                      <div className="w-9 h-9 rounded-lg bg-[#E2ECE5] flex items-center justify-center shrink-0 text-[#0F2D24] group-hover:bg-[#0F2D24] group-hover:text-white transition-colors">
-                        <ShieldCheck className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-[#0F2D24] group-hover:text-[#2A5C45]">
-                          Wholesale Plant Supplier Standards
-                        </div>
-                        <div className="text-[11px] text-[#536259] mt-0.5">
-                          Quality assurance, Godavari Delta silt cultivation, nursery visit guidelines, and packing specs.
-                        </div>
-                      </div>
-                    </Link>
-                  </div>
-
-                  <div className="mt-3.5 pt-3 border-t border-[#E5E9E2] flex items-center justify-between">
-                    <span className="text-[11px] text-[#536259]">
-                      Minimum bulk truckload & container inquiries
-                    </span>
-                    <button
-                      onClick={() => {
-                        closeMenus();
-                        onOpenQuoteModal('Wholesale Supply');
-                      }}
-                      className="text-xs font-semibold text-[#0F2D24] hover:text-[#2A5C45] flex items-center gap-1"
-                    >
-                      <span>Request Quote</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 3. Industries Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('industries')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveDropdown(activeDropdown === 'industries' ? null : 'industries')}
-                className={`flex items-center gap-1 px-3 py-2 rounded-xl transition-colors duration-150 ${
-                  activeDropdown === 'industries'
-                    ? 'bg-[#0F2D24]/10 text-[#0F2D24] font-semibold'
-                    : 'text-[#2A3831] hover:text-[#0F2D24] hover:bg-[#0F2D24]/5'
-                }`}
-                aria-expanded={activeDropdown === 'industries'}
-              >
-                <span>Industries</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 text-[#536259] ${activeDropdown === 'industries' ? 'rotate-180 text-[#0F2D24]' : ''}`} />
-              </button>
-
-              {activeDropdown === 'industries' && (
-                <div 
-                  className="absolute top-full left-0 mt-3 w-[480px] glass-mega-menu p-5 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
-                  onMouseEnter={() => handleMouseEnter('industries')}
-                  onMouseLeave={handleMouseLeave}
-                >
-                  <div className="text-xs font-semibold tracking-wider uppercase text-[#0F2D24] pb-2.5 mb-2 border-b border-[#E5E9E2]">
-                    Dedicated Project Solutions
-                  </div>
-
-                  <div className="space-y-1">
-                    {topIndustries.map((ind) => (
-                      <Link
-                        key={ind.id}
-                        href={ind.path}
-                        onClick={closeMenus}
-                        className="p-2 rounded-lg hover:bg-[#0F2D24]/5 transition-colors group flex items-start gap-2.5"
-                      >
-                        <Building2 className="w-4 h-4 text-[#2A5C45] shrink-0 mt-0.5 group-hover:text-[#0F2D24]" />
-                        <div>
-                          <div className="text-xs font-semibold text-[#0F2D24] group-hover:text-[#2A5C45]">
-                            {ind.title}
-                          </div>
-                          <div className="text-[11px] text-[#536259] line-clamp-1">
-                            {ind.shortDescription}
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 4. Locations Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('locations')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveDropdown(activeDropdown === 'locations' ? null : 'locations')}
-                className={`flex items-center gap-1 px-3 py-2 rounded-xl transition-colors duration-150 ${
-                  activeDropdown === 'locations'
-                    ? 'bg-[#0F2D24]/10 text-[#0F2D24] font-semibold'
-                    : 'text-[#2A3831] hover:text-[#0F2D24] hover:bg-[#0F2D24]/5'
-                }`}
-                aria-expanded={activeDropdown === 'locations'}
-              >
-                <span>Locations</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 text-[#536259] ${activeDropdown === 'locations' ? 'rotate-180 text-[#0F2D24]' : ''}`} />
-              </button>
-
-              {activeDropdown === 'locations' && (
-                <div 
-                  className="absolute top-full left-0 mt-3 w-[460px] glass-mega-menu p-5 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
-                  onMouseEnter={() => handleMouseEnter('locations')}
-                  onMouseLeave={handleMouseLeave}
-                >
-                  <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#E5E9E2]">
-                    <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[#2A5C45]" />
-                      <span className="text-xs font-semibold tracking-wider uppercase text-[#0F2D24]">
-                        Pan-India Delivery Hubs
-                      </span>
-                    </div>
-                    <Link
-                      href="/locations/"
-                      onClick={closeMenus}
-                      className="text-xs font-medium text-[#2A5C45] hover:text-[#0F2D24] flex items-center gap-1"
-                    >
-                      <span>All 28+ States</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2">
-                    {primaryCities.map((city) => (
-                      <Link
-                        key={city.slug}
-                        href={city.path}
-                        onClick={closeMenus}
-                        className="px-2.5 py-1.5 rounded-lg hover:bg-[#0F2D24]/5 transition-colors group flex items-center justify-between"
-                      >
-                        <span className="text-xs font-medium text-[#0F2D24] group-hover:text-[#2A5C45]">
-                          {city.cityName}
-                        </span>
-                        <span className="text-[10px] text-[#536259]">
-                          {city.state}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 5. Resources Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('resources')}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveDropdown(activeDropdown === 'resources' ? null : 'resources')}
-                className={`flex items-center gap-1 px-3 py-2 rounded-xl transition-colors duration-150 ${
-                  activeDropdown === 'resources'
-                    ? 'bg-[#0F2D24]/10 text-[#0F2D24] font-semibold'
-                    : 'text-[#2A3831] hover:text-[#0F2D24] hover:bg-[#0F2D24]/5'
-                }`}
-                aria-expanded={activeDropdown === 'resources'}
-              >
-                <span>Resources</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 text-[#536259] ${activeDropdown === 'resources' ? 'rotate-180 text-[#0F2D24]' : ''}`} />
-              </button>
-
-              {activeDropdown === 'resources' && (
-                <div 
-                  className="absolute top-full left-0 mt-3 w-[400px] glass-mega-menu p-5 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
-                  onMouseEnter={() => handleMouseEnter('resources')}
-                  onMouseLeave={handleMouseLeave}
-                >
-                  <div className="space-y-1.5">
-                    <Link
-                      href="/blog/"
-                      onClick={closeMenus}
-                      className="p-2.5 rounded-xl hover:bg-[#0F2D24]/5 transition-colors group flex items-start gap-3"
-                    >
-                      <BookOpen className="w-4 h-4 text-[#2A5C45] shrink-0 mt-0.5 group-hover:text-[#0F2D24]" />
-                      <div>
-                        <div className="text-xs font-bold text-[#0F2D24] group-hover:text-[#2A5C45]">
-                          Nursery Blog & Field Guides
-                        </div>
-                        <div className="text-[11px] text-[#536259]">
-                          Horticulture insights, species identification, and landscape specs.
-                        </div>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/blog/wholesale-plants-india-buyers-guide/"
-                      onClick={closeMenus}
-                      className="p-2.5 rounded-xl hover:bg-[#0F2D24]/5 transition-colors group flex items-start gap-3"
-                    >
-                      <ShieldCheck className="w-4 h-4 text-[#2A5C45] shrink-0 mt-0.5 group-hover:text-[#0F2D24]" />
-                      <div>
-                        <div className="text-xs font-bold text-[#0F2D24] group-hover:text-[#2A5C45]">
-                          Wholesale Buyer's Handbook
-                        </div>
-                        <div className="text-[11px] text-[#536259]">
-                          How to calculate quantities, inspect root balls, and arrange logistics.
-                        </div>
-                      </div>
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 6. About Link */}
+            {/* 1. Exact Brand Wordmark & Icon */}
             <Link
-              href="/about/"
+              href="/"
               onClick={closeMenus}
-              className={`px-3 py-2 rounded-xl transition-colors duration-150 ${
-                currentPath === '/about/'
-                  ? 'bg-[#0F2D24]/10 text-[#0F2D24] font-semibold'
-                  : 'text-[#2A3831] hover:text-[#0F2D24] hover:bg-[#0F2D24]/5'
-              }`}
+              className="flex items-center shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5E6A2] rounded-lg py-1 select-none pr-3"
             >
-              About
+              <Logo 
+                variant="dark" 
+                showSubtitle={true} 
+                primaryTitle="KADIYAM"
+                descriptor="PLANTS NURSERY"
+              />
             </Link>
-          </nav>
 
-          {/* Zone 3: Actions & WhatsApp (Desktop Single-Line CTAs) */}
-          <div className="hidden xl:flex items-center gap-2.5 shrink-0">
-            {/* WhatsApp Icon CTA */}
-            <a
-              href={NURSERY_CONTACT.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Direct WhatsApp Message"
-              title="Chat with Nursery Sales on WhatsApp"
-              className="w-10 h-10 rounded-full flex items-center justify-center bg-[#25D366]/15 hover:bg-[#25D366] text-[#0C6E3B] hover:text-white transition-all duration-200 border border-[#25D366]/30 shadow-xs"
-            >
-              <MessageCircle className="w-4.5 h-4.5 fill-current" />
-            </a>
+            {/* 2. Desktop Single-Line Navigation Menu (2xl:flex) */}
+            <nav className="hidden 2xl:flex items-center gap-1.5 2xl:gap-2.5 text-[13.5px] font-medium text-[#F4F1E7]">
+              
+              {/* Home */}
+              <Link
+                href="/"
+                onClick={closeMenus}
+                className={`relative px-3 py-2 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                  currentPath === '/' 
+                    ? 'text-white font-semibold' 
+                    : 'text-[#F4F1E7]/85 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>Home</span>
+                {currentPath === '/' && (
+                  <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#D5E6A2] rounded-full" />
+                )}
+              </Link>
 
-            {/* Direct Phone Quick Dial */}
-            <a
-              href={`tel:${NURSERY_CONTACT.primaryPhone}`}
-              title="Call Nursery: +91 9866594908"
-              aria-label="Call Nursery"
-              className="w-10 h-10 rounded-full flex items-center justify-center bg-[#0F2D24]/5 hover:bg-[#0F2D24]/10 text-[#0F2D24] transition-all duration-200 border border-[#0F2D24]/15"
-            >
-              <PhoneCall className="w-4 h-4 text-[#0F2D24]" />
-            </a>
+              {/* Our Nursery */}
+              <Link
+                href="/about/"
+                onClick={closeMenus}
+                className={`relative px-3 py-2 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                  currentPath === '/about/' 
+                    ? 'text-white font-semibold' 
+                    : 'text-[#F4F1E7]/85 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>Our Nursery</span>
+                {currentPath === '/about/' && (
+                  <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#D5E6A2] rounded-full" />
+                )}
+              </Link>
 
-            {/* Contrasting Forest Green Bulk Quote CTA Button */}
-            <button
-              type="button"
-              onClick={() => onOpenQuoteModal()}
-              className="inline-flex items-center gap-1.5 bg-[#0F2D24] text-white hover:bg-[#184236] px-4.5 py-2.5 rounded-full font-medium text-xs tracking-wide shadow-sm transition-all duration-200 hover:shadow-md transform hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <span>Request Bulk Quote</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#B86B45]" />
-            </button>
-          </div>
-
-          {/* Zone 4: Mobile & Tablet Compact View [LOGO] [WhatsApp] [MENU] */}
-          <div className="flex xl:hidden items-center gap-2">
-            <a
-              href={NURSERY_CONTACT.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Direct WhatsApp Message"
-              className="w-9 h-9 rounded-full flex items-center justify-center bg-[#25D366]/15 text-[#0C6E3B] border border-[#25D366]/30"
-            >
-              <MessageCircle className="w-4 h-4 fill-current" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-[#0F2D24] hover:bg-[#0F2D24]/10 transition-colors"
-              aria-label="Toggle Mobile Menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </header>
-      </div>
-
-      {/* Mobile Overlay Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 xl:hidden">
-          {/* Backdrop */}
-          <div 
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
-            onClick={closeMenus} 
-          />
-
-          {/* Drawer Content */}
-          <div className="fixed inset-y-0 right-0 max-w-sm w-full bg-[#FAF8F5] shadow-2xl p-6 overflow-y-auto flex flex-col justify-between z-50">
-            <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#E5E9E2]">
-                <Logo variant="light" showSubtitle={false} />
+              {/* Plant Catalogue (Mega Menu) */}
+              <div 
+                className="relative"
+                onMouseEnter={() => handleMouseEnter('catalogue')}
+                onMouseLeave={handleMouseLeave}
+              >
                 <button
-                  onClick={closeMenus}
-                  className="p-2 rounded-xl text-[#0F2D24] hover:bg-[#0F2D24]/10"
-                  aria-label="Close menu"
+                  type="button"
+                  onClick={() => setActiveDropdown(activeDropdown === 'catalogue' ? null : 'catalogue')}
+                  className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                    activeDropdown === 'catalogue' || currentPath.includes('/wholesale-') || currentPath === '/plant-catalogue/'
+                      ? 'text-white font-semibold bg-white/10'
+                      : 'text-[#F4F1E7]/85 hover:text-white hover:bg-white/5'
+                  }`}
+                  aria-expanded={activeDropdown === 'catalogue'}
                 >
-                  <X className="w-5 h-5" />
+                  <span>Plant Catalogue</span>
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 text-[#D5E6A2] ${activeDropdown === 'catalogue' ? 'rotate-180' : ''}`} />
                 </button>
+
+                {/* Plant Catalogue Dark Glass Mega Menu */}
+                {activeDropdown === 'catalogue' && (
+                  <div 
+                    className="absolute top-full left-0 mt-3 w-[780px] glass-mega-menu p-6 z-50 text-[#F4F1E7] animate-in fade-in slide-in-from-top-2 duration-200"
+                    onMouseEnter={() => handleMouseEnter('catalogue')}
+                    onMouseLeave={handleMouseLeave}
+                  >
+                    <div className="grid grid-cols-12 gap-6">
+                      
+                      {/* Left: 10 Categories (7 cols) */}
+                      <div className="col-span-7 pr-4 border-r border-white/10">
+                        <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#D5E6A2] flex items-center gap-1.5">
+                            <Trees className="w-3.5 h-3.5" />
+                            Wholesale Plant Categories
+                          </span>
+                          <Link
+                            href="/plant-catalogue/"
+                            onClick={closeMenus}
+                            className="text-xs font-semibold text-[#D5E6A2] hover:underline flex items-center gap-1"
+                          >
+                            <span>View All</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </Link>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-x-2 gap-y-1.5">
+                          {plantCategoriesList.map((cat) => {
+                            const IconComp = cat.icon;
+                            return (
+                              <Link
+                                key={cat.slug}
+                                href={`/${cat.slug}/`}
+                                onClick={closeMenus}
+                                className="group p-2 rounded-xl hover:bg-white/10 transition-colors flex items-start gap-2.5"
+                              >
+                                <div className="w-7 h-7 rounded-lg bg-[#D5E6A2]/15 text-[#D5E6A2] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#D5E6A2] group-hover:text-[#102F25] transition-colors">
+                                  <IconComp className="w-3.5 h-3.5" />
+                                </div>
+                                <div className="min-w-0">
+                                  <div className="text-xs font-semibold text-white group-hover:text-[#D5E6A2] truncate">
+                                    {cat.name}
+                                  </div>
+                                  <div className="text-[10px] text-[#AAB8A9] leading-tight line-clamp-1">
+                                    {cat.desc}
+                                  </div>
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Right: Commercial Sourcing & BOQ (5 cols) */}
+                      <div className="col-span-5 flex flex-col justify-between">
+                        <div>
+                          <div className="pb-3 mb-3 border-b border-white/10">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-[#D5E6A2] flex items-center gap-1.5">
+                              <Building2 className="w-3.5 h-3.5" />
+                              Commercial Sourcing
+                            </span>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            {wholesaleSupplyList.slice(0, 3).map((item) => (
+                              <Link
+                                key={item.path}
+                                href={item.path}
+                                onClick={closeMenus}
+                                className="group block p-2 rounded-xl hover:bg-white/10 transition-colors"
+                              >
+                                <div className="text-xs font-semibold text-white group-hover:text-[#D5E6A2] flex items-center justify-between">
+                                  <span>{item.title}</span>
+                                  <ArrowUpRight className="w-3 h-3 text-[#D5E6A2]" />
+                                </div>
+                                <div className="text-[10px] text-[#AAB8A9] leading-tight mt-0.5">
+                                  {item.desc}
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* BOQ Callout Card */}
+                        <div className="mt-4 p-3.5 rounded-xl bg-black/25 border border-white/10">
+                          <div className="text-xs font-bold text-white mb-1">
+                            Have a Project BOQ Ready?
+                          </div>
+                          <p className="text-[10.5px] text-[#AAB8A9] mb-2.5 leading-relaxed">
+                            Send species, quantity, and destination for direct farm-gate quotation.
+                          </p>
+                          <button
+                            onClick={() => {
+                              closeMenus();
+                              onOpenQuoteModal('Project BOQ');
+                            }}
+                            className="w-full py-2 px-3 bg-[#D5E6A2] hover:bg-[#c2d787] text-[#102F25] text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                          >
+                            <span>Request Bulk Quote</span>
+                            <ArrowRight className="w-3 h-3 text-[#102F25]" />
+                          </button>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
-              {/* Navigation Links */}
-              <div className="py-5 space-y-4">
-                <div>
-                  <div className="text-[11px] font-bold tracking-wider uppercase text-[#B86B45] mb-2">
-                    Plants & Nursery
-                  </div>
-                  <div className="space-y-1 pl-2">
-                    <Link
-                      href="/plant-categories/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm font-medium text-[#14201A] hover:text-[#2A5C45]"
-                    >
-                      All Plant Categories (13)
-                    </Link>
-                    <Link
-                      href="/wholesale-palm-trees/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm text-[#536259] hover:text-[#0F2D24]"
-                    >
-                      Royal & Landscape Palms
-                    </Link>
-                    <Link
-                      href="/wholesale-avenue-trees/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm text-[#536259] hover:text-[#0F2D24]"
-                    >
-                      Avenue & Canopy Trees
-                    </Link>
-                    <Link
-                      href="/wholesale-fruit-plants/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm text-[#536259] hover:text-[#0F2D24]"
-                    >
-                      Commercial Fruit Grafts
-                    </Link>
-                  </div>
-                </div>
+              {/* Wholesale Supply (Mega Menu) */}
+              <div 
+                className="relative"
+                onMouseEnter={() => handleMouseEnter('wholesale')}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveDropdown(activeDropdown === 'wholesale' ? null : 'wholesale')}
+                  className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                    activeDropdown === 'wholesale' || currentPath.includes('/wholesale-plant') || currentPath.includes('/plant-supply-')
+                      ? 'text-white font-semibold bg-white/10'
+                      : 'text-[#F4F1E7]/85 hover:text-white hover:bg-white/5'
+                  }`}
+                  aria-expanded={activeDropdown === 'wholesale'}
+                >
+                  <span>Wholesale Supply</span>
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 text-[#D5E6A2] ${activeDropdown === 'wholesale' ? 'rotate-180' : ''}`} />
+                </button>
 
-                <div>
-                  <div className="text-[11px] font-bold tracking-wider uppercase text-[#B86B45] mb-2">
-                    Wholesale Supply
-                  </div>
-                  <div className="space-y-1 pl-2">
-                    <Link
-                      href="/wholesale-plants-india/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm font-medium text-[#14201A] hover:text-[#2A5C45]"
-                    >
-                      Wholesale Supply Program
-                    </Link>
-                    <Link
-                      href="/wholesale-plant-supplier-india/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm text-[#536259] hover:text-[#0F2D24]"
-                    >
-                      Supplier Capabilities
-                    </Link>
-                  </div>
-                </div>
+                {activeDropdown === 'wholesale' && (
+                  <div 
+                    className="absolute top-full left-0 mt-3 w-[460px] glass-mega-menu p-5 z-50 text-[#F4F1E7] animate-in fade-in slide-in-from-top-2 duration-200"
+                    onMouseEnter={() => handleMouseEnter('wholesale')}
+                    onMouseLeave={handleMouseLeave}
+                  >
+                    <div className="pb-2.5 mb-2.5 border-b border-white/10">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#D5E6A2]">
+                        Wholesale Sourcing & Industry Supply
+                      </div>
+                    </div>
 
-                <div>
-                  <div className="text-[11px] font-bold tracking-wider uppercase text-[#B86B45] mb-2">
-                    Industries & Projects
+                    <div className="space-y-1">
+                      {wholesaleSupplyList.map((item) => (
+                        <Link
+                          key={item.path}
+                          href={item.path}
+                          onClick={closeMenus}
+                          className="p-2.5 rounded-xl hover:bg-white/10 transition-colors group flex items-start gap-3"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-[#D5E6A2]/15 text-[#D5E6A2] flex items-center justify-center shrink-0 mt-0.5">
+                            <Building2 className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <div className="text-xs font-bold text-white group-hover:text-[#D5E6A2]">
+                              {item.title}
+                            </div>
+                            <div className="text-[10.5px] text-[#AAB8A9] mt-0.5">
+                              {item.desc}
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
-                  <div className="space-y-1 pl-2">
-                    <Link
-                      href="/bulk-plants-for-landscaping-projects/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm text-[#536259] hover:text-[#0F2D24]"
-                    >
-                      Landscape Contractors
-                    </Link>
-                    <Link
-                      href="/plant-supply-for-resorts/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm text-[#536259] hover:text-[#0F2D24]"
-                    >
-                      Resorts & Luxury Estates
-                    </Link>
-                    <Link
-                      href="/plant-supply-for-builders/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm text-[#536259] hover:text-[#0F2D24]"
-                    >
-                      Builders & Developers
-                    </Link>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-[11px] font-bold tracking-wider uppercase text-[#B86B45] mb-2">
-                    Company & Locations
-                  </div>
-                  <div className="space-y-1 pl-2">
-                    <Link
-                      href="/locations/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm text-[#536259] hover:text-[#0F2D24]"
-                    >
-                      Pan-India State Directory
-                    </Link>
-                    <Link
-                      href="/about/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm text-[#536259] hover:text-[#0F2D24]"
-                    >
-                      Our 25-Year Kadiyam Legacy
-                    </Link>
-                    <Link
-                      href="/blog/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm text-[#536259] hover:text-[#0F2D24]"
-                    >
-                      Horticulture Blog
-                    </Link>
-                    <Link
-                      href="/contact/"
-                      onClick={closeMenus}
-                      className="block py-1.5 text-sm text-[#536259] hover:text-[#0F2D24]"
-                    >
-                      Contact & Visit Nursery
-                    </Link>
-                  </div>
-                </div>
+                )}
               </div>
+
+              {/* Locations */}
+              <div 
+                className="relative"
+                onMouseEnter={() => handleMouseEnter('locations')}
+                onMouseLeave={handleMouseLeave}
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveDropdown(activeDropdown === 'locations' ? null : 'locations')}
+                  className={`flex items-center gap-1 px-3 py-2 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                    activeDropdown === 'locations' || currentPath.includes('/locations')
+                      ? 'text-white font-semibold bg-white/10'
+                      : 'text-[#F4F1E7]/85 hover:text-white hover:bg-white/5'
+                  }`}
+                  aria-expanded={activeDropdown === 'locations'}
+                >
+                  <span>Locations</span>
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 text-[#D5E6A2] ${activeDropdown === 'locations' ? 'rotate-180' : ''}`} />
+                </button>
+
+                {activeDropdown === 'locations' && (
+                  <div 
+                    className="absolute top-full left-0 mt-3 w-[420px] glass-mega-menu p-5 z-50 text-[#F4F1E7] animate-in fade-in slide-in-from-top-2 duration-200"
+                    onMouseEnter={() => handleMouseEnter('locations')}
+                    onMouseLeave={handleMouseLeave}
+                  >
+                    <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-white/10">
+                      <div className="flex items-center gap-2">
+                        <MapPin className="w-3.5 h-3.5 text-[#D5E6A2]" />
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#D5E6A2]">
+                          Pan-India Supply Corridors
+                        </span>
+                      </div>
+                      <Link
+                        href="/locations/"
+                        onClick={closeMenus}
+                        className="text-xs font-semibold text-[#D5E6A2] hover:underline flex items-center gap-1"
+                      >
+                        <span>Browse All</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </Link>
+                    </div>
+
+                    <div className="space-y-1">
+                      {priorityLocations.map((loc) => (
+                        <Link
+                          key={loc.state}
+                          href={loc.path}
+                          onClick={closeMenus}
+                          className="p-2 rounded-xl hover:bg-white/10 transition-colors flex items-center justify-between group"
+                        >
+                          <div>
+                            <div className="text-xs font-bold text-white group-hover:text-[#D5E6A2]">
+                              {loc.state}
+                            </div>
+                            <div className="text-[10px] text-[#AAB8A9]">
+                              {loc.hub}
+                            </div>
+                          </div>
+                          <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#D5E6A2] transition-colors" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Plant Guides (Blog) */}
+              <Link
+                href="/blog/"
+                onClick={closeMenus}
+                className={`relative px-3 py-2 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                  currentPath.startsWith('/blog/') 
+                    ? 'text-white font-semibold' 
+                    : 'text-[#F4F1E7]/85 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>Plant Guides</span>
+                {currentPath.startsWith('/blog/') && (
+                  <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#D5E6A2] rounded-full" />
+                )}
+              </Link>
+
+              {/* Contact */}
+              <Link
+                href="/contact/"
+                onClick={closeMenus}
+                className={`relative px-3 py-2 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                  currentPath === '/contact/' 
+                    ? 'text-white font-semibold' 
+                    : 'text-[#F4F1E7]/85 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>Contact</span>
+                {currentPath === '/contact/' && (
+                  <span className="absolute bottom-0 left-3 right-3 h-[2px] bg-[#D5E6A2] rounded-full" />
+                )}
+              </Link>
+
+            </nav>
+
+            {/* 3. Right Action Zone (Search | WhatsApp | Request Bulk Quote) */}
+            <div className="hidden 2xl:flex items-center gap-2 2xl:gap-2.5 shrink-0">
+              
+              {/* Functional Search Trigger */}
+              <button
+                type="button"
+                onClick={() => setSearchModalOpen(true)}
+                className="w-9 h-9 rounded-full flex items-center justify-center text-[#F4F1E7] hover:text-white hover:bg-white/10 transition-colors border border-white/10 shrink-0"
+                aria-label="Search plant varieties"
+                title="Search plant catalogue"
+              >
+                <Search className="w-4 h-4" />
+              </button>
+
+              {/* Hairline Divider */}
+              <div className="h-5 w-[1px] bg-white/25 mx-0.5 shrink-0" aria-hidden="true" />
+
+              {/* Secondary WhatsApp Contact Icon Button */}
+              <a
+                href={NURSERY_CONTACT.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Direct WhatsApp Enquiry"
+                title="Direct WhatsApp Enquiry to Kadiyam Desk"
+                className="w-9 h-9 rounded-full flex items-center justify-center bg-[#1B5E20]/60 hover:bg-[#2E7D32] text-[#D5E6A2] hover:text-white transition-all duration-200 border border-[#4CAF50]/30 shadow-xs shrink-0"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.53 1.771.82 2.796.82 3.18 0 5.767-2.587 5.768-5.766.001-3.182-2.585-5.767-5.768-5.767zm7.575 5.766c-.002 4.175-3.4 7.572-7.575 7.572-1.328 0-2.483-.344-3.528-.963l-4.143 1.087 1.107-4.041c-.689-1.096-1.011-2.298-1.01-3.655.002-4.175 3.4-7.572 7.576-7.572 4.174 0 7.573 3.398 7.573 7.572z"/>
+                </svg>
+              </a>
+
+              {/* Primary Action Button: REQUEST BULK QUOTE */}
+              <button
+                type="button"
+                onClick={() => onOpenQuoteModal()}
+                className="group inline-flex items-center justify-center gap-1.5 bg-[#D5E6A2] hover:bg-[#C3DA86] text-[#102F25] px-4 h-9 rounded-full font-semibold text-[11.5px] tracking-wider uppercase shadow-md transition-all duration-200 hover:shadow-lg cursor-pointer border border-[#D5E6A2]/40 whitespace-nowrap shrink-0"
+              >
+                <span>Request Bulk Quote</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#102F25] transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
             </div>
 
-            {/* Bottom Actions */}
-            <div className="pt-4 border-t border-[#E5E9E2] space-y-2.5">
+            {/* Mobile & Tablet Header Controls [Search] [WhatsApp] [MENU] */}
+            <div className="flex 2xl:hidden items-center gap-2">
               <button
-                onClick={() => {
-                  closeMenus();
-                  onOpenQuoteModal();
-                }}
-                className="w-full btn-primary py-3 justify-center text-sm"
+                type="button"
+                onClick={() => setSearchModalOpen(true)}
+                className="w-9 h-9 rounded-full flex items-center justify-center text-[#F4F1E7] hover:bg-white/10 border border-white/10"
+                aria-label="Search"
               >
-                <span>Request a Bulk Quote</span>
-                <ArrowUpRight className="w-4 h-4 text-[#B86B45]" />
+                <Search className="w-4 h-4" />
               </button>
 
               <a
                 href={NURSERY_CONTACT.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full btn-whatsapp py-3 justify-center text-sm"
+                aria-label="Direct WhatsApp Message"
+                className="w-9 h-9 rounded-full flex items-center justify-center bg-[#1B5E20]/60 text-[#D5E6A2] border border-[#4CAF50]/40"
               >
-                <MessageCircle className="w-4 h-4 fill-current" />
-                <span>Chat on WhatsApp</span>
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.53 1.771.82 2.796.82 3.18 0 5.767-2.587 5.768-5.766.001-3.182-2.585-5.767-5.768-5.767zm7.575 5.766c-.002 4.175-3.4 7.572-7.575 7.572-1.328 0-2.483-.344-3.528-.963l-4.143 1.087 1.107-4.041c-.689-1.096-1.011-2.298-1.01-3.655.002-4.175 3.4-7.572 7.576-7.572 4.174 0 7.573 3.398 7.573 7.572z"/>
+                </svg>
               </a>
 
-              <div className="text-center pt-2">
-                <a
-                  href={`tel:${NURSERY_CONTACT.primaryPhone}`}
-                  className="text-xs font-mono text-[#536259] hover:text-[#0F2D24]"
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-2 rounded-xl text-[#F4F1E7] hover:bg-white/10 transition-colors"
+                aria-label="Toggle Navigation Menu"
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Drawer Navigation with Scroll Lock */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 2xl:hidden">
+          {/* Backdrop */}
+          <div 
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+            onClick={closeMenus} 
+          />
+
+          {/* Drawer Content (Dark Botanical Theme) */}
+          <div className="fixed inset-y-0 right-0 max-w-sm w-full bg-[#0D241B] text-[#F4F1E7] shadow-2xl p-6 overflow-y-auto flex flex-col justify-between z-50 border-l border-white/10">
+            <div>
+              <div className="flex items-center justify-between pb-4 border-b border-white/10">
+                <Logo 
+                  variant="dark" 
+                  showSubtitle={true} 
+                  primaryTitle="KADIYAM"
+                  descriptor="PLANTS NURSERY"
+                />
+                <button
+                  onClick={closeMenus}
+                  className="p-2 rounded-lg text-stone-300 hover:text-white hover:bg-white/10"
+                  aria-label="Close menu"
                 >
-                  Call: +91 9866594908 / 8688645451
-                </a>
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Navigation Links Accordion */}
+              <div className="py-4 space-y-1 text-sm">
+                
+                {/* Home */}
+                <Link
+                  href="/"
+                  onClick={closeMenus}
+                  className="block py-2 px-3 rounded-lg font-medium text-[#F4F1E7] hover:bg-white/10"
+                >
+                  Home
+                </Link>
+
+                {/* Our Nursery */}
+                <Link
+                  href="/about/"
+                  onClick={closeMenus}
+                  className="block py-2 px-3 rounded-lg font-medium text-[#F4F1E7] hover:bg-white/10"
+                >
+                  Our Nursery (Kadiyam)
+                </Link>
+
+                {/* Expandable Plant Categories */}
+                <div className="border-t border-b border-white/10 py-1 my-1">
+                  <button
+                    onClick={() => setMobileAccordion(prev => ({ ...prev, catalogue: !prev.catalogue }))}
+                    className="w-full py-2 px-3 rounded-lg font-semibold text-[#F4F1E7] flex items-center justify-between"
+                  >
+                    <span>Plant Catalogue</span>
+                    <ChevronDown className={`w-4 h-4 transition-transform text-[#D5E6A2] ${mobileAccordion.catalogue ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {mobileAccordion.catalogue && (
+                    <div className="pl-4 pr-2 pb-2 space-y-1 text-xs text-[#AAB8A9]">
+                      <Link
+                        href="/plant-catalogue/"
+                        onClick={closeMenus}
+                        className="block py-1.5 font-bold text-[#D5E6A2]"
+                      >
+                        Browse All Plant Categories ↗
+                      </Link>
+                      {plantCategoriesList.map((cat) => (
+                        <Link
+                          key={cat.slug}
+                          href={`/${cat.slug}/`}
+                          onClick={closeMenus}
+                          className="block py-1.5 hover:text-white"
+                        >
+                          {cat.name}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Expandable Wholesale Services */}
+                <div className="border-b border-white/10 py-1 my-1">
+                  <button
+                    onClick={() => setMobileAccordion(prev => ({ ...prev, wholesale: !prev.wholesale }))}
+                    className="w-full py-2 px-3 rounded-lg font-semibold text-[#F4F1E7] flex items-center justify-between"
+                  >
+                    <span>Wholesale Supply</span>
+                    <ChevronDown className={`w-4 h-4 transition-transform text-[#D5E6A2] ${mobileAccordion.wholesale ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {mobileAccordion.wholesale && (
+                    <div className="pl-4 pr-2 pb-2 space-y-1 text-xs text-[#AAB8A9]">
+                      {wholesaleSupplyList.map((item) => (
+                        <Link
+                          key={item.path}
+                          href={item.path}
+                          onClick={closeMenus}
+                          className="block py-1.5 hover:text-white"
+                        >
+                          {item.title}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Expandable Locations */}
+                <div className="border-b border-white/10 py-1 my-1">
+                  <button
+                    onClick={() => setMobileAccordion(prev => ({ ...prev, locations: !prev.locations }))}
+                    className="w-full py-2 px-3 rounded-lg font-semibold text-[#F4F1E7] flex items-center justify-between"
+                  >
+                    <span>Locations</span>
+                    <ChevronDown className={`w-4 h-4 transition-transform text-[#D5E6A2] ${mobileAccordion.locations ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {mobileAccordion.locations && (
+                    <div className="pl-4 pr-2 pb-2 space-y-1 text-xs text-[#AAB8A9]">
+                      <Link
+                        href="/locations/"
+                        onClick={closeMenus}
+                        className="block py-1.5 font-bold text-[#D5E6A2]"
+                      >
+                        Browse All Locations ↗
+                      </Link>
+                      {priorityLocations.map((loc) => (
+                        <Link
+                          key={loc.state}
+                          href={loc.path}
+                          onClick={closeMenus}
+                          className="block py-1.5 hover:text-white"
+                        >
+                          {loc.state}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Plant Guides */}
+                <Link
+                  href="/blog/"
+                  onClick={closeMenus}
+                  className="block py-2 px-3 rounded-lg font-medium text-[#F4F1E7] hover:bg-white/10"
+                >
+                  Plant Guides & Articles
+                </Link>
+
+                {/* Contact */}
+                <Link
+                  href="/contact/"
+                  onClick={closeMenus}
+                  className="block py-2 px-3 rounded-lg font-medium text-[#F4F1E7] hover:bg-white/10"
+                >
+                  Contact & Nursery Desk
+                </Link>
+
               </div>
             </div>
+
+            {/* Bottom Drawer Actions */}
+            <div className="pt-4 border-t border-white/10 space-y-2.5">
+              <button
+                onClick={() => {
+                  closeMenus();
+                  onOpenQuoteModal();
+                }}
+                className="w-full h-11 bg-[#D5E6A2] hover:bg-[#c2d787] text-[#102F25] rounded-full font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-1.5 shadow-md cursor-pointer"
+              >
+                <span>REQUEST BULK QUOTE</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+
+              <a
+                href={NURSERY_CONTACT.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full h-11 bg-[#1B5E20] hover:bg-[#2E7D32] text-white rounded-full font-semibold text-xs flex items-center justify-center gap-2 shadow-sm border border-[#4CAF50]/30"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.53 1.771.82 2.796.82 3.18 0 5.767-2.587 5.768-5.766.001-3.182-2.585-5.767-5.768-5.767zm7.575 5.766c-.002 4.175-3.4 7.572-7.575 7.572-1.328 0-2.483-.344-3.528-.963l-4.143 1.087 1.107-4.041c-.689-1.096-1.011-2.298-1.01-3.655.002-4.175 3.4-7.572 7.576-7.572 4.174 0 7.573 3.398 7.573 7.572z"/>
+                </svg>
+                <span>WhatsApp Nursery Desk</span>
+              </a>
+
+              <div className="text-center pt-1 text-[11px] text-[#AAB8A9]">
+                Direct Nursery Desk: +91 9866594908 / 8688645451
+              </div>
+            </div>
+
           </div>
         </div>
       )}
+
+      {/* Global Functional Search Modal */}
+      <PlantSearchModal
+        isOpen={searchModalOpen}
+        onClose={() => setSearchModalOpen(false)}
+      />
     </>
   );
 };

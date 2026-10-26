@@ -17,7 +17,7 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
       <Breadcrumbs items={[{ label: 'Locations Directory' }]} />
 
       {/* Hero Header */}
-      <section className="py-14 lg:py-20 bg-[#173F32] text-white">
+      <section className="py-14 lg:py-20 bg-[#06140F] text-white">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#B86B45] text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
             <Truck className="w-3.5 h-3.5" />
@@ -36,10 +36,10 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
       <section className="py-16 bg-white border-b border-[#E1E5DC]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#356B4B] mb-2">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#1E4E3B] mb-2">
               DEDICATED CITY DESTINATIONS
             </div>
-            <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#173F32]">
+            <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#081B15]">
               Select Your Project City for Local Delivery Guidelines
             </h2>
             <p className="mt-2 text-sm text-[#60685F]">
@@ -63,7 +63,7 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
                     </span>
                   </div>
 
-                  <h3 className="font-serif-editorial text-xl font-bold text-[#173F32] mt-2 group-hover:text-[#356B4B] transition-colors">
+                  <h3 className="font-serif-editorial text-xl font-bold text-[#081B15] mt-2 group-hover:text-[#1E4E3B] transition-colors">
                     {city.city}, {city.state}
                   </h3>
 
@@ -75,7 +75,7 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
                 <div className="mt-6 pt-3 border-t border-[#E1E5DC]">
                   <Link
                     href={city.path}
-                    className="inline-flex items-center justify-between w-full text-xs font-semibold text-[#173F32] group-hover:text-[#356B4B]"
+                    className="inline-flex items-center justify-between w-full text-xs font-semibold text-[#081B15] group-hover:text-[#1E4E3B]"
                   >
                     <span>View {city.city} Supply Details</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#B86B45]" />
@@ -91,7 +91,7 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
       <section className="py-16 bg-[#F7F5EE] border-b border-[#E1E5DC]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#173F32]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15]">
               All-India Regional Transit Times & Routes
             </h2>
           </div>
@@ -99,7 +99,7 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
           <div className="bg-white rounded-xl border border-[#E1E5DC] overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-[#242923]">
-                <thead className="bg-[#FAF8F5] border-b border-[#E1E5DC] text-[#173F32] uppercase tracking-wider font-semibold">
+                <thead className="bg-[#FAF8F5] border-b border-[#E1E5DC] text-[#081B15] uppercase tracking-wider font-semibold">
                   <tr>
                     <th className="py-3 px-4">State / Territory</th>
                     <th className="py-3 px-4">Zone</th>
@@ -111,7 +111,7 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
                 <tbody className="divide-y divide-[#E1E5DC]">
                   {PAN_INDIA_STATES.map((row, i) => (
                     <tr key={i} className="hover:bg-[#FAF8F5]/80">
-                      <td className="py-3 px-4 font-semibold text-[#173F32]">{row.state}</td>
+                      <td className="py-3 px-4 font-semibold text-[#081B15]">{row.state}</td>
                       <td className="py-3 px-4 text-[#60685F]">{row.zone}</td>
                       <td className="py-3 px-4 font-mono font-medium">{row.transitDays}</td>
                       <td className="py-3 px-4 text-[#60685F]">{row.minimumBulkLot}</td>
@@ -126,7 +126,7 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-14 bg-[#173F32] text-white text-center">
+      <section className="py-14 bg-[#06140F] text-white text-center">
         <div className="max-w-2xl mx-auto px-4">
           <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-white">
             Have a Project in Another City or State?

@@ -54,7 +54,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
       />
 
       {/* Article Header */}
-      <header className="py-12 lg:py-16 bg-[#173F32] text-white">
+      <header className="py-12 lg:py-16 bg-[#06140F] text-white">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-left">
           <div className="flex items-center gap-2 text-xs text-[#B86B45] font-semibold uppercase tracking-wider mb-3">
             <span>{post.category}</span>
@@ -97,20 +97,20 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
             </div>
 
             {/* Introduction / Excerpt */}
-            <div className="text-base sm:text-lg text-[#242923] font-normal leading-relaxed border-l-4 border-[#356B4B] pl-4 italic">
+            <div className="text-base sm:text-lg text-[#242923] font-normal leading-relaxed border-l-4 border-[#1E4E3B] pl-4 italic">
               {post.excerpt}
             </div>
 
             {/* Table of Contents */}
             {post.toc && post.toc.length > 0 && (
               <div className="p-6 bg-[#F7F5EE] rounded-xl border border-[#E1E5DC] space-y-3">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#173F32] flex items-center gap-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#081B15] flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-[#B86B45]" />
                   <span>Table of Contents</span>
                 </div>
                 <ul className="space-y-1.5 text-xs text-[#60685F]">
                   {post.toc.map((t, i) => (
-                    <li key={i} className="hover:text-[#173F32]">
+                    <li key={i} className="hover:text-[#081B15]">
                       {t}
                     </li>
                   ))}
@@ -119,15 +119,15 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
             )}
 
             {/* Key Takeaways Box */}
-            <div className="p-6 bg-[#DCE6D8]/40 rounded-xl border border-[#DCE6D8]">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#173F32] mb-3 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#356B4B]" />
+            <div className="p-6 bg-[#E2ECE5]/40 rounded-xl border border-[#E2ECE5]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#081B15] mb-3 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#1E4E3B]" />
                 <span>Key Horticultural Takeaways</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-[#242923]">
                 {post.keyTakeaways.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-[#356B4B] font-bold">✓</span>
+                    <span className="text-[#1E4E3B] font-bold">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -138,7 +138,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
             <div className="space-y-8 text-sm sm:text-base text-[#60685F] leading-relaxed">
               {post.sections.map((sec, idx) => (
                 <div key={idx} className="space-y-3">
-                  <h2 className="font-serif-editorial text-2xl font-bold text-[#173F32] pt-3">
+                  <h2 className="font-serif-editorial text-2xl font-bold text-[#081B15] pt-3">
                     {sec.heading}
                   </h2>
                   {sec.body.map((p, pIdx) => (
@@ -151,12 +151,12 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
             {/* Contextual FAQs if present */}
             {post.faqs && post.faqs.length > 0 && (
               <div className="mt-10 pt-8 border-t border-[#E1E5DC] space-y-4">
-                <h3 className="font-serif-editorial text-2xl font-bold text-[#173F32]">
+                <h3 className="font-serif-editorial text-2xl font-bold text-[#081B15]">
                   Frequently Asked Questions
                 </h3>
                 {post.faqs.map((faq, fIdx) => (
                   <div key={fIdx} className="p-5 bg-white rounded-xl border border-[#E1E5DC]">
-                    <h4 className="font-serif-editorial text-base font-bold text-[#173F32]">
+                    <h4 className="font-serif-editorial text-base font-bold text-[#081B15]">
                       {faq.q}
                     </h4>
                     <p className="mt-1.5 text-xs sm:text-sm text-[#60685F] leading-relaxed">
@@ -168,7 +168,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
             )}
 
             {/* In-Article Conversion Banner */}
-            <div className="mt-12 p-8 rounded-2xl bg-[#173F32] text-white flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="mt-12 p-8 rounded-2xl bg-[#06140F] text-white flex flex-col sm:flex-row items-center justify-between gap-6">
               <div>
                 <h3 className="font-serif-editorial text-xl font-bold text-white">
                   Have a Project Requirement for this Category?
@@ -203,7 +203,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
           <aside className="lg:col-span-4 space-y-6">
             {/* Quick Sourcing Action Box */}
             <div className="bg-white rounded-xl p-6 border border-[#E1E5DC] shadow-sm space-y-4">
-              <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">
+              <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">
                 Wholesale Sourcing Desk
               </h3>
               <p className="text-xs text-[#60685F] leading-relaxed">
@@ -218,7 +218,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
 
               <button
                 onClick={() => onOpenQuoteModal(post.title)}
-                className="btn-primary w-full bg-[#173F32] hover:bg-[#123328] text-white text-xs py-3"
+                className="btn-primary w-full bg-[#06140F] hover:bg-[#0A1F18] text-white text-xs py-3"
               >
                 <span>Request Bulk Quotation</span>
               </button>
@@ -226,13 +226,13 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
 
             {/* Quick Links to Core Categories */}
             <div className="bg-[#F7F5EE] rounded-xl p-6 border border-[#E1E5DC] space-y-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#173F32]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#081B15]">
                 Explore Plant Categories
               </div>
               <ul className="space-y-2 text-xs text-[#60685F]">
                 {PLANT_CATEGORIES.slice(0, 6).map((c) => (
                   <li key={c.id}>
-                    <Link href={`/${c.slug}/`} className="hover:text-[#173F32] flex items-center justify-between">
+                    <Link href={`/${c.slug}/`} className="hover:text-[#081B15] flex items-center justify-between">
                       <span>{c.name}</span>
                       <ArrowRight className="w-3 h-3 text-[#B86B45]" />
                     </Link>

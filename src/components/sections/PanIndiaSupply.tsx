@@ -12,11 +12,11 @@ export const PanIndiaSupply: React.FC = () => {
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#356B4B] mb-2">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1E4E3B] mb-2">
             <Truck className="w-3.5 h-3.5 text-[#B86B45]" />
             <span>INTERSTATE FREIGHT CORRIDORS</span>
           </div>
-          <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#173F32]">
+          <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#081B15]">
             Wholesale Plants Delivered to Projects Across India
           </h2>
           <p className="mt-3 text-base text-[#60685F] font-normal leading-relaxed">
@@ -40,14 +40,14 @@ export const PanIndiaSupply: React.FC = () => {
                     onClick={() => setSelectedStateIndex(idx)}
                     className={`w-full text-left px-4 py-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-between ${
                       isSelected
-                        ? 'bg-[#173F32] text-white shadow-sm'
-                        : 'bg-[#FAF8F5] text-[#242923] hover:bg-[#DCE6D8]/50'
+                        ? 'bg-[#06140F] text-white shadow-sm'
+                        : 'bg-[#FAF8F5] text-[#242923] hover:bg-[#E2ECE5]/50'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <MapPin
                         className={`w-3.5 h-3.5 ${
-                          isSelected ? 'text-[#B86B45]' : 'text-[#356B4B]'
+                          isSelected ? 'text-[#B86B45]' : 'text-[#1E4E3B]'
                         }`}
                       />
                       <span>{item.state}</span>
@@ -55,7 +55,7 @@ export const PanIndiaSupply: React.FC = () => {
                     <span
                       className={`text-[10px] font-mono px-2 py-0.5 rounded ${
                         isSelected
-                          ? 'bg-[#0E241A] text-emerald-300'
+                          ? 'bg-[#06140F] text-emerald-300'
                           : 'bg-[#E1E5DC] text-[#60685F]'
                       }`}
                     >
@@ -68,7 +68,7 @@ export const PanIndiaSupply: React.FC = () => {
           </div>
 
           {/* Right Column: Selected State Logistics Detail */}
-          <div className="lg:col-span-7 bg-[#173F32] text-white rounded-xl p-8 border border-emerald-900/60 shadow-xl flex flex-col justify-between min-h-[380px]">
+          <div className="lg:col-span-7 bg-[#06140F] text-white rounded-xl p-8 border border-emerald-900/60 shadow-xl flex flex-col justify-between min-h-[380px]">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-800/60 pb-4">
                 <div>
@@ -134,7 +134,7 @@ export const PanIndiaSupply: React.FC = () => {
 
         {/* Priority City Pages Link Strip */}
         <div className="mt-12 pt-8 border-t border-[#E1E5DC]">
-          <div className="text-xs font-semibold text-[#173F32] uppercase tracking-wider mb-4 text-center sm:text-left">
+          <div className="text-xs font-semibold text-[#081B15] uppercase tracking-wider mb-4 text-center sm:text-left">
             Explore Dedicated Wholesale City Pages:
           </div>
           <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
@@ -142,7 +142,7 @@ export const PanIndiaSupply: React.FC = () => {
               <Link
                 key={city.slug}
                 href={city.path}
-                className="px-3.5 py-1.5 rounded-lg bg-white border border-[#E1E5DC] text-xs text-[#173F32] hover:bg-[#173F32] hover:text-white transition-colors"
+                className="px-3.5 py-1.5 rounded-lg bg-white border border-[#E1E5DC] text-xs text-[#081B15] hover:bg-[#06140F] hover:text-white transition-colors"
               >
                 Wholesale Plants {city.city} ({city.state})
               </Link>

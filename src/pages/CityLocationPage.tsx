@@ -59,7 +59,7 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, on
       />
 
       {/* Hero Header */}
-      <section className="py-14 lg:py-20 bg-[#173F32] text-white">
+      <section className="py-14 lg:py-20 bg-[#06140F] text-white">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#B86B45] text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
             <Truck className="w-3.5 h-3.5" />
@@ -97,10 +97,10 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, on
       <section className="py-16 bg-white border-b border-[#E1E5DC]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#356B4B] mb-2">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#1E4E3B] mb-2">
               HORTICULTURAL CLIMATE ADAPTATION
             </div>
-            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#173F32]">
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15]">
               Selecting Plants for {cityData.city}’s Climate & Soil
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#60685F] leading-relaxed">
@@ -112,10 +112,10 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, on
             {cityData.topSpeciesRecommended.map((spec, idx) => (
               <div key={idx} className="bg-[#FAF8F5] p-6 rounded-xl border border-[#E1E5DC] flex flex-col justify-between">
                 <div>
-                  <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">
+                  <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">
                     {spec.categoryName}
                   </h3>
-                  <div className="mt-2 text-xs font-semibold text-[#356B4B]">
+                  <div className="mt-2 text-xs font-semibold text-[#1E4E3B]">
                     Recommended Varieties:
                   </div>
                   <div className="mt-1 flex flex-wrap gap-1.5 text-xs text-[#242923]">
@@ -140,10 +140,10 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, on
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#356B4B]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#1E4E3B]">
                 ROAD FREIGHT TIMELINE
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#173F32]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15]">
                 Transportation from Kadiyam to {cityData.city}
               </h2>
               <p className="text-sm text-[#60685F] leading-relaxed">
@@ -166,13 +166,13 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, on
             </div>
 
             <div className="lg:col-span-5 bg-white p-7 rounded-2xl border border-[#E1E5DC] space-y-4">
-              <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">
+              <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">
                 Primary Buyer Segments in {cityData.city}:
               </h3>
               <ul className="space-y-2 text-xs text-[#60685F]">
                 {cityData.localBuyerSegments.map((seg, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#356B4B] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1E4E3B] shrink-0 mt-0.5" />
                     <span>{seg}</span>
                   </li>
                 ))}
@@ -185,14 +185,14 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, on
       {/* Local FAQs */}
       <section className="py-16 bg-white border-b border-[#E1E5DC]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#173F32] text-center mb-8">
+          <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15] text-center mb-8">
             Frequently Asked Questions: Plant Supply to {cityData.city}
           </h2>
 
           <div className="space-y-4">
             {cityData.localFaqs.map((faq, idx) => (
               <div key={idx} className="p-6 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC]">
-                <h4 className="font-serif-editorial text-base font-bold text-[#173F32]">
+                <h4 className="font-serif-editorial text-base font-bold text-[#081B15]">
                   {faq.question}
                 </h4>
                 <p className="mt-2 text-xs sm:text-sm text-[#60685F] leading-relaxed font-light">
@@ -205,7 +205,7 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, on
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-14 bg-[#173F32] text-white text-center">
+      <section className="py-14 bg-[#06140F] text-white text-center">
         <div className="max-w-2xl mx-auto px-4">
           <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-white">
             Order Bulk Nursery Plants for {cityData.city}

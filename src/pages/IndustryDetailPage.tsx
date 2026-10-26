@@ -50,7 +50,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
       />
 
       {/* Hero Header */}
-      <section className="py-14 lg:py-20 bg-[#173F32] text-white">
+      <section className="py-14 lg:py-20 bg-[#06140F] text-white">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#B86B45] text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
             <span>B2B SECTOR PROCUREMENT</span>
@@ -88,10 +88,10 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#356B4B]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#1E4E3B]">
                 SECTOR INSIGHTS
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#173F32]">
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15]">
                 Navigating Plant Procurement for {data.title.replace('Plant Supply for ', '')}
               </h2>
               <p className="text-sm sm:text-base text-[#60685F] leading-relaxed font-normal">
@@ -99,12 +99,12 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
               </p>
 
               <div className="mt-6 pt-4 border-t border-[#E1E5DC]">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#173F32] mb-3">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#081B15] mb-3">
                   Recommended Primary Categories:
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {data.recommendedCategories.map((rc, i) => (
-                    <span key={i} className="px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#E1E5DC] text-xs text-[#173F32] font-medium">
+                    <span key={i} className="px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#E1E5DC] text-xs text-[#081B15] font-medium">
                       ✓ {rc}
                     </span>
                   ))}
@@ -114,14 +114,14 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
 
             {/* Procurement Checklist Card */}
             <div className="lg:col-span-5 bg-[#FAF8F5] p-7 rounded-2xl border border-[#E1E5DC] space-y-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#356B4B]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1E4E3B]">
                 <ClipboardCheck className="w-4 h-4 text-[#B86B45]" />
                 <span>Sector Procurement Checklist</span>
               </div>
               <ul className="space-y-2.5 text-xs text-[#242923]">
                 {data.procurementChecklist.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#356B4B] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#1E4E3B] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -138,23 +138,23 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
             <div className="text-xs font-mono font-semibold text-[#B86B45] uppercase tracking-wider mb-1">
               Real Project Delivery Framework
             </div>
-            <h3 className="font-serif-editorial text-2xl font-bold text-[#173F32]">
+            <h3 className="font-serif-editorial text-2xl font-bold text-[#081B15]">
               Example Supply Execution
             </h3>
             <div className="mt-4 space-y-3 text-xs sm:text-sm text-[#60685F] leading-relaxed">
               <div>
-                <strong className="text-[#173F32]">Project Requirement: </strong>
+                <strong className="text-[#081B15]">Project Requirement: </strong>
                 {data.caseStudyExample.scenario}
               </div>
               <div>
-                <strong className="text-[#173F32]">Stock Supplied: </strong>
+                <strong className="text-[#081B15]">Stock Supplied: </strong>
                 {data.caseStudyExample.speciesSupplied.join(', ')}
               </div>
               <div>
-                <strong className="text-[#173F32]">Logistics Handling: </strong>
+                <strong className="text-[#081B15]">Logistics Handling: </strong>
                 {data.caseStudyExample.logisticsHandling}
               </div>
-              <div className="pt-2 text-[#356B4B] font-medium">
+              <div className="pt-2 text-[#1E4E3B] font-medium">
                 <strong>Outcome: </strong>
                 {data.caseStudyExample.result}
               </div>
@@ -166,14 +166,14 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
       {/* FAQs */}
       <section className="py-16 bg-white border-b border-[#E1E5DC]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#173F32] text-center mb-8">
+          <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15] text-center mb-8">
             Frequently Asked Questions for {data.title.replace('Plant Supply for ', '')}
           </h2>
 
           <div className="space-y-4">
             {data.faqs.map((faq, idx) => (
               <div key={idx} className="p-6 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC]">
-                <h4 className="font-serif-editorial text-base font-bold text-[#173F32]">
+                <h4 className="font-serif-editorial text-base font-bold text-[#081B15]">
                   {faq.question}
                 </h4>
                 <p className="mt-2 text-xs sm:text-sm text-[#60685F] leading-relaxed font-light">
@@ -186,7 +186,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-14 bg-[#173F32] text-white text-center">
+      <section className="py-14 bg-[#06140F] text-white text-center">
         <div className="max-w-2xl mx-auto px-4">
           <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-white">
             Discuss Your Procurement Schedule

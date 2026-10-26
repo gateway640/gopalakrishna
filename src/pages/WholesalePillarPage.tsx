@@ -45,7 +45,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
       <Breadcrumbs items={[{ label: 'Wholesale Plants India' }]} />
 
       {/* Hero Header */}
-      <section className="py-14 lg:py-20 bg-[#173F32] text-white">
+      <section className="py-14 lg:py-20 bg-[#06140F] text-white">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-4xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#B86B45] text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
             <span>DIRECT FARM-GATE PROCUREMENT</span>
@@ -80,10 +80,10 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-[#60685F] leading-relaxed">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#356B4B]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#1E4E3B]">
                 THE NATIONAL SOURCING HUB
               </div>
-              <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#173F32]">
+              <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-[#081B15]">
                 Why India’s Leading Projects Source from Kadiyam
               </h2>
               <p>
@@ -98,24 +98,24 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
             </div>
 
             <div className="lg:col-span-5 bg-[#FAF8F5] p-7 rounded-2xl border border-[#E1E5DC] space-y-4">
-              <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">
+              <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">
                 Wholesale Procurement At a Glance:
               </h3>
               <div className="space-y-3 text-xs text-[#242923]">
                 <div className="p-3 bg-white rounded-lg border border-[#E1E5DC]">
-                  <div className="font-semibold text-[#173F32]">500+ Certified Varieties</div>
+                  <div className="font-semibold text-[#081B15]">500+ Certified Varieties</div>
                   <div className="text-[#60685F] mt-0.5">Avenue trees, mature palms, GI fruit grafts, flowering shrubs & indoor foliage.</div>
                 </div>
                 <div className="p-3 bg-white rounded-lg border border-[#E1E5DC]">
-                  <div className="font-semibold text-[#173F32]">Direct Grower Pricing</div>
+                  <div className="font-semibold text-[#081B15]">Direct Grower Pricing</div>
                   <div className="text-[#60685F] mt-0.5">Zero middlemen markup; 25%–40% project savings vs local city retail nurseries.</div>
                 </div>
                 <div className="p-3 bg-white rounded-lg border border-[#E1E5DC]">
-                  <div className="font-semibold text-[#173F32]">Dedicated Highway Transport</div>
+                  <div className="font-semibold text-[#081B15]">Dedicated Highway Transport</div>
                   <div className="text-[#60685F] mt-0.5">20ft, 24ft, and 32ft trucks dispatched along NH-16 to all major Indian commercial hubs.</div>
                 </div>
                 <div className="p-3 bg-white rounded-lg border border-[#E1E5DC]">
-                  <div className="font-semibold text-[#173F32]">Tax Compliance & Bilty</div>
+                  <div className="font-semibold text-[#081B15]">Tax Compliance & Bilty</div>
                   <div className="text-[#60685F] mt-0.5">Official GST invoices, transit passes, and active interstate e-way bills included.</div>
                 </div>
               </div>
@@ -128,7 +128,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
       <section className="py-16 bg-[#F7F5EE] border-b border-[#E1E5DC]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="font-serif-editorial text-3xl font-bold text-[#173F32]">
+            <h2 className="font-serif-editorial text-3xl font-bold text-[#081B15]">
               Wholesale Plant Categories Available for Dispatch
             </h2>
             <p className="mt-2 text-sm text-[#60685F]">
@@ -141,11 +141,11 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
               <div key={cat.id} className="bg-white rounded-xl overflow-hidden border border-[#E1E5DC] p-5 flex flex-col justify-between">
                 <div>
                   <SafeImage src={cat.image} alt={cat.name} aspectRatio="aspect-[16/10]" categoryTag={cat.name} className="rounded-lg mb-3" />
-                  <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">{cat.name}</h3>
+                  <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">{cat.name}</h3>
                   <p className="mt-1 text-xs text-[#60685F] line-clamp-2">{cat.shortDesc}</p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-[#E1E5DC]">
-                  <Link href={`/${cat.slug}/`} className="text-xs font-semibold text-[#356B4B] hover:text-[#173F32] flex items-center justify-between">
+                  <Link href={`/${cat.slug}/`} className="text-xs font-semibold text-[#1E4E3B] hover:text-[#081B15] flex items-center justify-between">
                     <span>Explore Species</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -160,10 +160,10 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
       <section className="py-16 bg-white border-b border-[#E1E5DC]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-12">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#356B4B] mb-2">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#1E4E3B] mb-2">
               ZERO TRANSIT DAMAGE PROTOCOL
             </div>
-            <h2 className="font-serif-editorial text-3xl font-bold text-[#173F32]">
+            <h2 className="font-serif-editorial text-3xl font-bold text-[#081B15]">
               How We Package & Transport Plants Across India
             </h2>
             <p className="mt-2 text-sm text-[#60685F]">
@@ -173,8 +173,8 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC]">
-              <PackageCheck className="w-8 h-8 text-[#356B4B] mb-3" />
-              <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">
+              <PackageCheck className="w-8 h-8 text-[#1E4E3B] mb-3" />
+              <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">
                 1. Root-Ball Moisture Wrap
               </h3>
               <p className="mt-2 text-xs text-[#60685F] leading-relaxed">
@@ -183,8 +183,8 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
             </div>
 
             <div className="p-6 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC]">
-              <Layers className="w-8 h-8 text-[#356B4B] mb-3" />
-              <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">
+              <Layers className="w-8 h-8 text-[#1E4E3B] mb-3" />
+              <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">
                 2. Multi-Tier Truck Staging
               </h3>
               <p className="mt-2 text-xs text-[#60685F] leading-relaxed">
@@ -193,8 +193,8 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
             </div>
 
             <div className="p-6 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC]">
-              <Truck className="w-8 h-8 text-[#356B4B] mb-3" />
-              <h3 className="font-serif-editorial text-lg font-bold text-[#173F32]">
+              <Truck className="w-8 h-8 text-[#1E4E3B] mb-3" />
+              <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">
                 3. Temperature & Shade Netting
               </h3>
               <p className="mt-2 text-xs text-[#60685F] leading-relaxed">
@@ -209,7 +209,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
       <section className="py-16 bg-[#F7F5EE] border-b border-[#E1E5DC]">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-12">
-            <h2 className="font-serif-editorial text-3xl font-bold text-[#173F32]">
+            <h2 className="font-serif-editorial text-3xl font-bold text-[#081B15]">
               Simple 4-Step Wholesale Procurement Process
             </h2>
           </div>
@@ -217,7 +217,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="p-6 bg-white rounded-xl border border-[#E1E5DC]">
               <div className="text-xl font-bold font-mono text-[#B86B45] mb-2">01</div>
-              <h3 className="font-serif-editorial text-base font-bold text-[#173F32]">Share Your Plant List</h3>
+              <h3 className="font-serif-editorial text-base font-bold text-[#081B15]">Share Your Plant List</h3>
               <p className="mt-2 text-xs text-[#60685F] leading-relaxed">
                 Send your Bill of Quantities (BOQ) or species list with approximate quantities and destination city via our online form or WhatsApp.
               </p>
@@ -225,7 +225,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
 
             <div className="p-6 bg-white rounded-xl border border-[#E1E5DC]">
               <div className="text-xl font-bold font-mono text-[#B86B45] mb-2">02</div>
-              <h3 className="font-serif-editorial text-base font-bold text-[#173F32]">Inventory & Rate Check</h3>
+              <h3 className="font-serif-editorial text-base font-bold text-[#081B15]">Inventory & Rate Check</h3>
               <p className="mt-2 text-xs text-[#60685F] leading-relaxed">
                 Our wholesale desk inspects live nursery fields, shares current batch photographs, and provides an itemized quotation with freight details.
               </p>
@@ -233,7 +233,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
 
             <div className="p-6 bg-white rounded-xl border border-[#E1E5DC]">
               <div className="text-xl font-bold font-mono text-[#B86B45] mb-2">03</div>
-              <h3 className="font-serif-editorial text-base font-bold text-[#173F32]">Order Lock & Loading</h3>
+              <h3 className="font-serif-editorial text-base font-bold text-[#081B15]">Order Lock & Loading</h3>
               <p className="mt-2 text-xs text-[#60685F] leading-relaxed">
                 Upon order confirmation, plants are tagged, hydrated, packed with root wraps, and loaded securely into dedicated transport trucks.
               </p>
@@ -241,7 +241,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
 
             <div className="p-6 bg-white rounded-xl border border-[#E1E5DC]">
               <div className="text-xl font-bold font-mono text-[#B86B45] mb-2">04</div>
-              <h3 className="font-serif-editorial text-base font-bold text-[#173F32]">Transit & Site Delivery</h3>
+              <h3 className="font-serif-editorial text-base font-bold text-[#081B15]">Transit & Site Delivery</h3>
               <p className="mt-2 text-xs text-[#60685F] leading-relaxed">
                 Vehicle dispatches with e-way bills and driver contact. The truck delivers directly to your project site or holding nursery.
               </p>
@@ -251,7 +251,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
       </section>
 
       {/* Bottom CTA Block */}
-      <section className="py-16 bg-[#173F32] text-white">
+      <section className="py-16 bg-[#06140F] text-white">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <h2 className="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#F7F5EE]">
             Ready to Request a Wholesale Plant Quote?
