@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kadiyamplantsnursery.com/sitemap.xml
+Sitemap: https://www.wholesaleplantsindia.com/sitemap.xml

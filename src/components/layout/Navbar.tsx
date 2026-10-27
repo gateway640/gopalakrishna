@@ -149,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
         <div className="max-w-[1440px] mx-auto pointer-events-auto">
           {/* Main Floating Capsule */}
           <div
-            className={`w-full transition-all duration-300 rounded-full ${
+            className={`w-full transition-all duration-300 rounded-full !rounded-full ${
               isScrolled ? 'glass-nav-capsule-scrolled' : 'glass-nav-capsule'
             } px-4 sm:px-6 flex items-center justify-between ${
               isScrolled ? 'h-[66px] sm:h-[70px]' : 'h-[72px] sm:h-[78px]'
@@ -169,8 +169,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
               />
             </Link>
 
-            {/* 2. Desktop Single-Line Navigation Menu (2xl:flex) */}
-            <nav className="hidden 2xl:flex items-center gap-1.5 2xl:gap-2.5 text-[13.5px] font-medium text-[#F4F1E7]">
+            {/* 2. Desktop Single-Line Navigation Menu (lg:flex) */}
+            <nav className="hidden lg:flex items-center gap-0.5 lg:gap-1 text-[12px] lg:text-[12.5px] font-medium text-[#F4F1E7]">
               
               {/* Home */}
               <Link
@@ -493,7 +493,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
             </nav>
 
             {/* 3. Right Action Zone (Search | WhatsApp | Request Bulk Quote) */}
-            <div className="hidden 2xl:flex items-center gap-2 2xl:gap-2.5 shrink-0">
+            <div className="hidden lg:flex items-center gap-1 lg:gap-1.5 shrink-0">
               
               {/* Functional Search Trigger */}
               <button
@@ -535,7 +535,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
             </div>
 
             {/* Mobile & Tablet Header Controls [Search] [WhatsApp] [MENU] */}
-            <div className="flex 2xl:hidden items-center gap-2">
+            <div className="flex lg:hidden items-center gap-2">
+
               <button
                 type="button"
                 onClick={() => setSearchModalOpen(true)}
@@ -573,7 +574,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
 
       {/* Mobile Drawer Navigation with Scroll Lock */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 2xl:hidden">
+        <div className="fixed inset-0 z-50 lg:hidden">
           {/* Backdrop */}
           <div 
             className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
