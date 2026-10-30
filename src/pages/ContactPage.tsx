@@ -39,7 +39,7 @@ export const ContactPage: React.FC = () => {
       longitude: NURSERY_CONTACT.coordinates.lng,
     },
     openingHours: 'Mo-Su 07:00-19:00',
-    url: 'https://kadiyamplantsnursery.com',
+    url: 'https://www.wholesaleplantsindia.com',
   };
 
   return (

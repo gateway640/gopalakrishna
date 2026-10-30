@@ -8,7 +8,7 @@ interface SeoHeadProps {
   jsonLd?: Record<string, any> | Record<string, any>[];
 }
 
-const BASE_URL = 'https://kadiyamplantsnursery.com';
+const BASE_URL = 'https://www.wholesaleplantsindia.com';
 
 export const SeoHead: React.FC<SeoHeadProps> = ({
   title,

@@ -75,6 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
             <Link href="/" className="inline-block">
               <Logo 
                 variant="dark" 
+                size="lg"
                 showSubtitle={true} 
                 primaryTitle="Kadiyam Plants Nursery"
                 descriptor="Wholesale Plant Nursery in India"

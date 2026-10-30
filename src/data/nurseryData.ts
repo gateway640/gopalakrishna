@@ -8,6 +8,7 @@ import {
   StateSupplyInfo,
   CityLocationData,
   IndustryBuyerData,
+  TeamMember,
 } from '../types';
 
 export const NURSERY_CONTACT = {
@@ -1748,3 +1749,34 @@ export const PAN_INDIA_STATES: StateSupplyInfo[] = [
     minimumBulkLot: 'Dedicated Truck Transit',
   },
 ];
+
+export const NURSERY_TEAM: TeamMember[] = [
+  {
+    id: 'palla-subrahmanyam',
+    name: 'Palla Subrahmanyam',
+    role: 'Founder & Horticultural Director',
+    experience: '30+ Years of Delta Stewardship',
+    specialization: 'Commercial Horticulture & Plant Propagation',
+    image: '/team/palla-subrahmanyam.jpg',
+    bio: 'Founding leader of Sri Gopala Krishna Nursery with decades of deep-rooted expertise in Kadiyam delta horticulture, species acclimatization, mother-block grafting, and commercial plant breeding.',
+  },
+  {
+    id: 'palla-mallikarjunarao',
+    name: 'Palla Mallikarjunarao',
+    role: 'Managing Partner & Operations Head',
+    experience: '20+ Years in B2B Nursery Logistics',
+    specialization: 'Pan-India Wholesale Supply & Project Procurement',
+    image: '/team/palla-mallikarjunarao.jpg',
+    bio: 'Oversees nationwide wholesale dispatches, institutional and builder accounts, BOQ fulfillment for large-scale landscaping projects, and direct client coordination across Indian states.',
+  },
+  {
+    id: 'palla-durgarao',
+    name: 'Palla Durgarao (Chinna)',
+    role: 'Technical Director & Farm Manager',
+    experience: '18+ Years in Farm Infrastructure & Quality',
+    specialization: 'Crop Health, Container Production & Safe Transit Packaging',
+    image: '/team/palla-durgarao.jpg',
+    bio: 'Leads nursery infrastructure development, root-ball conditioning, specimen tree curing, and high-standard packaging protocols ensuring plants arrive fresh and viable nationwide.',
+  },
+];
+

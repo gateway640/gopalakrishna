@@ -42,7 +42,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
     },
     telephone: ['+919866594908', '+918688645451'],
     email: 'srigopalakrishnanursery@gmail.com',
-    url: 'https://kadiyamplantsnursery.com',
+    url: 'https://www.wholesaleplantsindia.com',
     priceRange: '₹₹',
     areaServed: 'India',
   };

@@ -130,3 +130,13 @@ export interface IndustryBuyerData {
   procurementChecklist: string[];
   faqs: { question: string; answer: string }[];
 }
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  experience?: string;
+  specialization: string;
+  image: string;
+  bio: string;
+}

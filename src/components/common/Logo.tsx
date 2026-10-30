@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 interface LogoProps {
   variant?: 'light' | 'dark';
@@ -6,75 +6,81 @@ interface LogoProps {
   showSubtitle?: boolean;
   primaryTitle?: string;
   descriptor?: string;
+  size?: 'sm' | 'md' | 'lg';
 }
 
 export const Logo: React.FC<LogoProps> = ({
-  variant = 'light',
+  variant = 'dark',
   className = '',
   showSubtitle = true,
-  primaryTitle = 'KADIYAM',
-  descriptor = 'PLANTS NURSERY',
+  primaryTitle = 'Kadiyam',
+  descriptor = 'Plants Nursery',
+  size = 'md',
 }) => {
   const isDark = variant === 'dark';
+  const [imageError, setImageError] = useState(false);
+
+  // Height mappings based on size
+  const heightClass = {
+    sm: 'h-6 sm:h-7',
+    md: 'h-7 sm:h-8',
+    lg: 'h-9 sm:h-11',
+  }[size];
 
   return (
-    <div className={`flex items-center gap-3 select-none ${className}`}>
-      {/* Authentic Nursery Botanical Icon Emblem (Triple Leaf Silhouette) */}
-      <div className="relative flex items-center justify-center shrink-0">
-        <svg
-          width="36"
-          height="36"
-          viewBox="0 0 64 64"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="transition-transform duration-300 group-hover:scale-105"
-        >
-          {/* Left Arching Botanical Leaf */}
-          <path
-            d="M32 46C24 40 12 34 14 18C28 18 32 34 32 46Z"
-            fill={isDark ? '#D5E6A2' : '#617D45'}
-            opacity="0.9"
+    <div className={`flex items-center gap-2.5 select-none ${className}`}>
+      {/* Official Brand Logo Badge */}
+      <div 
+        className={`relative flex items-center justify-center shrink-0 rounded-xl transition-all duration-300 ${
+          isDark 
+            ? 'bg-[#FAF8F5] px-2.5 py-1 sm:px-3 sm:py-1.5 shadow-sm border border-white/25 group-hover:border-[#D5E6A2]/60 group-hover:shadow-md' 
+            : 'bg-[#FAF8F5] px-2.5 py-1 sm:px-3 sm:py-1.5 shadow-sm border border-stone-200'
+        }`}
+      >
+        {!imageError ? (
+          <img
+            src="/logo.png"
+            alt="Sri Gopala Krishna Nursery — Kadiyam Wholesale Plants Nursery"
+            className={`${heightClass} w-auto max-w-[130px] sm:max-w-[165px] md:max-w-[185px] object-contain transition-transform duration-300 group-hover:scale-[1.02]`}
+            onError={() => setImageError(true)}
+            loading="eager"
+            decoding="async"
           />
-          {/* Right Arching Botanical Leaf */}
-          <path
-            d="M32 46C40 40 52 34 50 18C36 18 32 34 32 46Z"
-            fill={isDark ? '#A6C868' : '#1E4E3B'}
-            opacity="0.95"
-          />
-          {/* Center Tall Upright Leaf */}
-          <path
-            d="M32 50C32 34 27 18 32 10C37 18 32 34 32 50Z"
-            fill={isDark ? '#F4F1E7' : '#C49746'}
-          />
-          {/* Base Stem Accent */}
-          <path
-            d="M32 50V56"
-            stroke={isDark ? '#D5E6A2' : '#C49746'}
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-        </svg>
+        ) : (
+          /* Graceful fallback if image unavailable */
+          <div className="flex items-center gap-1.5 py-0.5">
+            <span className="font-serif-editorial font-bold text-[#EA580C] text-sm tracking-wide">
+              Gopala
+            </span>
+            <span className="font-serif-editorial font-bold text-[#5F9E34] text-sm tracking-wide">
+              Krishna
+            </span>
+            <span className="text-[10px] font-bold text-[#20271F] uppercase tracking-wider">
+              Nursery
+            </span>
+          </div>
+        )}
       </div>
 
-      {/* Brand Typography */}
-      <div className="flex flex-col text-left">
-        <span
-          className={`font-serif-editorial text-[16px] sm:text-[18px] font-bold tracking-[0.12em] uppercase leading-tight ${
-            isDark ? 'text-[#F4F1E7]' : 'text-[#102F25]'
-          }`}
-        >
-          {primaryTitle}
-        </span>
-        {showSubtitle && (
+      {/* Contextual Wholesale Nursery Descriptor (Desktop Editorial Tag) */}
+      {showSubtitle && (
+        <div className="hidden 2xl:flex flex-col text-left pl-1 leading-none">
           <span
-            className={`text-[9px] sm:text-[10px] font-semibold tracking-[0.22em] uppercase leading-tight mt-0.5 ${
+            className={`font-serif-editorial text-[13px] font-bold tracking-[0.08em] uppercase ${
+              isDark ? 'text-[#F4F1E7]' : 'text-[#102F25]'
+            }`}
+          >
+            {primaryTitle}
+          </span>
+          <span
+            className={`text-[8.5px] font-semibold tracking-[0.2em] uppercase mt-0.5 ${
               isDark ? 'text-[#D5E6A2]' : 'text-[#617D45]'
             }`}
           >
             {descriptor}
           </span>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

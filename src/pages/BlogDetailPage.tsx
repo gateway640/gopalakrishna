@@ -30,10 +30,10 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
       name: 'Sri Gopala Krishna Nursery (Kadiyam Plants Nursery)',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://kadiyamplantsnursery.com/logo.png',
+        url: 'https://www.wholesaleplantsindia.com/logo.png',
       },
     },
-    mainEntityOfPage: `https://kadiyamplantsnursery.com/blog/${post.slug}/`,
+    mainEntityOfPage: `https://www.wholesaleplantsindia.com/blog/${post.slug}/`,
   };
 
   return (
