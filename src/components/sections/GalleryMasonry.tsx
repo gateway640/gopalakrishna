@@ -1,242 +1,260 @@
-import React, { useState } from 'react';
-import { Camera, MapPin, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { GALLERY_ITEMS } from '../../data/nurseryData';
+import { GalleryItem } from '../../types';
+import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
 
-interface PhotoStoryItem {
-  id: string;
-  title: string;
-  caption: string;
-  location: string;
-  image: string;
-  type: 'wide' | 'portrait' | 'square';
-}
+const FILTER_TABS: ('All' | GalleryItem['category'])[] = [
+  'All',
+  'Nursery',
+  'Plants',
+  'Landscaping',
+  'Wholesale Supply',
+  'Projects',
+  'Plant Collections',
+];
 
 export const GalleryMasonry: React.FC = () => {
-  const photoStory: PhotoStoryItem[] = [
-    {
-      id: 'wide-field-1',
-      title: 'Godavari Alluvial Growing Beds',
-      caption: 'Rows of hardened container nursery stock acclimatizing under natural tropical sunlight before dispatch.',
-      location: 'Kadiyam, Andhra Pradesh',
-      image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1400&q=85',
-      type: 'wide',
-    },
-    {
-      id: 'portrait-foliage-2',
-      title: 'Acclimatized Tropical Foliage',
-      caption: 'Dense chlorophyll reserves developed under 75% shade netting in Kadiyam polyhouses.',
-      location: 'Nursery Polyhouse 4',
-      image: 'https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=800&q=85',
-      type: 'portrait',
-    },
-    {
-      id: 'square-palms-3',
-      title: 'Field-Conditioned Specimen Palms',
-      caption: 'Heavy root-balls wrapped with reinforced burlap ready for crane offloading on project sites.',
-      location: 'Palm Farm Sector B',
-      image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=85',
-      type: 'square',
-    },
-    {
-      id: 'square-orchard-4',
-      title: 'Grafted Commercial Fruit Saplings',
-      caption: 'Air-layered and certified scion mother grafts selected for commercial orchard yields.',
-      location: 'Grafting Division, Kadiyam',
-      image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=800&q=85',
-      type: 'square',
-    },
-    {
-      id: 'wide-avenue-5',
-      title: 'Civic Avenue Tree Plantation',
-      caption: 'Straight central leader trunks staked to 10–14ft for municipal highway and boulevard planting.',
-      location: 'Highway Supply Corridor',
-      image: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1400&q=85',
-      type: 'wide',
-    },
-  ];
+  const [selectedCategory, setSelectedCategory] = useState<'All' | GalleryItem['category']>('All');
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [isZoomed, setIsZoomed] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
-  const [activePhoto, setActivePhoto] = useState<PhotoStoryItem | null>(null);
+  const visibleItems =
+    selectedCategory === 'All'
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
+
+  const openLightbox = (idx: number) => {
+    setIsZoomed(false);
+    setLightboxIndex(idx);
+  };
+
+  const closeLightbox = useCallback(() => {
+    setIsZoomed(false);
+    setLightboxIndex(null);
+  }, []);
+
+  const showPrev = useCallback(() => {
+    setIsZoomed(false);
+    setLightboxIndex((prev) =>
+      prev === null ? null : (prev - 1 + visibleItems.length) % visibleItems.length
+    );
+  }, [visibleItems.length]);
+
+  const showNext = useCallback(() => {
+    setIsZoomed(false);
+    setLightboxIndex((prev) =>
+      prev === null ? null : (prev + 1) % visibleItems.length
+    );
+  }, [visibleItems.length]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    document.body.style.overflow = 'hidden';
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [lightboxIndex, closeLightbox, showPrev, showNext]);
+
+  const activeLightboxItem =
+    lightboxIndex !== null ? visibleItems[lightboxIndex] || null : null;
 
   return (
-    <section id="photographic-story" className="py-20 lg:py-28 bg-[#F4F1E7] border-b border-[#E5E9E2] text-[#20271F]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="max-w-2xl mb-12 sm:mb-16">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#617D45] mb-2 flex items-center gap-2">
-            <Camera className="w-4 h-4 text-[#617D45]" />
-            <span>NURSERY GROUNDS & CULTIVATION ARCHIVE</span>
+    <section
+      id="gallery"
+      className="py-20 lg:py-28 bg-[#F2EEE4] text-[#1C241E] border-b border-[#E3DFD4]"
+    >
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header & Category Filter Strip */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8A2C] mb-3">
+              Nursery &amp; Landscape Showcase
+            </p>
+            <h2
+              className="font-serif-editorial font-semibold text-[#122B22] leading-[1.15]"
+              style={{ fontSize: 'clamp(1.95rem, 3.6vw, 3rem)' }}
+            >
+              Inside Our Nursery &amp; Projects
+            </h2>
           </div>
-          <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102F25] tracking-tight">
-            Nursery Photographic Story
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#536259] leading-relaxed">
-            Documenting cultivation acreage in Kadiyam, Godavari delta irrigation canals, root-ball conditioning, and commercial consignment dispatches.
-          </p>
+
+          <div
+            role="tablist"
+            aria-label="Filter gallery images by category"
+            className="flex flex-wrap gap-2"
+          >
+            {FILTER_TABS.map((tab) => {
+              const isActive = selectedCategory === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => {
+                    setSelectedCategory(tab);
+                    setLightboxIndex(null);
+                  }}
+                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-[#122B22] text-[#FAF8F4]'
+                      : 'bg-[#FAF8F4] text-[#515E55] hover:text-[#122B22] border border-[#E3DFD4]'
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Magazine-Style Editorial Photographic Collage */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          
-          {/* Top Wide Feature (8 cols) */}
-          <div 
-            onClick={() => setActivePhoto(photoStory[0])}
-            className="md:col-span-8 rounded-3xl overflow-hidden relative group cursor-pointer bg-[#0A1F18] border border-[#DCD5C5] shadow-md min-h-[360px] sm:min-h-[440px] flex flex-col justify-end p-6 sm:p-8"
-          >
-            <img
-              src={photoStory[0].image}
-              alt={photoStory[0].title}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-103"
-              referrerPolicy="no-referrer"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102F25]/90 via-[#102F25]/30 to-transparent" />
-            <div className="relative z-10 text-white">
-              <div className="flex items-center gap-2 text-xs text-[#D5E6A2] mb-1 font-medium">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>{photoStory[0].location}</span>
+        {/* Clean Masonry-Style Columns Layout */}
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+          {visibleItems.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => openLightbox(idx)}
+              className="group relative break-inside-avoid w-full text-left overflow-hidden rounded-2xl bg-[#122B22] block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F8A2C]"
+              aria-label={`View ${item.title} in lightbox`}
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                loading="lazy"
+                className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                className="
+                  absolute inset-0 bg-gradient-to-t from-[#0B1D16]/90 via-[#0B1D16]/25 to-transparent
+                  opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300
+                "
+                aria-hidden="true"
+              />
+              <div className="
+                absolute inset-x-0 bottom-0 p-5 text-[#FAF8F4]
+                sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 transition-all duration-300
+              ">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#DFC07A]">
+                  {item.category}
+                </div>
+                <h3 className="font-serif-editorial text-lg font-semibold mt-0.5">
+                  {item.title}
+                </h3>
+                {item.location && (
+                  <p className="text-xs text-stone-300 mt-1">{item.location}</p>
+                )}
               </div>
-              <h3 className="font-serif-editorial text-xl sm:text-2xl font-bold text-white">
-                {photoStory[0].title}
-              </h3>
-              <p className="text-xs text-[#E5E9E2]/90 mt-1 max-w-xl font-light">
-                {photoStory[0].caption}
-              </p>
-            </div>
-            <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-              <ZoomIn className="w-4 h-4 text-white" />
-            </div>
-          </div>
-
-          {/* Right Portrait Shot (4 cols) */}
-          <div 
-            onClick={() => setActivePhoto(photoStory[1])}
-            className="md:col-span-4 rounded-3xl overflow-hidden relative group cursor-pointer bg-[#0A1F18] border border-[#DCD5C5] shadow-md min-h-[360px] sm:min-h-[440px] flex flex-col justify-end p-6 sm:p-8"
-          >
-            <img
-              src={photoStory[1].image}
-              alt={photoStory[1].title}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-103"
-              referrerPolicy="no-referrer"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102F25]/90 via-[#102F25]/30 to-transparent" />
-            <div className="relative z-10 text-white">
-              <div className="flex items-center gap-2 text-xs text-[#D5E6A2] mb-1 font-medium">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>{photoStory[1].location}</span>
-              </div>
-              <h3 className="font-serif-editorial text-lg sm:text-xl font-bold text-white">
-                {photoStory[1].title}
-              </h3>
-              <p className="text-xs text-[#E5E9E2]/90 mt-1 font-light">
-                {photoStory[1].caption}
-              </p>
-            </div>
-            <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-              <ZoomIn className="w-4 h-4 text-white" />
-            </div>
-          </div>
-
-          {/* Bottom Left Square (4 cols) */}
-          <div 
-            onClick={() => setActivePhoto(photoStory[2])}
-            className="md:col-span-4 rounded-3xl overflow-hidden relative group cursor-pointer bg-[#0A1F18] border border-[#DCD5C5] shadow-md min-h-[280px] flex flex-col justify-end p-6"
-          >
-            <img
-              src={photoStory[2].image}
-              alt={photoStory[2].title}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-103"
-              referrerPolicy="no-referrer"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102F25]/90 via-[#102F25]/30 to-transparent" />
-            <div className="relative z-10 text-white">
-              <span className="text-[10px] font-semibold uppercase text-[#D5E6A2]">{photoStory[2].location}</span>
-              <h4 className="font-serif-editorial text-base font-bold text-white mt-0.5">{photoStory[2].title}</h4>
-              <p className="text-[11px] text-[#E5E9E2]/85 mt-1 font-light line-clamp-2">{photoStory[2].caption}</p>
-            </div>
-          </div>
-
-          {/* Bottom Middle Square (4 cols) */}
-          <div 
-            onClick={() => setActivePhoto(photoStory[3])}
-            className="md:col-span-4 rounded-3xl overflow-hidden relative group cursor-pointer bg-[#0A1F18] border border-[#DCD5C5] shadow-md min-h-[280px] flex flex-col justify-end p-6"
-          >
-            <img
-              src={photoStory[3].image}
-              alt={photoStory[3].title}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-103"
-              referrerPolicy="no-referrer"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102F25]/90 via-[#102F25]/30 to-transparent" />
-            <div className="relative z-10 text-white">
-              <span className="text-[10px] font-semibold uppercase text-[#D5E6A2]">{photoStory[3].location}</span>
-              <h4 className="font-serif-editorial text-base font-bold text-white mt-0.5">{photoStory[3].title}</h4>
-              <p className="text-[11px] text-[#E5E9E2]/85 mt-1 font-light line-clamp-2">{photoStory[3].caption}</p>
-            </div>
-          </div>
-
-          {/* Bottom Right Wide (4 cols) */}
-          <div 
-            onClick={() => setActivePhoto(photoStory[4])}
-            className="md:col-span-4 rounded-3xl overflow-hidden relative group cursor-pointer bg-[#0A1F18] border border-[#DCD5C5] shadow-md min-h-[280px] flex flex-col justify-end p-6"
-          >
-            <img
-              src={photoStory[4].image}
-              alt={photoStory[4].title}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-103"
-              referrerPolicy="no-referrer"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102F25]/90 via-[#102F25]/30 to-transparent" />
-            <div className="relative z-10 text-white">
-              <span className="text-[10px] font-semibold uppercase text-[#D5E6A2]">{photoStory[4].location}</span>
-              <h4 className="font-serif-editorial text-base font-bold text-white mt-0.5">{photoStory[4].title}</h4>
-              <p className="text-[11px] text-[#E5E9E2]/85 mt-1 font-light line-clamp-2">{photoStory[4].caption}</p>
-            </div>
-          </div>
-
+            </button>
+          ))}
         </div>
-
       </div>
 
-      {/* Lightbox Modal */}
-      {activePhoto && (
+      {/* Interactive Lightbox Modal */}
+      {activeLightboxItem && lightboxIndex !== null && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
-          onClick={() => setActivePhoto(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeLightboxItem.title}
+          className="fixed inset-0 z-50 bg-[#07140F]/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          onClick={closeLightbox}
+          onTouchStart={(e) => {
+            touchStartX.current = e.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const deltaX = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+            if (deltaX > 50) showPrev();
+            if (deltaX < -50) showNext();
+            touchStartX.current = null;
+          }}
         >
-          <button
-            onClick={() => setActivePhoto(null)}
-            className="absolute top-6 right-6 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white"
-            aria-label="Close"
-          >
-            <X className="w-6 h-6" />
-          </button>
-          
-          <div 
-            className="max-w-4xl max-h-[85vh] flex flex-col items-center"
+          {/* Top Controls */}
+          <div
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center gap-2 z-20"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="rounded-2xl overflow-hidden max-h-[70vh] shadow-2xl border border-white/20">
+            <button
+              type="button"
+              onClick={() => setIsZoomed((z) => !z)}
+              aria-label={isZoomed ? 'Zoom out' : 'Zoom in'}
+              className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              {isZoomed ? <ZoomOut className="w-5 h-5" /> : <ZoomIn className="w-5 h-5" />}
+            </button>
+            <button
+              type="button"
+              onClick={closeLightbox}
+              aria-label="Close gallery lightbox"
+              className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Prev / Next Arrows */}
+          {visibleItems.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showPrev();
+                }}
+                aria-label="Previous image"
+                className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-20 cursor-pointer"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showNext();
+                }}
+                aria-label="Next image"
+                className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors z-20 cursor-pointer"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </>
+          )}
+
+          {/* Main Image & Caption */}
+          <div
+            className="max-w-5xl w-full flex flex-col items-center gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="overflow-hidden rounded-xl max-h-[76vh] flex items-center justify-center">
               <img
-                src={activePhoto.image}
-                alt={activePhoto.title}
-                className="w-auto h-auto max-h-[70vh] object-contain"
-                referrerPolicy="no-referrer"
+                src={activeLightboxItem.image}
+                alt={activeLightboxItem.title}
+                onClick={() => setIsZoomed((z) => !z)}
+                className={`max-h-[75vh] w-auto object-contain rounded-xl transition-transform duration-300 cursor-zoom-in ${
+                  isZoomed ? 'scale-125 cursor-zoom-out' : 'scale-100'
+                }`}
               />
             </div>
-            <div className="mt-4 text-center text-white max-w-xl">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#D5E6A2]">
-                {activePhoto.location}
+
+            <div className="text-center max-w-2xl text-[#FAF8F4]">
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#DFC07A]">
+                {activeLightboxItem.category}
+                {activeLightboxItem.location ? ` · ${activeLightboxItem.location}` : ''}
+                {` · ${lightboxIndex + 1} / ${visibleItems.length}`}
               </div>
-              <h3 className="font-serif-editorial text-xl font-bold mt-1">
-                {activePhoto.title}
+              <h3 className="font-serif-editorial text-xl sm:text-2xl font-semibold mt-1">
+                {activeLightboxItem.title}
               </h3>
-              <p className="text-xs text-stone-300 mt-1">
-                {activePhoto.caption}
-              </p>
+              <p className="text-sm text-stone-300 mt-1">{activeLightboxItem.description}</p>
             </div>
           </div>
         </div>

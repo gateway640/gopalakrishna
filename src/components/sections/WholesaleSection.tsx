@@ -1,130 +1,98 @@
 import React from 'react';
-import { SafeImage } from '../common/SafeImage';
-import { MessageCircle, ShoppingBag, Truck, PackageCheck, Layers, FileCheck } from 'lucide-react';
+import { ArrowRight, MessageCircle, Check } from 'lucide-react';
 import { NURSERY_CONTACT } from '../../data/nurseryData';
+import { NURSERY_IMAGES } from '../../data/nurseryImages';
 
 interface WholesaleSectionProps {
-  onOpenQuoteModal: () => void;
+  onOpenQuoteModal: (topic?: string) => void;
 }
 
+const BUYER_TYPES = [
+  'Landscapers & Architects',
+  'Resorts & Luxury Hotels',
+  'Builders & Townships',
+  'Farmhouses & Orchards',
+  'Parks & Botanical Gardens',
+  'Universities & Institutions',
+  'Commercial Tech Campuses',
+  'Retail Plant Nurseries',
+  'Government Civic Projects',
+  'Bulk Direct Buyers',
+];
+
 export const WholesaleSection: React.FC<WholesaleSectionProps> = ({ onOpenQuoteModal }) => {
-  const buyerSegments = [
-    'Landscape Architects & Planners',
-    'Resorts & Eco-Tourism Properties',
-    'Township & Villa Developers',
-    'Farmhouse & Estate Owners',
-    'Municipal & Highway Greenways',
-    'Commercial IT & Business Campuses',
-    'Retail Plant Nurseries & Garden Centers',
-    'Government Forestry Departments',
-  ];
-
   return (
-    <section id="wholesale" className="py-20 lg:py-28 bg-[#163828] text-white relative overflow-hidden">
-      {/* Subtle Texture Overlay */}
-      <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#C49746_1px,transparent_1px)] [background-size:24px_24px]" />
+    <section className="py-20 lg:py-28 bg-[#122B22] text-[#FAF8F4]">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Content Column */}
+          <div className="lg:col-span-6 space-y-6 text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DFC07A]">
+              Wholesale &amp; Bulk Project Supply
+            </p>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: B2B Narrative & Sectors */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C49746] mb-3">
-              <Truck className="w-4 h-4" />
-              <span>B2B & INSTITUTIONAL PROCUREMENT</span>
-            </div>
-
-            {/* Heading */}
-            <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#FAF8F5] leading-[1.15] text-balance">
+            <h2
+              className="font-serif-editorial font-semibold text-[#FAF8F4] leading-[1.15]"
+              style={{ fontSize: 'clamp(1.95rem, 3.6vw, 3rem)' }}
+            >
               From Kadiyam to Projects Across India.
             </h2>
 
-            {/* Supporting Copy */}
-            <p className="mt-6 text-sm sm:text-base text-stone-200 font-light leading-relaxed">
-              We specialize in fulfilling high-volume plant orders for large infrastructure, hospitality, and residential projects. By procuring directly from Sri Gopala Krishna Nursery in Kadiyam, developers and landscape contractors eliminate supply intermediaries while guaranteeing batch consistency, root health, and on-schedule site delivery.
+            <p className="text-base sm:text-[17px] text-stone-300 leading-relaxed">
+              Source directly from our Kadiyam fields with batch uniformity, vigorous root-ball protection, and dedicated 20ft to 32ft multi-tier highway truck transport nationwide. Every shipment travels with GST invoices and active e-way bills.
             </p>
 
-            {/* Buyer Categories Matrix */}
-            <div className="mt-8">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-3">
-                Supplying Trusted Partners Across:
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {buyerSegments.map((segment, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2.5 py-2 px-3 rounded-lg bg-[#06140F]/60 border border-emerald-900/50 text-xs text-stone-200"
-                  >
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#C49746]" />
-                    <span className="font-medium">{segment}</span>
+            {/* Clean Typographic Grid of Who We Supply */}
+            <div className="pt-2">
+              <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#DFC07A] mb-3.5">
+                Who We Supply Across India
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[#FAF8F4]/90">
+                {BUYER_TYPES.map((buyer) => (
+                  <div key={buyer} className="flex items-center gap-2.5">
+                    <Check className="w-4 h-4 text-[#DFC07A] shrink-0" />
+                    <span>{buyer}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Key Logistics Guarantees */}
-            <div className="mt-8 pt-6 border-t border-emerald-800/50 grid grid-cols-3 gap-4 text-center">
-              <div className="flex flex-col items-center">
-                <PackageCheck className="w-5 h-5 text-[#C49746] mb-1" />
-                <span className="text-xs font-semibold text-white">Root-Ball Packing</span>
-                <span className="text-[10px] text-stone-300">Moisture sealed</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <Layers className="w-5 h-5 text-[#C49746] mb-1" />
-                <span className="text-xs font-semibold text-white">Tiered Stacking</span>
-                <span className="text-[10px] text-stone-300">Zero branch friction</span>
-              </div>
-              <div className="flex flex-col items-center">
-                <FileCheck className="w-5 h-5 text-[#C49746] mb-1" />
-                <span className="text-xs font-semibold text-white">Transit Permits</span>
-                <span className="text-[10px] text-stone-300">Pan-India clearance</span>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            {/* Dual B2B Conversion Buttons */}
+            <div className="pt-4 flex flex-wrap items-center gap-3.5">
               <button
-                onClick={onOpenQuoteModal}
-                className="px-7 py-3.5 text-xs font-semibold text-emerald-950 bg-[#FAF8F5] hover:bg-white rounded-lg transition-all shadow-lg flex items-center gap-2"
+                type="button"
+                onClick={() => onOpenQuoteModal('Wholesale B2B Enquiry')}
+                className="btn-hero-primary"
               >
-                <ShoppingBag className="w-4 h-4" />
                 <span>Request Wholesale Quote</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
 
               <a
                 href={NURSERY_CONTACT.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-7 py-3.5 text-xs font-semibold text-emerald-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-all flex items-center gap-2 shadow-lg"
+                className="btn-hero-secondary"
               >
-                <MessageCircle className="w-4 h-4 fill-current" />
+                <MessageCircle className="w-4 h-4" />
                 <span>Talk on WhatsApp</span>
               </a>
             </div>
           </div>
 
-          {/* Right Column: High-End Wholesale Visual */}
-          <div className="lg:col-span-5 relative">
-            <div className="rounded-2xl overflow-hidden shadow-2xl border border-emerald-800/40 relative">
-              <SafeImage
-                src="https://images.unsplash.com/photo-1598880940371-c756e015faf1?auto=format&fit=crop&w=1200&q=80"
-                alt="Wholesale nursery supply and dispatch from Kadiyam Andhra Pradesh"
-                aspectRatio="aspect-[4/5]"
-                categoryTag="Wholesale Logistics Bay"
+          {/* Right Nursery Loading Visual */}
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl bg-[#0B1D16] aspect-[16/11] border border-white/10 shadow-2xl">
+              <img
+                src={NURSERY_IMAGES.wholesaleTruckLoading}
+                alt="Nursery workers carefully loading mature wholesale plants onto multi-tier trucks in Kadiyam"
+                loading="lazy"
+                className="w-full h-full object-cover"
               />
-
-              {/* Floating Logistics Stat Badge */}
-              <div className="absolute bottom-6 left-6 right-6 p-5 bg-[#06140F]/95 backdrop-blur-md rounded-xl border border-emerald-900/80 text-left">
-                <div className="text-[11px] font-mono text-[#C49746] uppercase tracking-wider mb-1">
-                  Dedicated Transport Fleet
-                </div>
-                <div className="text-sm font-semibold text-white">
-                  Direct Full-Truckload (FTL) & Part-Load (PTL) Dispatches Daily
-                </div>
-                <div className="text-[11px] text-stone-300 mt-1">
-                  Serving major corridors: NH-16 (Chennai-Kolkata), Hyderabad, Bengaluru, Pune, Mumbai & Delhi NCR.
-                </div>
-              </div>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-400">
+              <span>Dedicated FTL &amp; PTL Highway Freight · Moisture Polymer Root Protection</span>
+              <span className="text-[#DFC07A] font-medium">Direct Farm-Gate Pricing</span>
             </div>
           </div>
         </div>

@@ -12,15 +12,30 @@ const RouterContext = createContext<RouterContextType>({
 
 export const normalizePath = (p: string): string => {
   if (!p) return '/';
-  // Strip hash and query for routing
   const clean = p.split('#')[0].split('?')[0];
   if (clean === '') return '/';
   if (!clean.startsWith('/')) return '/' + clean;
-  // Ensure trailing slash for directory routes, except root
   if (clean.length > 1 && !clean.endsWith('/')) {
     return clean + '/';
   }
   return clean;
+};
+
+const scrollToElementId = (id: string) => {
+  if (!id || typeof document === 'undefined') return;
+  let attempts = 0;
+  const tryScroll = () => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (attempts < 8) {
+      attempts += 1;
+      setTimeout(tryScroll, 60);
+    }
+  };
+  setTimeout(tryScroll, 40);
 };
 
 export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -41,16 +56,21 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, []);
 
   const navigate = (path: string, options?: { replace?: boolean; scrollToTop?: boolean }) => {
+    const [, hashPart] = path.split('#');
     const normalized = normalizePath(path);
+    const fullTarget = hashPart ? `${normalized}#${hashPart}` : normalized;
+
     if (typeof window !== 'undefined') {
       if (options?.replace) {
-        window.history.replaceState({}, '', normalized);
+        window.history.replaceState({}, '', fullTarget);
       } else {
-        window.history.pushState({}, '', normalized);
+        window.history.pushState({}, '', fullTarget);
       }
       setCurrentPath(normalized);
 
-      if (options?.scrollToTop !== false) {
+      if (hashPart) {
+        scrollToElementId(hashPart);
+      } else if (options?.scrollToTop !== false) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
@@ -70,14 +90,24 @@ export const Link: React.FC<
 > = ({ href, children, className = '', onClick, ...props }) => {
   const { navigate } = useRouter();
 
-  const isExternal = href.startsWith('http://') || href.startsWith('https://') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('//');
+  const isExternal =
+    href.startsWith('http://') ||
+    href.startsWith('https://') ||
+    href.startsWith('tel:') ||
+    href.startsWith('mailto:') ||
+    href.startsWith('//');
   const isHash = href.startsWith('#');
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (onClick) onClick(e);
-    if (isExternal || isHash) return;
+    if (isExternal) return;
 
-    // Normal internal navigation
+    if (isHash) {
+      e.preventDefault();
+      scrollToElementId(href.slice(1));
+      return;
+    }
+
     if (!e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
       e.preventDefault();
       navigate(href);

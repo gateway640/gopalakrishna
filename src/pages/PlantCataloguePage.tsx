@@ -29,42 +29,46 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const filterTabs = [
-    { id: 'all', label: 'All Plant Categories' },
+    { id: 'all', label: 'All Categories' },
     { id: 'fruit', label: 'Fruit Plants' },
-    { id: 'flowering', label: 'Flowering Plants' },
+    { id: 'flowering', label: 'Flowering' },
     { id: 'avenue', label: 'Avenue Trees' },
-    { id: 'ornamental', label: 'Ornamental Plants' },
-    { id: 'palms', label: 'Palms & Cycads' },
-    { id: 'bamboo', label: 'Bamboo Plants' },
-    { id: 'indoor', label: 'Indoor Foliage' },
-    { id: 'landscape', label: 'Landscaping Plants' },
+    { id: 'ornamental', label: 'Ornamental' },
+    { id: 'palms', label: 'Palms' },
+    { id: 'bamboo', label: 'Bamboo' },
+    { id: 'indoor', label: 'Indoor' },
+    { id: 'outdoor', label: 'Outdoor' },
+    { id: 'medicinal', label: 'Medicinal' },
+    { id: 'landscape', label: 'Landscaping' },
   ];
 
   const filteredCategories = useMemo(() => {
     return PLANT_CATEGORIES.filter((cat) => {
-      const matchesSearch = 
+      const matchesSearch =
         cat.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         cat.shortDesc.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        cat.popularVarieties.some(v => v.toLowerCase().includes(searchQuery.toLowerCase()));
+        cat.popularVarieties.some((v) => v.toLowerCase().includes(searchQuery.toLowerCase()));
 
       if (!matchesSearch) return false;
 
       if (selectedFilter === 'all') return true;
-      if (selectedFilter === 'fruit' && cat.id.includes('fruit')) return true;
-      if (selectedFilter === 'flowering' && cat.id.includes('flowering')) return true;
-      if (selectedFilter === 'avenue' && cat.id.includes('avenue')) return true;
-      if (selectedFilter === 'ornamental' && cat.id.includes('ornamental')) return true;
-      if (selectedFilter === 'palms' && cat.id.includes('palm')) return true;
-      if (selectedFilter === 'bamboo' && cat.id.includes('bamboo')) return true;
-      if (selectedFilter === 'indoor' && (cat.id.includes('indoor') || cat.id.includes('ornamental'))) return true;
-      if (selectedFilter === 'landscape' && (cat.id.includes('landscaping') || cat.id.includes('avenue'))) return true;
+      if (selectedFilter === 'fruit') return cat.id.includes('fruit');
+      if (selectedFilter === 'flowering') return cat.id.includes('flowering');
+      if (selectedFilter === 'avenue') return cat.id.includes('avenue');
+      if (selectedFilter === 'ornamental') return cat.id.includes('ornamental');
+      if (selectedFilter === 'palms') return cat.id.includes('palm');
+      if (selectedFilter === 'bamboo') return cat.id.includes('bamboo');
+      if (selectedFilter === 'indoor') return cat.id.includes('indoor') || cat.id.includes('ornamental');
+      if (selectedFilter === 'outdoor') return cat.id.includes('outdoor') || cat.id.includes('bonsai');
+      if (selectedFilter === 'medicinal') return cat.id.includes('medicinal') || cat.id.includes('aquatic');
+      if (selectedFilter === 'landscape') return cat.id.includes('landscaping') || cat.id.includes('avenue') || cat.id.includes('ground');
 
-      return true;
+      return false;
     });
   }, [selectedFilter, searchQuery]);
 
   return (
-    <div className="bg-[#FAF8F5]">
+    <div className="bg-[#FAF8F4]">
       <SeoHead
         title="Plant Catalogue — Wholesale Plant Nursery | Kadiyam Plants Nursery"
         description="Explore the complete wholesale nursery plant catalogue from Kadiyam, Andhra Pradesh. Fruit plants, avenue trees, flowering shrubs, landscape palms, bamboo, and indoor foliage for bulk project procurement."
@@ -74,7 +78,7 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
       <Breadcrumbs items={[{ label: 'Plant Catalogue' }]} />
 
       {/* Header Banner */}
-      <section className="py-14 lg:py-20 bg-[#081B15] text-white relative overflow-hidden">
+      <section className="py-14 lg:py-20 bg-[#122B22] text-white relative overflow-hidden">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-[#DFC07A] text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
             <Sparkles className="w-3.5 h-3.5 text-[#DFC07A]" />
@@ -106,7 +110,7 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
       </section>
 
       {/* Filter and Search Bar */}
-      <section className="bg-white border-b border-[#E5E9E2] sticky top-20 z-30 shadow-xs">
+      <section className="bg-white border-b border-[#E3DFD4] sticky top-16 sm:top-[68px] z-30 shadow-xs">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             

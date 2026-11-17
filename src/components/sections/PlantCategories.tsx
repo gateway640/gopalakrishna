@@ -1,258 +1,205 @@
 import React from 'react';
-import { ArrowRight, Trees, TreePine, Palmtree, Flower2, Leaf, Sparkles, Sprout } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
+import { NURSERY_IMAGES } from '../../data/nurseryImages';
+
+interface CollectionTile {
+  title: string;
+  subtitle: string;
+  href: string;
+  image: string;
+  featured?: boolean;
+}
+
+const COLLECTION_TILES: CollectionTile[] = [
+  {
+    title: 'Landscaping Plants',
+    subtitle: 'Uniform hedges, borders & commercial site greenery',
+    href: '/wholesale-landscaping-plants/',
+    image: NURSERY_IMAGES.heroPanorama,
+    featured: true,
+  },
+  {
+    title: 'Fruit Plants',
+    subtitle: 'Banganapalli mango, Taiwan guava & orchard grafts',
+    href: '/wholesale-fruit-plants/',
+    image: NURSERY_IMAGES.fruitGrafts,
+  },
+  {
+    title: 'Flowering Plants',
+    subtitle: 'Bougainvilleas, hibiscus & seasonal bloomers',
+    href: '/wholesale-flowering-plants/',
+    image: NURSERY_IMAGES.floweringBougainvillea,
+  },
+  {
+    title: 'Avenue Trees',
+    subtitle: 'Tabebuia, Peltophorum & straight shade canopies',
+    href: '/wholesale-avenue-trees/',
+    image: NURSERY_IMAGES.avenueTrees,
+  },
+  {
+    title: 'Ornamental Plants',
+    subtitle: 'Vivid crotons, dracaenas & architectural foliage',
+    href: '/wholesale-ornamental-plants/',
+    image: NURSERY_IMAGES.ornamentalFoliage,
+  },
+  {
+    title: 'Indoor Plants',
+    subtitle: 'Shade-net polyhouse foliage & air-purifiers',
+    href: '/wholesale-indoor-plants/',
+    image: NURSERY_IMAGES.indoorPolyhouse,
+  },
+  {
+    title: 'Outdoor Plants',
+    subtitle: 'Sun-hardened hedges & heat-tolerant shrubs',
+    href: '/wholesale-outdoor-plants/',
+    image: NURSERY_IMAGES.resortLandscape,
+  },
+  {
+    title: 'Bamboo Plants',
+    subtitle: 'Golden & green privacy screening clumps',
+    href: '/wholesale-bamboo-plants/',
+    image: NURSERY_IMAGES.bambooScreens,
+  },
+  {
+    title: 'Medicinal Plants',
+    subtitle: 'Tulsi, ashwagandha, aloe vera & herbal garden species',
+    href: '/wholesale-medicinal-plants/',
+    image: NURSERY_IMAGES.nurseryCare,
+  },
+  {
+    title: 'Palms',
+    subtitle: 'Foxtail, Royal, Areca & Bismarckia specimens',
+    href: '/wholesale-palm-plants/',
+    image: NURSERY_IMAGES.palmsSpecimens,
+  },
+  {
+    title: 'Bonsai',
+    subtitle: 'Years-trained sculptural Ficus & flowering specimens',
+    href: '/wholesale-bonsai-topiary/',
+    image: NURSERY_IMAGES.topiaryBonsai,
+  },
+  {
+    title: 'Topiary',
+    subtitle: 'Architectural spheres, spirals & tiered focal forms',
+    href: '/wholesale-bonsai-topiary/',
+    image: NURSERY_IMAGES.realFarmPhoto,
+  },
+  {
+    title: 'Aquatic Plants',
+    subtitle: 'Water lilies, lotuses & marginals for water features',
+    href: '/wholesale-cacti-succulents/',
+    image: NURSERY_IMAGES.groundCoversTurf,
+  },
+  {
+    title: 'Cacti & Succulents',
+    subtitle: 'Blue agaves, golden barrels & xeriscape succulents',
+    href: '/wholesale-cacti-succulents/',
+    image: NURSERY_IMAGES.succulentsAquatic,
+  },
+];
 
 export const PlantCategories: React.FC = () => {
+  const heroTiles = COLLECTION_TILES.slice(0, 3);
+  const secondaryTiles = COLLECTION_TILES.slice(3, 14);
+
   return (
-    <section id="plant-collections" className="py-20 lg:py-28 bg-[#FCFBF6] border-b border-[#E5E9E2]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        
+    <section className="py-20 lg:py-28 bg-[#FAF8F4] text-[#1C241E]">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#617D45] mb-2">
-              CURATED WHOLESALE INVENTORY
-            </div>
-            <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102F25] tracking-tight">
-              Commercial Plant Collections
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8A2C] mb-3">
+              Curated Horticultural Categories
+            </p>
+            <h2
+              className="font-serif-editorial font-semibold text-[#122B22] leading-[1.12]"
+              style={{ fontSize: 'clamp(2rem, 3.8vw, 3.1rem)' }}
+            >
+              Explore Our Plant Collection
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#536259] leading-relaxed">
-            Propagated across Kadiyam acres with high fibrous root mass for rapid landscape establishment and minimal interstate transit shock.
-          </p>
-        </div>
 
-        {/* Sophisticated Asymmetrical Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-          
-          {/* 1. Large Feature Card: Avenue Trees & Civic Canopies (Spans 7 cols, 2 rows on large) */}
-          <div className="md:col-span-7 rounded-3xl overflow-hidden relative group bg-[#0A1F18] border border-[#E5E9E2] shadow-lg flex flex-col justify-end min-h-[460px] lg:min-h-[540px]">
-            <img
-              src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1400&q=85"
-              alt="Avenue Trees and Shade Trees wholesale supply"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              referrerPolicy="no-referrer"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#081B15] via-[#081B15]/60 to-transparent" />
-            
-            <div className="relative z-10 p-6 sm:p-10 text-white">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D5E6A2]/20 backdrop-blur-md text-[#D5E6A2] text-xs font-semibold tracking-wider uppercase mb-3 border border-[#D5E6A2]/30">
-                <Trees className="w-3.5 h-3.5" />
-                <span>Primary Category • 45+ Varieties</span>
-              </div>
-              <h3 className="font-serif-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2">
-                Avenue Trees & Civic Shade Canopies
-              </h3>
-              <p className="text-sm text-[#E5E9E2]/90 max-w-xl leading-relaxed mb-6 font-light">
-                Straight-stemmed, staked 8–14ft avenue trees propagated for highway corridors, residential township boulevards, and public parks. Includes Tabebuia, Gulmohar, Peltophorum, and Mahua.
-              </p>
-              <Link
-                href="/wholesale-avenue-trees/"
-                className="btn-primary"
-              >
-                <span>View Avenue Trees Catalogue</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          {/* 2. Top-Right Column: Two Medium Category Panels (Spans 5 cols) */}
-          <div className="md:col-span-5 flex flex-col gap-6">
-            
-            {/* Medium Panel A: Fruit Plants & Commercial Grafts */}
-            <Link
-              href="/wholesale-fruit-plants/"
-              className="rounded-3xl overflow-hidden relative group bg-[#0A1F18] border border-[#E5E9E2] shadow-sm flex-1 min-h-[250px] flex flex-col justify-end p-6 sm:p-7"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=800&q=80"
-                alt="Fruit Plants & Commercial Grafts from Kadiyam"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081B15] via-[#081B15]/65 to-transparent" />
-              
-              <div className="relative z-10 text-white">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D5E6A2]">
-                    50+ Commercial Grafts
-                  </span>
-                  <ArrowRight className="w-4 h-4 text-[#D5E6A2] transition-transform group-hover:translate-x-1" />
-                </div>
-                <h3 className="font-serif-editorial text-xl sm:text-2xl font-bold text-white">
-                  Fruit Plants & Orchard Saplings
-                </h3>
-                <p className="text-xs text-[#E5E9E2]/80 mt-1 line-clamp-2">
-                  Banganapalli mangoes, hybrid coconuts, Taiwan pink guavas & commercial citrus.
-                </p>
-              </div>
-            </Link>
-
-            {/* Medium Panel B: Palms & Large Architectural Specimens */}
-            <Link
-              href="/wholesale-palm-plants/"
-              className="rounded-3xl overflow-hidden relative group bg-[#0A1F18] border border-[#E5E9E2] shadow-sm flex-1 min-h-[250px] flex flex-col justify-end p-6 sm:p-7"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80"
-                alt="Palms and cycads in nursery rows"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081B15] via-[#081B15]/65 to-transparent" />
-              
-              <div className="relative z-10 text-white">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D5E6A2]">
-                    30+ Palm Varieties
-                  </span>
-                  <ArrowRight className="w-4 h-4 text-[#D5E6A2] transition-transform group-hover:translate-x-1" />
-                </div>
-                <h3 className="font-serif-editorial text-xl sm:text-2xl font-bold text-white">
-                  Palms & Architectural Cycads
-                </h3>
-                <p className="text-xs text-[#E5E9E2]/80 mt-1 line-clamp-2">
-                  Field-dug root-balled Foxtail, Royal, Areca, and Bismarckia palms up to 25ft.
-                </p>
-              </div>
-            </Link>
-
-          </div>
-
-          {/* 3. Narrow Editorial Text Panel (Spans 4 cols on second tier) */}
-          <div className="md:col-span-4 rounded-3xl bg-[#102F25] text-[#F4F1E7] p-8 border border-[rgba(235,245,221,0.18)] shadow-md flex flex-col justify-between">
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-widest text-[#D5E6A2] mb-3">
-                HORTICULTURAL ADVANTAGE
-              </div>
-              <h3 className="font-serif-editorial text-2xl font-bold text-white leading-snug">
-                Why Godavari Alluvial Silt Creates Superior Root Balls
-              </h3>
-              <p className="mt-4 text-xs sm:text-sm text-[#E5E9E2]/85 leading-relaxed font-light">
-                Kadiyam soil holds just the right ratio of natural river silt and organic matter, forming a compact, dense root-ball that does not crumble or lose moisture during multi-day container truck transit across India.
-              </p>
-            </div>
-            
-            <div className="mt-6 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-[#D5E6A2]">
-              <span>Direct Nursery Sourcing</span>
-              <span className="text-white/40">•</span>
-              <span>Zero Middleman</span>
-            </div>
-          </div>
-
-          {/* 4. Supporting Image Tiles (Spans 8 cols, grid of 4 cards) */}
-          <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            
-            {/* Tile 1: Flowering Plants */}
-            <Link
-              href="/wholesale-flowering-plants/"
-              className="rounded-3xl overflow-hidden relative group bg-[#0A1F18] border border-[#E5E9E2] min-h-[220px] flex flex-col justify-end p-6"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=700&q=80"
-                alt="Flowering plants wholesale"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081B15] via-[#081B15]/60 to-transparent" />
-              <div className="relative z-10 text-white">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#D5E6A2]">80+ Varieties</span>
-                <h4 className="font-serif-editorial text-lg font-bold text-white">Flowering Shrubs & Hedges</h4>
-                <div className="text-xs text-[#D5E6A2] flex items-center gap-1 mt-1 font-medium">
-                  <span>Explore category</span>
-                  <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
-                </div>
-              </div>
-            </Link>
-
-            {/* Tile 2: Ornamental Plants */}
-            <Link
-              href="/wholesale-ornamental-plants/"
-              className="rounded-3xl overflow-hidden relative group bg-[#0A1F18] border border-[#E5E9E2] min-h-[220px] flex flex-col justify-end p-6"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=700&q=80"
-                alt="Ornamental plants wholesale"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081B15] via-[#081B15]/60 to-transparent" />
-              <div className="relative z-10 text-white">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#D5E6A2]">55+ Varieties</span>
-                <h4 className="font-serif-editorial text-lg font-bold text-white">Ornamental Foliage & Shrubs</h4>
-                <div className="text-xs text-[#D5E6A2] flex items-center gap-1 mt-1 font-medium">
-                  <span>Explore category</span>
-                  <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
-                </div>
-              </div>
-            </Link>
-
-            {/* Tile 3: Bamboo Plants */}
-            <Link
-              href="/wholesale-bamboo-plants/"
-              className="rounded-3xl overflow-hidden relative group bg-[#0A1F18] border border-[#E5E9E2] min-h-[220px] flex flex-col justify-end p-6"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1516205651411-aef33a44f7c2?auto=format&fit=crop&w=700&q=80"
-                alt="Bamboo plants wholesale"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081B15] via-[#081B15]/60 to-transparent" />
-              <div className="relative z-10 text-white">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#D5E6A2]">15+ Varieties</span>
-                <h4 className="font-serif-editorial text-lg font-bold text-white">Bamboo & Privacy Screens</h4>
-                <div className="text-xs text-[#D5E6A2] flex items-center gap-1 mt-1 font-medium">
-                  <span>Explore category</span>
-                  <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
-                </div>
-              </div>
-            </Link>
-
-            {/* Tile 4: Indoor & Acclimatized Plants */}
-            <Link
-              href="/wholesale-indoor-plants/"
-              className="rounded-3xl overflow-hidden relative group bg-[#0A1F18] border border-[#E5E9E2] min-h-[220px] flex flex-col justify-end p-6"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=700&q=80"
-                alt="Indoor plants wholesale"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081B15] via-[#081B15]/60 to-transparent" />
-              <div className="relative z-10 text-white">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#D5E6A2]">40+ Varieties</span>
-                <h4 className="font-serif-editorial text-lg font-bold text-white">Indoor & Shade-House Foliage</h4>
-                <div className="text-xs text-[#D5E6A2] flex items-center gap-1 mt-1 font-medium">
-                  <span>Explore category</span>
-                  <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
-                </div>
-              </div>
-            </Link>
-
-          </div>
-
-        </div>
-
-        {/* Bottom CTA to View Complete Directory */}
-        <div className="mt-14 text-center">
           <Link
             href="/plant-catalogue/"
-            className="btn-secondary"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#122B22] hover:text-[#D95D24] transition-colors shrink-0"
           >
-            <span>Browse Full 12-Category Plant Catalogue</span>
+            <span>Browse Full Plant Catalogue</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
+        {/* Top Asymmetric Feature Composition (1 Large + 2 Stacked/Balanced) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+          {heroTiles.map((tile, idx) => (
+            <Link
+              key={tile.title}
+              href={tile.href}
+              className={`group relative overflow-hidden rounded-2xl bg-[#122B22] block ${
+                idx === 0
+                  ? 'lg:col-span-6 aspect-[4/3] lg:aspect-auto lg:min-h-[420px]'
+                  : 'lg:col-span-3 aspect-[4/3] lg:aspect-auto lg:min-h-[420px]'
+              }`}
+            >
+              <img
+                src={tile.image}
+                alt={tile.title}
+                loading="lazy"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#0B1D16]/90 via-[#0B1D16]/25 to-transparent"
+                aria-hidden="true"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-3">
+                <div>
+                  <h3 className="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#FAF8F4]">
+                    {tile.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#FAF8F4]/80 mt-1 line-clamp-2">
+                    {tile.subtitle}
+                  </p>
+                </div>
+                <span className="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-1">
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {/* Remaining 11 Categories in Crisp Editorial 2/3/4 Column Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {secondaryTiles.map((tile) => (
+            <Link
+              key={tile.title}
+              href={tile.href}
+              className="group relative overflow-hidden rounded-xl bg-[#122B22] aspect-[4/3] block"
+            >
+              <img
+                src={tile.image}
+                alt={tile.title}
+                loading="lazy"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#0B1D16]/90 via-[#0B1D16]/20 to-transparent"
+                aria-hidden="true"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-2">
+                <div>
+                  <h3 className="font-serif-editorial text-lg font-semibold text-[#FAF8F4]">
+                    {tile.title}
+                  </h3>
+                  <p className="text-xs text-[#FAF8F4]/80 mt-0.5 line-clamp-1">
+                    {tile.subtitle}
+                  </p>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[#DFC07A] shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -1,108 +1,64 @@
 import React from 'react';
-import { SafeImage } from '../common/SafeImage';
-import { ArrowUpRight, MapPin, Award, Sprout } from 'lucide-react';
-import { NURSERY_CONTACT } from '../../data/nurseryData';
+import { ArrowRight } from 'lucide-react';
+import { Link } from '../../context/RouterContext';
+import { NURSERY_IMAGES } from '../../data/nurseryImages';
 
-interface LegacyStoryProps {
-  onOpenQuoteModal: () => void;
-}
-
-export const LegacyStory: React.FC<LegacyStoryProps> = ({ onOpenQuoteModal }) => {
+export const LegacyStory: React.FC = () => {
   return (
-    <section id="about" className="py-20 lg:py-28 bg-[#FAF8F5] text-[#1A2421]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="legacy-section"
+      className="py-20 lg:py-28 bg-[#FAF8F4] text-[#1C241E] border-b border-[#E3DFD4]"
+    >
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Vertical Editorial Nursery Photography */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-stone-200">
-              <SafeImage
-                src="https://images.unsplash.com/photo-1598880940371-c756e015faf1?auto=format&fit=crop&w=1000&q=80"
-                alt="Sri Gopala Krishna Nursery master horticulturist caring for plants in Kadiyam"
-                aspectRatio="aspect-[3/4]"
-                categoryTag="Kadiyam Master Nursery"
-              />
-              
-              {/* Subtle Overlay Badge */}
-              <div className="absolute bottom-6 left-6 right-6 p-5 bg-[#163828]/95 backdrop-blur-md rounded-xl text-white border border-emerald-800/40">
-                <div className="flex items-center gap-2 text-[#C49746] text-xs font-semibold uppercase tracking-wider mb-1">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>Kadiyam, Godavari Delta</span>
-                </div>
-                <p className="text-xs text-stone-200 leading-relaxed font-light">
-                  Nurtured in the nutrient-dense alluvial soils of the Godavari river basin for unmatched root strength and longevity.
-                </p>
+          {/* Left: Vertical Editorial Portrait (3:4) */}
+          <div className="lg:col-span-5">
+            <figure className="relative">
+              <div className="overflow-hidden rounded-2xl bg-[#F2EEE4] aspect-[3/4] shadow-sm">
+                <img
+                  src={NURSERY_IMAGES.legacyVertical}
+                  alt="Rows of mature grafted palms and lush greenery growing in Godavari alluvial soil at Kadiyam"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
-            </div>
-
-            {/* Decorative Offset Backdrop Frame */}
-            <div className="hidden sm:block absolute -bottom-4 -right-4 w-full h-full rounded-2xl border-2 border-[#C49746]/30 -z-10" />
+              <figcaption className="mt-3 flex items-center justify-between text-xs text-[#515E55]">
+                <span>Veeravaram Road Nursery Beds, Kadiyam</span>
+                <span className="font-medium text-[#122B22]">Est. 1998</span>
+              </figcaption>
+            </figure>
           </div>
 
-          {/* Right Column: Editorial Narrative */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1d5337] mb-3">
-              <span className="w-6 h-0.5 bg-[#C49746]" />
-              <span>THE KADIYAM LEGACY</span>
-            </div>
+          {/* Right: Heritage Narrative & Trust Story */}
+          <div className="lg:col-span-7 space-y-6 text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8A2C]">
+              THE KADIYAM LEGACY
+            </p>
 
-            {/* Heading */}
-            <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#163828] leading-[1.2] text-balance">
+            <h2
+              className="font-serif-editorial font-semibold text-[#122B22] leading-[1.15]"
+              style={{ fontSize: 'clamp(1.9rem, 3.6vw, 3rem)' }}
+            >
               Plants Grown With Experience. Supplied With Confidence.
             </h2>
 
-            {/* Body Copy */}
-            <div className="mt-6 space-y-4 text-stone-700 text-sm sm:text-base leading-relaxed">
+            <div className="space-y-4 text-base sm:text-[17px] text-[#515E55] leading-relaxed">
               <p>
-                Headquartered in Kadiyam, Andhra Pradesh — India’s historic nursery heartland — <strong className="text-[#163828] font-semibold">Sri Gopala Krishna Nursery</strong> has cultivated botanical excellence for over a quarter-century. We supply premium-grade horticulture stock for residential villas, commercial campuses, agricultural farmhouses, luxury resorts, and government greenway projects across the country.
+                Nestled along the fertile alluvial plains of the Godavari river in Andhra Pradesh, Kadiyam is renowned as India&rsquo;s premier nursery belt. For more than two decades, Sri Gopala Krishna Nursery has nurtured thriving fruit orchards, ornamental avenues, palms, and architectural landscape flora from deep botanical experience.
               </p>
               <p>
-                What distinguishes Kadiyam plants is the extraordinary natural microclimate of the Godavari Delta. The high water table combined with mineral-rich alluvial soil encourages dense, fibrous root systems that establish rapidly and thrive in diverse Indian terrains — from humid coastal zones to arid urban centers.
+                Unlike seasonal resellers, every batch is propagated on our own acres—grafted from verified mother trees, watered cleanly, and acclimatized under open sky and shade-net polyhouses. The result is deep fibrous root strength that establishes quickly once transplanted anywhere in India.
               </p>
               <p>
-                From seedling propagation to 20-foot crane-ready avenue palms, every specimen is grown under strict horticultural standards, ensuring genetic purity, balanced canopy growth, and disease resistance.
+                From independent home gardens and weekend farmhouses to sprawling resort grounds, township boulevards, and civil infrastructure corridors, we fulfill wholesale and custom orders with transparent farm-gate pricing and reliable care.
               </p>
             </div>
 
-            {/* Feature Highlights Grid */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-stone-200">
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-emerald-50 text-[#1d5337] shrink-0">
-                  <Award className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-stone-900">Direct From Source</h4>
-                  <p className="text-xs text-stone-600 mt-0.5">Zero middlemen markup. Authentic Kadiyam farm-gate pricing.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-emerald-50 text-[#1d5337] shrink-0">
-                  <Sprout className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-stone-900">Root-Ball Integrity</h4>
-                  <p className="text-xs text-stone-600 mt-0.5">High-retention packaging for zero transit transplant shock.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Action Row */}
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href="#plants"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold text-white bg-[#163828] hover:bg-[#1d5337] rounded-lg transition-all shadow-sm"
-              >
-                <span>Explore Plant Catalog</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-
-              <a
-                href="#wholesale"
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold text-[#163828] bg-stone-200/70 hover:bg-stone-200 rounded-lg transition-all"
-              >
-                <span>Wholesale Supply Info</span>
-              </a>
+            <div className="pt-4">
+              <Link href="/about/" className="btn-primary">
+                <span>Explore Our Nursery</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </div>

@@ -10,71 +10,64 @@ interface LogoProps {
 }
 
 export const Logo: React.FC<LogoProps> = ({
-  variant = 'dark',
+  variant = 'light',
   className = '',
-  showSubtitle = true,
-  primaryTitle = 'Kadiyam',
-  descriptor = 'Plants Nursery',
+  showSubtitle = false,
+  primaryTitle = 'Sri Gopala Krishna',
+  descriptor = 'Kadiyam Nursery',
   size = 'md',
 }) => {
-  const isDark = variant === 'dark';
+  const isDarkSurface = variant === 'dark';
   const [imageError, setImageError] = useState(false);
 
-  // Height mappings based on size
   const heightClass = {
-    sm: 'h-6 sm:h-7',
-    md: 'h-7 sm:h-8',
-    lg: 'h-9 sm:h-11',
+    sm: 'h-7 sm:h-8',
+    md: 'h-8 sm:h-9',
+    lg: 'h-10 sm:h-12',
   }[size];
 
   return (
-    <div className={`flex items-center gap-2.5 select-none ${className}`}>
-      {/* Official Brand Logo Badge */}
-      <div 
-        className={`relative flex items-center justify-center shrink-0 rounded-xl transition-all duration-300 ${
-          isDark 
-            ? 'bg-[#FAF8F5] px-2.5 py-1 sm:px-3 sm:py-1.5 shadow-sm border border-white/25 group-hover:border-[#D5E6A2]/60 group-hover:shadow-md' 
-            : 'bg-[#FAF8F5] px-2.5 py-1 sm:px-3 sm:py-1.5 shadow-sm border border-stone-200'
+    <div className={`flex items-center gap-3 select-none ${className}`}>
+      <div
+        className={`relative flex items-center justify-center shrink-0 rounded-md transition-colors duration-200 ${
+          isDarkSurface
+            ? 'bg-[#FAF8F4] px-2.5 py-1 shadow-xs'
+            : 'bg-white/90 px-2 py-0.5 border border-[#E3DFD4]'
         }`}
       >
         {!imageError ? (
           <img
             src="/logo.png"
-            alt="Sri Gopala Krishna Nursery — Kadiyam Wholesale Plants Nursery"
-            className={`${heightClass} w-auto max-w-[130px] sm:max-w-[165px] md:max-w-[185px] object-contain transition-transform duration-300 group-hover:scale-[1.02]`}
+            alt="Sri Gopala Krishna Nursery — Kadiyam Plants Nursery"
+            className={`${heightClass} w-auto max-w-[145px] sm:max-w-[175px] object-contain`}
             onError={() => setImageError(true)}
             loading="eager"
             decoding="async"
           />
         ) : (
-          /* Graceful fallback if image unavailable */
-          <div className="flex items-center gap-1.5 py-0.5">
-            <span className="font-serif-editorial font-bold text-[#EA580C] text-sm tracking-wide">
-              Gopala
+          <div className="flex items-center gap-1.5 py-0.5 px-1">
+            <span className="font-serif-editorial font-bold text-[#D95D24] text-sm">
+              Gopala Krishna
             </span>
-            <span className="font-serif-editorial font-bold text-[#5F9E34] text-sm tracking-wide">
-              Krishna
-            </span>
-            <span className="text-[10px] font-bold text-[#20271F] uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-[#4F8A2C] uppercase tracking-wider">
               Nursery
             </span>
           </div>
         )}
       </div>
 
-      {/* Contextual Wholesale Nursery Descriptor (Desktop Editorial Tag) */}
       {showSubtitle && (
-        <div className="hidden 2xl:flex flex-col text-left pl-1 leading-none">
+        <div className="hidden 2xl:flex flex-col text-left leading-tight">
           <span
-            className={`font-serif-editorial text-[13px] font-bold tracking-[0.08em] uppercase ${
-              isDark ? 'text-[#F4F1E7]' : 'text-[#102F25]'
+            className={`font-serif-editorial text-[13px] font-semibold tracking-wide ${
+              isDarkSurface ? 'text-[#FAF8F4]' : 'text-[#122B22]'
             }`}
           >
             {primaryTitle}
           </span>
           <span
-            className={`text-[8.5px] font-semibold tracking-[0.2em] uppercase mt-0.5 ${
-              isDark ? 'text-[#D5E6A2]' : 'text-[#617D45]'
+            className={`text-[10px] font-medium tracking-[0.14em] uppercase ${
+              isDarkSurface ? 'text-[#DFC07A]' : 'text-[#515E55]'
             }`}
           >
             {descriptor}

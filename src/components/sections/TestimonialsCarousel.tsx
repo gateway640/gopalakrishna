@@ -1,117 +1,95 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { TESTIMONIALS } from '../../data/nurseryData';
-import { Quote, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 
 export const TestimonialsCarousel: React.FC = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    if (!isPaused) {
-      timerRef.current = setInterval(() => {
-        setCurrentIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-      }, 6000);
-    }
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || isPaused) return;
 
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % TESTIMONIALS.length);
+    }, 6500);
+
+    return () => clearInterval(timer);
   }, [isPaused]);
 
-  const activeTestimonial = TESTIMONIALS[currentIndex];
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-  };
+  const current = TESTIMONIALS[activeIndex];
 
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+    setActiveIndex((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % TESTIMONIALS.length);
   };
 
   return (
     <section
-      className="py-20 lg:py-28 bg-[#163828] text-white relative overflow-hidden"
+      aria-label="Client Testimonials"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      className="py-20 lg:py-28 bg-[#122B22] text-[#FAF8F4]"
     >
-      {/* Subtle Botanical Pattern */}
-      <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#C49746_1px,transparent_1px)] [background-size:28px_28px]" />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DFC07A] mb-6">
+          Client Experiences Across India
+        </p>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-xl mx-auto mb-12">
-          <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C49746] mb-2">
-            <span>CLIENT EXPERIENCES</span>
+        <Quote className="w-8 h-8 text-[#DFC07A]/60 mx-auto mb-6" aria-hidden="true" />
+
+        <blockquote className="font-serif-editorial text-xl sm:text-2xl lg:text-[28px] text-[#FAF8F4] leading-relaxed font-normal">
+          &ldquo;{current.quote}&rdquo;
+        </blockquote>
+
+        <div className="mt-8">
+          <div className="text-base font-semibold text-[#FAF8F4]">{current.author}</div>
+          <div className="text-sm text-[#DFC07A] mt-0.5">
+            {current.role} · {current.location}
           </div>
-          <h2 className="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#FAF8F5]">
-            Trusted Across India
-          </h2>
+          <div className="text-xs text-stone-400 mt-1">
+            {current.projectType} · {current.year}
+          </div>
         </div>
 
-        {/* Testimonial Stage Card */}
-        <div className="relative bg-[#06140F]/90 backdrop-blur-md rounded-3xl p-8 sm:p-12 lg:p-16 border border-emerald-800/40 shadow-2xl flex flex-col items-center text-center">
-          <Quote className="w-12 h-12 text-[#C49746]/40 mb-6" />
+        {/* Navigation Controls & Progress Indicators */}
+        <div className="mt-10 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous testimonial"
+            className="w-10 h-10 rounded-full border border-white/25 hover:bg-white/10 text-[#FAF8F4] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
 
-          {/* 5-Star Rating Indicators */}
-          <div className="flex items-center gap-1 mb-6 text-[#C49746]">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-4 h-4 fill-current" />
+          <div className="flex items-center gap-2">
+            {TESTIMONIALS.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`View testimonial ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeIndex ? 'w-8 bg-[#DFC07A]' : 'w-2 bg-white/30 hover:bg-white/50'
+                }`}
+              />
             ))}
           </div>
 
-          {/* Quotation Body */}
-          <p className="font-serif-editorial text-lg sm:text-2xl md:text-3xl text-stone-100 font-light leading-relaxed max-w-3xl text-balance italic">
-            "{activeTestimonial.quote}"
-          </p>
-
-          {/* Author Details (Clean Unboxed) */}
-          <div className="mt-8 pt-6 border-t border-emerald-900/60 flex flex-col items-center">
-            <h4 className="text-base font-semibold text-white">
-              {activeTestimonial.author}
-            </h4>
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-1 text-xs text-stone-300">
-              <span className="text-[#C49746]">{activeTestimonial.role}</span>
-              <span>·</span>
-              <span>{activeTestimonial.location}</span>
-            </div>
-            <div className="mt-1 text-[11px] text-stone-400 font-mono">
-              Project: {activeTestimonial.projectType} ({activeTestimonial.year})
-            </div>
-          </div>
-
-          {/* Carousel Controls */}
-          <div className="mt-10 flex items-center gap-4">
-            <button
-              onClick={handlePrev}
-              aria-label="Previous Testimonial"
-              className="p-2.5 rounded-full bg-emerald-950 hover:bg-emerald-900 border border-emerald-800 text-stone-200 transition-colors"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            {/* Indicator Dots */}
-            <div className="flex items-center gap-2">
-              {TESTIMONIALS.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentIndex(idx)}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    currentIndex === idx ? 'w-8 bg-[#C49746]' : 'w-2 bg-emerald-800/60'
-                  }`}
-                />
-              ))}
-            </div>
-
-            <button
-              onClick={handleNext}
-              aria-label="Next Testimonial"
-              className="p-2.5 rounded-full bg-emerald-950 hover:bg-emerald-900 border border-emerald-800 text-stone-200 transition-colors"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next testimonial"
+            className="w-10 h-10 rounded-full border border-white/25 hover:bg-white/10 text-[#FAF8F4] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </section>

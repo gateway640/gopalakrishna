@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, MapPin, FileSpreadsheet, Truck } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
+import { NURSERY_IMAGES } from '../../data/nurseryImages';
 
 interface NurseryIntroSectionProps {
   onOpenQuoteModal: () => void;
@@ -16,10 +17,9 @@ export const NurseryIntroSection: React.FC<NurseryIntroSectionProps> = ({ onOpen
           <div className="lg:col-span-6">
             <div className="relative rounded-2xl overflow-hidden border border-[#DCD5C5] shadow-xl bg-stone-200 group">
               <img
-                src="https://images.unsplash.com/photo-1598880940371-c756e015faf1?auto=format&fit=crop&w=1200&q=85"
+                src={NURSERY_IMAGES.realFarmPhoto}
                 alt="Rows of container plants and growing pathways at Kadiyam wholesale nursery"
                 className="w-full h-[440px] sm:h-[520px] object-cover object-center transition-transform duration-700 group-hover:scale-102"
-                referrerPolicy="no-referrer"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#102F25]/85 via-transparent to-transparent pointer-events-none" />

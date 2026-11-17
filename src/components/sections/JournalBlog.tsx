@@ -1,73 +1,74 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../../data/nurseryData';
-import { BlogPost } from '../../types';
-import { SafeImage } from '../common/SafeImage';
-import { BookOpen, ArrowUpRight } from 'lucide-react';
+import { Link } from '../../context/RouterContext';
 
-interface JournalBlogProps {
-  onOpenArticle: (post: BlogPost) => void;
-}
+export const JournalBlog: React.FC = () => {
+  const featuredArticles = BLOG_POSTS.slice(0, 4);
 
-export const JournalBlog: React.FC<JournalBlogProps> = ({ onOpenArticle }) => {
   return (
-    <section id="journal" className="py-20 lg:py-28 bg-[#FAF8F5] text-[#1A2421]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1d5337] mb-2">
-              <BookOpen className="w-4 h-4 text-[#C49746]" />
-              <span>HORTICULTURAL INSIGHTS</span>
-            </div>
-            <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-[#163828]">
+    <section className="py-20 lg:py-28 bg-[#FAF8F4] text-[#1C241E] border-b border-[#E3DFD4]">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8A2C] mb-3">
+              Horticultural Journal &amp; Guides
+            </p>
+            <h2
+              className="font-serif-editorial font-semibold text-[#122B22] leading-[1.15]"
+              style={{ fontSize: 'clamp(1.95rem, 3.6vw, 2.9rem)' }}
+            >
               From the Nursery
             </h2>
           </div>
-          <p className="text-sm text-stone-600 max-w-md font-light">
-            Generational wisdom on plant propagation, avenue tree planning, and commercial landscape cultivation.
-          </p>
+
+          <Link
+            href="/blog/"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#122B22] hover:text-[#D95D24] transition-colors shrink-0"
+          >
+            <span>View All Plant Guides</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
-        {/* Editorial Articles Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {BLOG_POSTS.map((post) => (
-            <article
-              key={post.id}
-              onClick={() => onOpenArticle(post)}
-              className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-            >
-              <div className="relative overflow-hidden">
-                <SafeImage
-                  src={post.image}
-                  alt={post.title}
-                  aspectRatio="aspect-[16/10]"
-                  categoryTag={post.category}
-                  className="transform transition-transform duration-700 group-hover:scale-105"
-                />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+          {featuredArticles.map((post) => (
+            <article key={post.id} className="group flex flex-col justify-between">
+              <div>
+                <Link
+                  href={`/blog/${post.slug}/`}
+                  className="block overflow-hidden rounded-xl aspect-[4/3] bg-[#F2EEE4]"
+                >
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </Link>
+
+                <div className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#4F8A2C]">
+                  {post.category} <span className="text-stone-400">·</span>{' '}
+                  <span className="text-[#515E55]">{post.readTime}</span>
+                </div>
+
+                <h3 className="font-serif-editorial text-xl font-semibold text-[#122B22] mt-2 leading-snug group-hover:text-[#D95D24] transition-colors">
+                  <Link href={`/blog/${post.slug}/`}>{post.title}</Link>
+                </h3>
+
+                <p className="mt-2 text-sm text-[#515E55] leading-relaxed line-clamp-3">
+                  {post.excerpt}
+                </p>
               </div>
 
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  {/* Clean unboxed metadata with dot separators (Zero-Pill discipline) */}
-                  <div className="flex items-center gap-2 text-[11px] text-stone-500 font-medium">
-                    <span className="text-[#1d5337] font-semibold">{post.category}</span>
-                    <span aria-hidden="true" className="text-stone-300">·</span>
-                    <span>{post.readTime}</span>
-                  </div>
-
-                  <h3 className="font-serif-editorial text-lg font-bold text-[#163828] mt-2 group-hover:text-[#1d5337] transition-colors leading-snug line-clamp-2">
-                    {post.title}
-                  </h3>
-
-                  <p className="mt-2 text-xs text-stone-600 font-light leading-relaxed line-clamp-3">
-                    {post.excerpt}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs font-semibold text-[#1d5337]">
-                  <span>Read Full Article</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#C49746] transform transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
+              <div className="pt-4">
+                <Link
+                  href={`/blog/${post.slug}/`}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#122B22] hover:text-[#D95D24]"
+                >
+                  <span>Read More</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
               </div>
             </article>
           ))}

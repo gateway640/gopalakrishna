@@ -75,7 +75,13 @@ export interface Testimonial {
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Nursery' | 'Palms & Trees' | 'Landscaping' | 'Wholesale' | 'Flowering';
+  category:
+    | 'Nursery'
+    | 'Plants'
+    | 'Landscaping'
+    | 'Wholesale Supply'
+    | 'Projects'
+    | 'Plant Collections';
   description: string;
   image: string;
   location?: string;

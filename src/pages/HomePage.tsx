@@ -1,35 +1,38 @@
 import React from 'react';
 import { SeoHead } from '../components/common/SeoHead';
 import { Hero } from '../components/sections/Hero';
-import { NurseryIntroSection } from '../components/sections/NurseryIntroSection';
+import { LegacyStory } from '../components/sections/LegacyStory';
+import { StatsBanner } from '../components/sections/StatsBanner';
 import { PlantCategories } from '../components/sections/PlantCategories';
-import { WholesaleB2BSection } from '../components/sections/WholesaleB2BSection';
-import { GalleryMasonry } from '../components/sections/GalleryMasonry';
-import { PlantsByCategoryDirectory } from '../components/sections/PlantsByCategoryDirectory';
-import { BuyerCategoriesSection } from '../components/sections/BuyerCategoriesSection';
-import { WholesaleGuidesSection } from '../components/sections/WholesaleGuidesSection';
+import { FeaturedPlantsSection } from '../components/sections/FeaturedPlantsSection';
+import { WholesaleSection } from '../components/sections/WholesaleSection';
+import { ServicesSection } from '../components/sections/ServicesSection';
+import { WhyChooseUs } from '../components/sections/WhyChooseUs';
+import { CinematicBreak } from '../components/sections/CinematicBreak';
 import { PanIndiaSupply } from '../components/sections/PanIndiaSupply';
-import { WhyKadiyamSection } from '../components/sections/WhyKadiyamSection';
-import { BulkOrderSection } from '../components/sections/BulkOrderSection';
+import { GalleryMasonry } from '../components/sections/GalleryMasonry';
+import { JournalBlog } from '../components/sections/JournalBlog';
+import { TestimonialsCarousel } from '../components/sections/TestimonialsCarousel';
 import { FaqAccordion } from '../components/sections/FaqAccordion';
 import { FinalCta } from '../components/sections/FinalCta';
+import { ContactSection } from '../components/sections/ContactSection';
 
 interface HomePageProps {
-  onOpenQuoteModal: () => void;
+  onOpenQuoteModal: (topic?: string) => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'GardenStore',
-    name: 'Kadiyam Plants Nursery — India’s Wholesale Plant Supplier',
-    alternateName: 'Sri Gopala Krishna Nursery',
-    image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80',
+    name: 'Sri Gopala Krishna Nursery — Kadiyam Plants Nursery',
+    alternateName: 'Kadiyam Plants Nursery',
+    image: 'https://www.wholesaleplantsindia.com/logo.png',
     description:
-      'Established wholesale plant nursery in Kadiyam, Andhra Pradesh. Supplying commercial nursery plants, avenue trees, palms, fruit grafts, and landscape plants to bulk buyers across India.',
+      'Established wholesale and retail plant nursery in Kadiyam, Andhra Pradesh. Supplying healthy fruit grafts, flowering plants, palms, bamboo, indoor foliage, and avenue trees across India for over 25 years.',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '257/7, Veeravaram Road',
+      streetAddress: '257/7, Veeravaram Road, Near Kadiyapulanka Bridge',
       addressLocality: 'Kadiyam',
       addressRegion: 'Andhra Pradesh',
       postalCode: '533126',
@@ -50,50 +53,59 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
   return (
     <>
       <SeoHead
-        title="India’s Wholesale Plant Nursery | Kadiyam Plants Nursery"
-        description="Kadiyam Plants Nursery is an established wholesale plant nursery in Kadiyam, Andhra Pradesh. Supplying wholesale nursery plants, avenue trees, palms, fruit grafts, and landscaping plants to buyers across India."
+        title="Sri Gopala Krishna Nursery | Kadiyam Wholesale & Retail Plant Nursery India"
+        description="India's trusted wholesale and retail plant nursery in Kadiyam, Andhra Pradesh. Over 25 years of growing 500+ plant varieties—fruit grafts, palms, avenue trees, indoor, outdoor, and landscaping plants supplied across India."
         canonicalPath="/"
         jsonLd={schema}
       />
 
-      {/* SECTION 1 — IMMERSIVE HERO WITH CATEGORY RAIL */}
-      <Hero onOpenQuoteModal={onOpenQuoteModal} />
+      {/* 1. Full-Viewport Editorial Hero */}
+      <Hero onOpenQuoteModal={() => onOpenQuoteModal('Homepage Hero Enquiry')} />
 
-      {/* SECTION 2 — NURSERY IDENTITY: "Rooted in Kadiyam. Ready for Wholesale Enquiries." */}
-      <NurseryIntroSection onOpenQuoteModal={onOpenQuoteModal} />
+      {/* 2. Brand Trust & Kadiyam Heritage */}
+      <LegacyStory />
 
-      {/* SECTION 3 — PLANT COLLECTIONS: Asymmetrical Catalogue Grid */}
+      {/* 3. Key Nursery Figures */}
+      <StatsBanner />
+
+      {/* 4. Asymmetric Curated Plant Collection */}
       <PlantCategories />
 
-      {/* SECTION 4 — WHOLESALE SUPPLY: "Wholesale Plants for Projects Across India" */}
-      <WholesaleB2BSection onOpenQuoteModal={onOpenQuoteModal} />
+      {/* 5. Featured Signature Plants Showcase */}
+      <FeaturedPlantsSection />
 
-      {/* SECTION 5 — NURSERY PHOTOGRAPHIC STORY: Magazine Collage */}
-      <GalleryMasonry />
+      {/* 6. Wholesale & Bulk Project Supply */}
+      <WholesaleSection onOpenQuoteModal={onOpenQuoteModal} />
 
-      {/* SECTION 6 — PLANTS BY CATEGORY: 12-Category Complete Directory */}
-      <PlantsByCategoryDirectory />
+      {/* 7. Horticultural Services */}
+      <ServicesSection onOpenQuoteModal={onOpenQuoteModal} />
 
-      {/* SECTION 7 — WHO BUYS FROM A WHOLESALE NURSERY? */}
-      <BuyerCategoriesSection />
+      {/* 8. Why Grow With Us */}
+      <WhyChooseUs />
 
-      {/* GODAVARI DELTA ROOTS & ADVANTAGE */}
-      <WhyKadiyamSection />
+      {/* 9. Atmospheric Full-Width Nursery Break */}
+      <CinematicBreak />
 
-      {/* SECTION 8 — WHOLESALE BUYING GUIDES */}
-      <WholesaleGuidesSection />
-
-      {/* SECTION 9 — NATIONWIDE CORRIDORS & LOGISTICS */}
+      {/* 10. Pan-India Logistics & SVG Map */}
       <PanIndiaSupply />
 
-      {/* SECTION 10 — BULK ENQUIRY (Dark Botanical Glass Architecture) */}
-      <BulkOrderSection />
+      {/* 11. Interactive Masonry Gallery & Lightbox */}
+      <GalleryMasonry />
 
-      {/* FAQS & ACCORDION */}
+      {/* 12. From the Nursery Editorial Blog */}
+      <JournalBlog />
+
+      {/* 13. Client Testimonials Carousel */}
+      <TestimonialsCarousel />
+
+      {/* 14. Frequently Asked Questions */}
       <FaqAccordion />
 
-      {/* FINAL DIRECT CONSULTATION CTA */}
+      {/* 15. Final Conversion Banner */}
       <FinalCta onOpenQuoteModal={onOpenQuoteModal} />
+
+      {/* 16. Nursery Contact & Embedded Map */}
+      <ContactSection />
     </>
   );
 };
