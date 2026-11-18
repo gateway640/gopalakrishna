@@ -14,42 +14,42 @@ const PURPOSE_PLANTS = [
     title: 'Mango Plants',
     subtitle: 'GI-tagged Banganapalli, Himayat & commercial grafts fruited in 2–3 seasons.',
     href: '/wholesale-fruit-plants/',
-    image: NURSERY_IMAGES.fruitGrafts,
+    image: NURSERY_IMAGES.mangoSlide,
   },
   {
     id: 'coconut',
     title: 'Coconut Plants',
     subtitle: 'Early-bearing Tall × Dwarf Deccan hybrids for plantations and estates.',
     href: '/wholesale-fruit-plants/',
-    image: NURSERY_IMAGES.palmsSpecimens,
+    image: NURSERY_IMAGES.coconutSlide,
   },
   {
     id: 'fruit',
     title: 'Fruit Plants',
     subtitle: 'Taiwan Pink guava, sapota, lemon, water apple & commercial orchard saplings.',
     href: '/wholesale-fruit-plants/',
-    image: NURSERY_IMAGES.realFarmPhoto,
+    image: NURSERY_IMAGES.fruitSlide,
   },
   {
     id: 'flower',
     title: 'Flower Plants',
     subtitle: 'Continuous blooming bougainvilleas, Hawaiian hibiscus & fragrant jasmines.',
     href: '/wholesale-flowering-plants/',
-    image: NURSERY_IMAGES.floweringBougainvillea,
+    image: NURSERY_IMAGES.flowerSlide,
   },
   {
     id: 'indoor',
     title: 'Indoor Plants',
     subtitle: '75% shade-net acclimatized Fiddle Leaf Fig, Snake Plant, ZZ & Aglaonemas.',
     href: '/wholesale-indoor-plants/',
-    image: NURSERY_IMAGES.indoorPolyhouse,
+    image: NURSERY_IMAGES.indoorSlide,
   },
   {
     id: 'outdoor',
     title: 'Outdoor Plants',
     subtitle: 'Sun-hardened avenue trees, golden bamboo, Conocarpus hedges & topiaries.',
     href: '/wholesale-outdoor-plants/',
-    image: NURSERY_IMAGES.avenueTrees,
+    image: NURSERY_IMAGES.outdoorSlide,
   },
 ];
 
@@ -80,7 +80,7 @@ export const FeaturedPlantsSection: React.FC = () => {
           </Link>
         </div>
 
-        {/* Horizontal Editorial Showcase Grid (3 col desktop, horizontal snap on small) */}
+        {/* Horizontal Editorial Showcase Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {PURPOSE_PLANTS.map((plant) => {
             const targetHref = CATEGORY_ROUTE_MAP[plant.id] || plant.href;

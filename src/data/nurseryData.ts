@@ -1638,7 +1638,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Morning Canopy Panorama',
     category: 'Nursery',
     description: 'Lush shaded polyhouses and organized container avenues grown in nutrient-rich Godavari alluvial silt.',
-    image: NURSERY_IMAGES.heroPanorama,
+    image: NURSERY_IMAGES.gallery1,
     location: 'Main Cultivation Block, Kadiyam',
   },
   {
@@ -1646,7 +1646,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Foxtail & Royal Palms Block',
     category: 'Plant Collections',
     description: 'Architectural field-grown palms prepared with dense burlap root-balls for luxury hotels and villa avenues.',
-    image: NURSERY_IMAGES.palmsSpecimens,
+    image: NURSERY_IMAGES.gallery2,
     location: 'Palm Field Sector, Kadiyam',
   },
   {
@@ -1654,7 +1654,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Avenue Canopy & Shade Trees',
     category: 'Plants',
     description: 'Straight-stemmed Tabebuia, Peltophorum, and Gulmohar saplings staked cleanly for highway and township boulevards.',
-    image: NURSERY_IMAGES.avenueTrees,
+    image: NURSERY_IMAGES.gallery3,
     location: 'Avenue Block, Kadiyam',
   },
   {
@@ -1662,7 +1662,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Tropical Resort Water Garden',
     category: 'Landscaping',
     description: 'Layered palms, ferns, and tropical flowering borders curated for a luxury destination resort.',
-    image: NURSERY_IMAGES.resortLandscape,
+    image: NURSERY_IMAGES.gallery4,
     location: 'Hospitality Landscape Supply',
   },
   {
@@ -1670,7 +1670,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Pan-India Truck Dispatch Bay',
     category: 'Wholesale Supply',
     description: 'Moisture-polymer wrapped root balls staged onto ventilated wooden multi-tier racks for interstate transit.',
-    image: NURSERY_IMAGES.wholesaleTruckLoading,
+    image: NURSERY_IMAGES.gallery5,
     location: 'Kadiyam Loading Dock',
   },
   {
@@ -1678,7 +1678,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Grafted Mango & Fruit Block',
     category: 'Plants',
     description: 'True-to-type Banganapalli mango, Taiwan Pink guava, and hybrid citrus saplings ready for commercial orchards.',
-    image: NURSERY_IMAGES.fruitGrafts,
+    image: NURSERY_IMAGES.gallery6,
     location: 'Orchard Propagation Yard',
   },
   {
@@ -1686,7 +1686,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Vivid Bougainvillea Collection',
     category: 'Plant Collections',
     description: 'Sun-hardened multi-color bougainvillea bushes in peak bloom for residential compounds and highway medians.',
-    image: NURSERY_IMAGES.floweringBougainvillea,
+    image: NURSERY_IMAGES.gallery7,
     location: 'Floriculture Zone',
   },
   {
@@ -1694,7 +1694,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Living Green Wall & Vertical Foliage',
     category: 'Projects',
     description: 'Dense modular living wall installation supplied with indoor-acclimatized Syngonium, Philodendron, and Ferns.',
-    image: NURSERY_IMAGES.verticalGreenwall,
+    image: NURSERY_IMAGES.gallery8,
     location: 'Corporate Tech Campus, Bengaluru',
   },
   {
@@ -1702,7 +1702,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Sculpted Topiary & Bonsai Craft',
     category: 'Landscaping',
     description: 'Years-trained Ficus panda spheres and tiered bonsai specimens for clubhouse porticos and courtyard focal points.',
-    image: NURSERY_IMAGES.topiaryBonsai,
+    image: NURSERY_IMAGES.gallery9,
     location: 'Artisan Topiary Yard',
   },
   {
@@ -1710,7 +1710,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Golden Privacy Bamboo Screens',
     category: 'Wholesale Supply',
     description: 'Dense multi-culm clumping golden bamboo harvested in bulk for eco-resorts and private villa boundaries.',
-    image: NURSERY_IMAGES.bambooScreens,
+    image: NURSERY_IMAGES.gallery10,
     location: 'Bamboo Sector, Kadiyam',
   },
   {
@@ -1718,7 +1718,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Shade-Acclimatized Indoor Atrium Stock',
     category: 'Projects',
     description: '75% shade-net conditioned Fiddle Leaf Figs, Monsteras, and Snake Plants staged for corporate office interiors.',
-    image: NURSERY_IMAGES.indoorPolyhouse,
+    image: NURSERY_IMAGES.gallery11,
     location: 'Polyhouse Unit 4, Kadiyam',
   },
 ];
