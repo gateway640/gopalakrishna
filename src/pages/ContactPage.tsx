@@ -23,7 +23,7 @@ export const ContactPage: React.FC = () => {
     '@type': 'GardenStore',
     name: NURSERY_CONTACT.businessName,
     alternateName: NURSERY_CONTACT.tradeName,
-    telephone: [NURSERY_CONTACT.primaryPhone, NURSERY_CONTACT.secondaryPhone],
+    telephone: [NURSERY_CONTACT.primaryPhone, NURSERY_CONTACT.secondaryPhone, NURSERY_CONTACT.visakhapatnamRawPhone],
     email: NURSERY_CONTACT.email,
     address: {
       '@type': 'PostalAddress',
@@ -108,9 +108,18 @@ export const ContactPage: React.FC = () => {
                       <Phone className="w-4 h-4 text-[#B86B45]" />
                       <span>Direct Calls</span>
                     </div>
-                    <div className="font-mono text-xs font-bold text-[#081B15] mt-2 space-y-1">
-                      <div><a href="tel:+919866594908" className="hover:underline">+91 9866594908</a></div>
+                    <div className="font-mono text-xs font-bold text-[#081B15] mt-2 space-y-1.5">
+                      <div>
+                        <a href="tel:+919866594908" className="hover:underline">+91 9866594908</a>
+                        <span className="block font-sans text-[10px] font-normal text-[#60685F]">Kadiyam HQ Desk</span>
+                      </div>
                       <div><a href="tel:+918688645451" className="hover:underline">+91 8688645451</a></div>
+                      <div className="pt-1 border-t border-[#E1E5DC]">
+                        <a href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`} className="text-[#1E4E3B] hover:underline">
+                          {NURSERY_CONTACT.visakhapatnamPhone}
+                        </a>
+                        <span className="block font-sans text-[10px] font-semibold text-[#B86B45]">Visakhapatnam Region</span>
+                      </div>
                     </div>
                   </div>
                   <a href="tel:+919866594908" className="mt-4 btn-primary text-xs py-2 w-full">

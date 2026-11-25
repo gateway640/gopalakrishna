@@ -29,10 +29,10 @@ export const Logo: React.FC<LogoProps> = ({
   return (
     <div className={`flex items-center gap-3 select-none ${className}`}>
       <div
-        className={`relative flex items-center justify-center shrink-0 rounded-md transition-colors duration-200 ${
+        className={`relative flex items-center justify-center shrink-0 transition-colors duration-200 ${
           isDarkSurface
-            ? 'bg-[#FAF8F4] px-2.5 py-1 shadow-xs'
-            : 'bg-white/90 px-2 py-0.5 border border-[#E3DFD4]'
+            ? 'bg-[#FAF8F4]/95 rounded-full px-3.5 py-1 shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_2px_6px_rgba(0,0,0,0.2)] ring-1 ring-white/40'
+            : 'bg-white/95 rounded-lg px-2.5 py-0.5 border border-[#E3DFD4]'
         }`}
       >
         {!imageError ? (

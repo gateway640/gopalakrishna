@@ -36,12 +36,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
   const navRef = useRef<HTMLElement>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const isHomePage = currentPath === '/';
-  const useLightText = isHomePage && !isScrolled;
-
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 36);
+      setIsScrolled(window.scrollY > 24);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -84,7 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
   const scheduleCloseMenu = () => {
     timeoutRef.current = setTimeout(() => {
       setActiveDropdown(null);
-    }, 160);
+    }, 170);
   };
 
   const closeAll = () => {
@@ -108,85 +105,106 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
   ];
 
   const serviceLinks = [
-    { title: 'Wholesale Plant Supply', path: '/wholesale-plant-nursery-india/', desc: 'Farm-gate bulk rates & pan-India truckloads' },
-    { title: 'Plants for Landscaping Projects', path: '/bulk-plants-for-landscaping-projects/', desc: 'BOQ plant curation for architects & contractors' },
-    { title: 'Hotels & Resort Landscapes', path: '/plant-supply-for-resorts/', desc: 'Mature palms, bamboo screens & fragrant borders' },
-    { title: 'Builders & Townships', path: '/plant-supply-for-builders/', desc: 'Direct boulevard & residential park greenery' },
-    { title: 'All Delivery Locations', path: '/locations/', desc: 'Dedicated highway corridors across 28+ states' },
+    {
+      title: 'Wholesale Plant Supply',
+      path: '/wholesale-plant-nursery-india/',
+      desc: 'Farm-gate bulk rates & pan-India truckloads',
+    },
+    {
+      title: 'Plants for Landscaping Projects',
+      path: '/bulk-plants-for-landscaping-projects/',
+      desc: 'BOQ plant curation for architects & contractors',
+    },
+    {
+      title: 'Hotels & Resort Landscapes',
+      path: '/plant-supply-for-resorts/',
+      desc: 'Mature palms, bamboo screens & fragrant borders',
+    },
+    {
+      title: 'Builders & Townships',
+      path: '/plant-supply-for-builders/',
+      desc: 'Direct boulevard & residential park greenery',
+    },
+    {
+      title: 'All Delivery Locations',
+      path: '/locations/',
+      desc: 'Dedicated highway corridors across 28+ states',
+    },
   ];
 
-  const linkBaseClass = (active: boolean) =>
-    `relative px-3 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors rounded-md ${
-      useLightText
-        ? active
-          ? 'text-white font-semibold'
-          : 'text-[#FAF8F4]/90 hover:text-white hover:bg-white/10'
-        : active
-        ? 'text-[#122B22] font-semibold'
-        : 'text-[#1C241E]/80 hover:text-[#122B22] hover:bg-[#122B22]/5'
+  const navLinkClass = (active: boolean) =>
+    `relative px-3.5 py-1.5 text-[13.5px] font-medium whitespace-nowrap shrink-0 transition-all duration-200 rounded-full liquid-glass-text ${
+      active
+        ? 'text-white font-semibold bg-white/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.42)]'
+        : 'text-[#FAF8F4] hover:text-white hover:bg-white/10'
     }`;
 
   return (
     <>
+      {/* Liquid Glass Dynamic Island Floating Header */}
       <header
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          useLightText
-            ? 'bg-gradient-to-b from-[#0B1D16]/80 via-[#0B1D16]/40 to-transparent text-[#FAF8F4]'
-            : 'bg-[#FAF8F4]/95 backdrop-blur-md text-[#122B22] border-b border-[#E3DFD4] shadow-xs'
+        className={`fixed left-0 right-0 z-40 flex justify-center px-3 sm:px-5 pointer-events-none transition-all duration-500 ${
+          isScrolled ? 'top-2.5 sm:top-3' : 'top-3.5 sm:top-5'
         }`}
       >
         <div
-          className={`max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between transition-all duration-300 ${
-            useLightText ? 'h-20' : 'h-16 sm:h-[68px]'
+          className={`pointer-events-auto relative flex items-center justify-between rounded-full liquid-glass-island ${
+            isScrolled
+              ? 'liquid-glass-island-scrolled w-full max-w-[1150px] h-[56px] sm:h-[60px] px-2.5 sm:px-3.5'
+              : 'w-full max-w-[1230px] h-[62px] sm:h-[68px] px-3 sm:px-4'
           }`}
         >
-          {/* Brand Logo */}
+          {/* Curved Top Meniscus Specular Highlight */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-4 top-[1px] h-[46%] rounded-t-full liquid-glass-meniscus"
+          />
+
+          {/* Subtle Bottom Refracted Rim Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-12 bottom-0 h-[1px] liquid-glass-bottom-rim"
+          />
+
+          {/* Left: Exact Brand Logo */}
           <Link
             href="/"
             onClick={closeAll}
-            className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F8A2C] rounded-md"
+            className="relative z-10 flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC07A] rounded-full pl-0.5"
             aria-label="Kadiyam Plants Nursery Homepage"
           >
             <Logo
-              variant={useLightText ? 'dark' : 'light'}
-              size="md"
+              variant="dark"
+              size={isScrolled ? 'sm' : 'md'}
               showSubtitle={false}
             />
           </Link>
 
-          {/* Desktop Navigation: Home | About | Plants | Services | Gallery | Blog | Contact */}
+          {/* Center: Clean Typographic Liquid Glass Navigation (Desktop XL+) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 xl:gap-2"
+            className="relative z-10 hidden xl:flex items-center gap-1 px-2 py-1"
           >
-            <Link href="/" onClick={closeAll} className={linkBaseClass(currentPath === '/')}>
+            <Link href="/" onClick={closeAll} className={navLinkClass(currentPath === '/')}>
               <span>Home</span>
               {currentPath === '/' && (
-                <span
-                  className={`absolute bottom-1 left-3 right-3 h-[2px] rounded-full ${
-                    useLightText ? 'bg-[#DFC07A]' : 'bg-[#4F8A2C]'
-                  }`}
-                />
+                <span className="absolute bottom-1 left-3.5 right-3.5 h-[2px] rounded-full bg-[#DFC07A]" />
               )}
             </Link>
 
             <Link
               href="/about/"
               onClick={closeAll}
-              className={linkBaseClass(currentPath === '/about/')}
+              className={navLinkClass(currentPath === '/about/')}
             >
               <span>About</span>
               {currentPath === '/about/' && (
-                <span
-                  className={`absolute bottom-1 left-3 right-3 h-[2px] rounded-full ${
-                    useLightText ? 'bg-[#DFC07A]' : 'bg-[#4F8A2C]'
-                  }`}
-                />
+                <span className="absolute bottom-1 left-3.5 right-3.5 h-[2px] rounded-full bg-[#DFC07A]" />
               )}
             </Link>
 
-            {/* Plants Dropdown */}
+            {/* Plants Dropdown Trigger */}
             <div
               className="relative"
               onMouseEnter={() => openMenu('plants')}
@@ -195,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'plants' ? null : 'plants')}
-                className={`flex items-center gap-1 cursor-pointer ${linkBaseClass(
+                className={`flex items-center gap-1 cursor-pointer ${navLinkClass(
                   activeDropdown === 'plants' ||
                     currentPath === '/plant-catalogue/' ||
                     (currentPath.startsWith('/wholesale-') && !currentPath.includes('nursery'))
@@ -205,43 +223,43 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                 <span>Plants</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    activeDropdown === 'plants' ? 'rotate-180' : ''
+                    activeDropdown === 'plants' ? 'rotate-180 text-[#DFC07A]' : 'opacity-85'
                   }`}
                 />
               </button>
 
               {activeDropdown === 'plants' && (
                 <div
-                  className="absolute top-full left-0 mt-2 w-[600px] bg-[#FAF8F4] text-[#1C241E] border border-[#E3DFD4] rounded-xl shadow-2xl p-6 z-50"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-3.5 w-[620px] liquid-glass-dropdown text-[#1C241E] rounded-3xl p-6 z-50"
                   onMouseEnter={() => openMenu('plants')}
                   onMouseLeave={scheduleCloseMenu}
                 >
-                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E3DFD4]">
+                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#122B22]/12">
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4F8A2C]">
-                        500+ Grown Varieties
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4F8A2C]">
+                        500+ Grown Varieties · Kadiyam
                       </span>
                       <div className="font-serif-editorial text-lg font-semibold text-[#122B22]">
-                        Plant Categories & Wholesale Catalogue
+                        Plant Categories &amp; Wholesale Catalogue
                       </div>
                     </div>
                     <Link
                       href="/plant-catalogue/"
                       onClick={closeAll}
-                      className="text-xs font-semibold text-[#122B22] hover:text-[#D95D24] inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-[#122B22] hover:text-[#D95D24] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#122B22]/6 hover:bg-[#122B22]/12 transition-colors"
                     >
                       <span>View All Plants</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-1">
                     {plantLinks.map((cat) => (
                       <Link
                         key={cat.slug}
                         href={`/${cat.slug}/`}
                         onClick={closeAll}
-                        className="px-2.5 py-2 rounded-lg text-sm font-medium text-[#1C241E] hover:bg-[#122B22]/6 hover:text-[#122B22] transition-colors flex items-center justify-between group"
+                        className="px-3 py-2 rounded-xl text-sm font-medium text-[#1C241E] hover:bg-[#122B22]/8 hover:text-[#122B22] transition-colors flex items-center justify-between group"
                       >
                         <span>{cat.name}</span>
                         <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-[#4F8A2C] transition-opacity" />
@@ -249,7 +267,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                     ))}
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#E3DFD4] flex items-center justify-between">
+                  <div className="mt-4 pt-3 border-t border-[#122B22]/12 flex items-center justify-between">
                     <span className="text-xs text-[#515E55]">
                       Need a custom plant BOQ quotation?
                     </span>
@@ -268,7 +286,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
               )}
             </div>
 
-            {/* Services Dropdown */}
+            {/* Services Dropdown Trigger */}
             <div
               className="relative"
               onMouseEnter={() => openMenu('services')}
@@ -277,7 +295,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'services' ? null : 'services')}
-                className={`flex items-center gap-1 cursor-pointer ${linkBaseClass(
+                className={`flex items-center gap-1 cursor-pointer ${navLinkClass(
                   activeDropdown === 'services' ||
                     currentPath.includes('/wholesale-plant') ||
                     currentPath.includes('/plant-supply-') ||
@@ -288,19 +306,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                 <span>Services</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    activeDropdown === 'services' ? 'rotate-180' : ''
+                    activeDropdown === 'services' ? 'rotate-180 text-[#DFC07A]' : 'opacity-85'
                   }`}
                 />
               </button>
 
               {activeDropdown === 'services' && (
                 <div
-                  className="absolute top-full left-0 mt-2 w-[400px] bg-[#FAF8F4] text-[#1C241E] border border-[#E3DFD4] rounded-xl shadow-2xl p-5 z-50"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-3.5 w-[420px] liquid-glass-dropdown text-[#1C241E] rounded-3xl p-5 z-50"
                   onMouseEnter={() => openMenu('services')}
                   onMouseLeave={scheduleCloseMenu}
                 >
-                  <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#E3DFD4]">
-                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4F8A2C]">
+                  <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#122B22]/12">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4F8A2C]">
                       Horticultural Services
                     </span>
                     <Link
@@ -317,7 +335,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                         key={item.path}
                         href={item.path}
                         onClick={closeAll}
-                        className="block p-2.5 rounded-lg hover:bg-[#122B22]/6 transition-colors group"
+                        className="block p-2.5 rounded-xl hover:bg-[#122B22]/8 transition-colors group"
                       >
                         <div className="text-sm font-semibold text-[#122B22] group-hover:text-[#D95D24] transition-colors">
                           {item.title}
@@ -333,7 +351,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
             <Link
               href="/#gallery"
               onClick={closeAll}
-              className={linkBaseClass(false)}
+              className={navLinkClass(false)}
             >
               <span>Gallery</span>
             </Link>
@@ -341,46 +359,64 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
             <Link
               href="/blog/"
               onClick={closeAll}
-              className={linkBaseClass(currentPath.startsWith('/blog/'))}
+              className={navLinkClass(currentPath.startsWith('/blog/'))}
             >
               <span>Blog</span>
               {currentPath.startsWith('/blog/') && (
-                <span
-                  className={`absolute bottom-1 left-3 right-3 h-[2px] rounded-full ${
-                    useLightText ? 'bg-[#DFC07A]' : 'bg-[#4F8A2C]'
-                  }`}
-                />
+                <span className="absolute bottom-1 left-3.5 right-3.5 h-[2px] rounded-full bg-[#DFC07A]" />
               )}
             </Link>
 
             <Link
               href="/contact/"
               onClick={closeAll}
-              className={linkBaseClass(currentPath === '/contact/')}
+              className={navLinkClass(currentPath === '/contact/')}
             >
               <span>Contact</span>
               {currentPath === '/contact/' && (
-                <span
-                  className={`absolute bottom-1 left-3 right-3 h-[2px] rounded-full ${
-                    useLightText ? 'bg-[#DFC07A]' : 'bg-[#4F8A2C]'
-                  }`}
-                />
+                <span className="absolute bottom-1 left-3.5 right-3.5 h-[2px] rounded-full bg-[#DFC07A]" />
               )}
             </Link>
           </nav>
 
-          {/* Desktop Action Zone: Search + WhatsApp CTA */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+          {/* Right: Liquid Glass Action Controls (Desktop XL+) */}
+          <div className="relative z-10 hidden xl:flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setSearchModalOpen(true)}
-              className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
-                useLightText
-                  ? 'text-[#FAF8F4] hover:bg-white/15 border border-white/25'
-                  : 'text-[#122B22] hover:bg-[#122B22]/8 border border-[#E3DFD4]'
-              }`}
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[#FAF8F4] liquid-glass-control transition-all cursor-pointer"
               aria-label="Search plant varieties"
               title="Search Plant Catalogue"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenQuoteModal('Liquid Glass Quote')}
+              className="inline-flex items-center gap-1.5 px-4 h-9 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 text-[#FAF8F4] liquid-glass-control transition-all cursor-pointer"
+            >
+              <span>Bulk Quote</span>
+            </button>
+
+            <a
+              href={NURSERY_CONTACT.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 h-9 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 bg-gradient-to-b from-[#2E8B34] to-[#1B5E20] hover:from-[#359D3C] hover:to-[#1F6B25] text-white border border-white/35 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.48),0_4px_12px_rgba(0,0,0,0.28)] transition-all"
+            >
+              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+
+          {/* Compact Liquid Glass Island Controls (< XL Viewports) */}
+          <div className="relative z-10 flex xl:hidden items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchModalOpen(true)}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#FAF8F4] liquid-glass-control transition-colors cursor-pointer"
+              aria-label="Search plants"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -389,74 +425,41 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
               href={NURSERY_CONTACT.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 px-4 h-10 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 transition-all ${
-                useLightText
-                  ? 'bg-[#FAF8F4] text-[#122B22] hover:bg-white shadow-sm'
-                  : 'bg-[#1B5E20] text-white hover:bg-[#144A18] shadow-xs'
-              }`}
+              aria-label="Chat on WhatsApp"
+              className="inline-flex items-center gap-1.5 px-3 h-9 sm:h-10 rounded-full bg-gradient-to-b from-[#2E8B34] to-[#1B5E20] text-white border border-white/35 text-xs font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.42)] transition-colors"
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-
-          {/* Mobile Controls */}
-          <div className="flex lg:hidden items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSearchModalOpen(true)}
-              className={`w-11 h-11 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
-                useLightText
-                  ? 'text-[#FAF8F4] hover:bg-white/15'
-                  : 'text-[#122B22] hover:bg-[#122B22]/8'
-              }`}
-              aria-label="Search plants"
-            >
-              <Search className="w-5 h-5" />
-            </button>
-
-            <a
-              href={NURSERY_CONTACT.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat on WhatsApp"
-              className="w-11 h-11 rounded-lg flex items-center justify-center bg-[#1B5E20] text-white hover:bg-[#144A18] transition-colors"
-            >
-              <MessageCircle className="w-5 h-5" />
+              <span className="hidden sm:inline">WhatsApp</span>
             </a>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`w-11 h-11 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
-                useLightText
-                  ? 'text-[#FAF8F4] hover:bg-white/15'
-                  : 'text-[#122B22] hover:bg-[#122B22]/8'
-              }`}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#FAF8F4] liquid-glass-control transition-colors cursor-pointer"
               aria-label="Toggle Menu"
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Slide-Out Drawer */}
+      {/* Mobile & Tablet Liquid Glass Slide-Out Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 xl:hidden">
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/55 backdrop-blur-xs"
             onClick={closeAll}
           />
-          <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-[#FAF8F4] text-[#1C241E] shadow-2xl p-6 overflow-y-auto flex flex-col justify-between z-50 border-l border-[#E3DFD4]">
+          <div className="fixed inset-y-3 right-3 w-[calc(100%-1.5rem)] max-w-sm liquid-glass-dropdown text-[#1C241E] rounded-3xl p-6 overflow-y-auto flex flex-col justify-between z-50">
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[#E3DFD4]">
+              <div className="flex items-center justify-between pb-4 border-b border-[#122B22]/12">
                 <Logo variant="light" size="md" showSubtitle={false} />
                 <button
                   type="button"
                   onClick={closeAll}
-                  className="w-11 h-11 rounded-lg flex items-center justify-center text-[#1C241E] hover:bg-[#122B22]/8"
+                  className="w-10 h-10 rounded-full flex items-center justify-center text-[#1C241E] bg-[#122B22]/6 hover:bg-[#122B22]/12"
                   aria-label="Close Navigation Menu"
                 >
                   <X className="w-5 h-5" />
@@ -467,26 +470,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                 <Link
                   href="/"
                   onClick={closeAll}
-                  className="flex items-center min-h-[44px] px-3 rounded-lg font-medium hover:bg-[#122B22]/6"
+                  className="flex items-center min-h-[44px] px-3.5 rounded-xl font-medium hover:bg-[#122B22]/6"
                 >
                   Home
                 </Link>
                 <Link
                   href="/about/"
                   onClick={closeAll}
-                  className="flex items-center min-h-[44px] px-3 rounded-lg font-medium hover:bg-[#122B22]/6"
+                  className="flex items-center min-h-[44px] px-3.5 rounded-xl font-medium hover:bg-[#122B22]/6"
                 >
                   About the Nursery
                 </Link>
 
                 {/* Mobile Accordion: Plants */}
-                <div className="border-y border-[#E3DFD4] py-1 my-1">
+                <div className="border-y border-[#122B22]/12 py-1 my-1">
                   <button
                     type="button"
                     onClick={() =>
                       setMobileAccordion((prev) => ({ ...prev, plants: !prev.plants }))
                     }
-                    className="w-full min-h-[44px] px-3 rounded-lg font-semibold text-[#122B22] flex items-center justify-between"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl font-semibold text-[#122B22] flex items-center justify-between"
                   >
                     <span>Plant Categories</span>
                     <ChevronDown
@@ -519,15 +522,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                 </div>
 
                 {/* Mobile Accordion: Services */}
-                <div className="border-b border-[#E3DFD4] py-1 mb-1">
+                <div className="border-b border-[#122B22]/12 py-1 mb-1">
                   <button
                     type="button"
                     onClick={() =>
                       setMobileAccordion((prev) => ({ ...prev, services: !prev.services }))
                     }
-                    className="w-full min-h-[44px] px-3 rounded-lg font-semibold text-[#122B22] flex items-center justify-between"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl font-semibold text-[#122B22] flex items-center justify-between"
                   >
-                    <span>Services & Locations</span>
+                    <span>Services &amp; Locations</span>
                     <ChevronDown
                       className={`w-4 h-4 transition-transform ${
                         mobileAccordion.services ? 'rotate-180' : ''
@@ -553,21 +556,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                 <Link
                   href="/#gallery"
                   onClick={closeAll}
-                  className="flex items-center min-h-[44px] px-3 rounded-lg font-medium hover:bg-[#122B22]/6"
+                  className="flex items-center min-h-[44px] px-3.5 rounded-xl font-medium hover:bg-[#122B22]/6"
                 >
                   Nursery Gallery
                 </Link>
                 <Link
                   href="/blog/"
                   onClick={closeAll}
-                  className="flex items-center min-h-[44px] px-3 rounded-lg font-medium hover:bg-[#122B22]/6"
+                  className="flex items-center min-h-[44px] px-3.5 rounded-xl font-medium hover:bg-[#122B22]/6"
                 >
-                  Blog & Plant Guides
+                  Blog &amp; Wholesale Guides
                 </Link>
                 <Link
                   href="/contact/"
                   onClick={closeAll}
-                  className="flex items-center min-h-[44px] px-3 rounded-lg font-medium hover:bg-[#122B22]/6"
+                  className="flex items-center min-h-[44px] px-3.5 rounded-xl font-medium hover:bg-[#122B22]/6"
                 >
                   Contact
                 </Link>
@@ -575,14 +578,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
             </div>
 
             {/* Bottom Contact & Quote Drawer Actions */}
-            <div className="pt-4 border-t border-[#E3DFD4] space-y-3">
+            <div className="pt-4 border-t border-[#122B22]/12 space-y-2.5">
               <button
                 type="button"
                 onClick={() => {
                   closeAll();
                   onOpenQuoteModal();
                 }}
-                className="btn-primary w-full"
+                className="btn-primary w-full rounded-full"
               >
                 <span>Request Bulk Quote</span>
                 <ArrowRight className="w-4 h-4" />
@@ -592,21 +595,38 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                 href={NURSERY_CONTACT.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-whatsapp w-full"
+                className="btn-whatsapp w-full rounded-full"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>WhatsApp Nursery Desk</span>
               </a>
 
-              <div className="pt-1 flex items-center justify-center gap-4 text-xs text-[#515E55]">
-                <a href={`tel:${NURSERY_CONTACT.primaryPhone}`} className="inline-flex items-center gap-1 hover:text-[#122B22]">
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>+91 9866594908</span>
-                </a>
-                <Link href="/locations/" onClick={closeAll} className="inline-flex items-center gap-1 hover:text-[#122B22]">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>Kadiyam, AP</span>
-                </Link>
+              <div className="pt-2 space-y-1 text-center text-xs text-[#515E55]">
+                <div className="flex items-center justify-center gap-3">
+                  <a
+                    href={`tel:${NURSERY_CONTACT.primaryPhone}`}
+                    className="inline-flex items-center gap-1 hover:text-[#122B22] font-medium"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#4F8A2C]" />
+                    <span>+91 9866594908</span>
+                  </a>
+                  <Link
+                    href="/locations/"
+                    onClick={closeAll}
+                    className="inline-flex items-center gap-1 hover:text-[#122B22]"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-[#D95D24]" />
+                    <span>Kadiyam, AP</span>
+                  </Link>
+                </div>
+                <div>
+                  <a
+                    href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`}
+                    className="inline-flex items-center gap-1 text-[11px] text-[#122B22] hover:text-[#D95D24] font-semibold"
+                  >
+                    <span>Visakhapatnam Region: {NURSERY_CONTACT.visakhapatnamPhone}</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

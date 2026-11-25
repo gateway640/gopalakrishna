@@ -184,6 +184,129 @@
   transform: translateY(-1px);
 }
 
+/* Glassmorphic & Slightly Transparent Dynamic Island Navigation — High-Contrast on All Backgrounds */
+.liquid-glass-island {
+  position: relative;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.07) 45%,
+      rgba(223, 192, 122, 0.10) 78%,
+      rgba(255, 255, 255, 0.18) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 44, 33, 0.44) 0%,
+      rgba(10, 30, 22, 0.52) 100%
+    );
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  /* Dual-ring glass border: bright frosted inner rim + subtle dark outer edge so it stays visible over white and dark sections */
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.62),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.22),
+    0 0 0 1px rgba(10, 30, 22, 0.22),
+    0 14px 36px -8px rgba(6, 20, 15, 0.34),
+    0 4px 14px -2px rgba(6, 20, 15, 0.18);
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-glass-island-scrolled {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.06) 45%,
+      rgba(223, 192, 122, 0.10) 78%,
+      rgba(255, 255, 255, 0.16) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(15, 42, 31, 0.58) 0%,
+      rgba(9, 27, 20, 0.66) 100%
+    );
+  backdrop-filter: blur(22px) saturate(195%);
+  -webkit-backdrop-filter: blur(22px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1.5px rgba(223, 192, 122, 0.24),
+    0 0 0 1px rgba(8, 25, 19, 0.28),
+    0 18px 42px -10px rgba(4, 15, 11, 0.42),
+    0 6px 18px -4px rgba(4, 15, 11, 0.24);
+}
+
+/* Curved Top Meniscus Specular Highlight */
+.liquid-glass-meniscus {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.10) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Bottom Refracted Rim Glow */
+.liquid-glass-bottom-rim {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 8%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 92%
+  );
+}
+
+/* Frosted Glass Pill Controls Inside Island */
+.liquid-glass-control {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.16);
+  text-shadow: 0 1px 2.5px rgba(4, 14, 10, 0.5);
+}
+
+.liquid-glass-control:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* Crisp Text Legibility over Translucent Frosted Glass */
+.liquid-glass-text {
+  text-shadow:
+    0 1px 3px rgba(4, 14, 10, 0.65),
+    0 0 10px rgba(4, 14, 10, 0.25);
+}
+
+/* Detached Translucent Glassmorphic Dropdown Island */
+.liquid-glass-dropdown {
+  background: linear-gradient(
+    165deg,
+    rgba(252, 250, 246, 0.84) 0%,
+    rgba(245, 242, 234, 0.88) 100%
+  );
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(18, 43, 34, 0.15),
+    0 24px 54px -12px rgba(6, 20, 15, 0.38),
+    0 8px 22px -6px rgba(6, 20, 15, 0.18);
+}
+
 /* Botanical scrollbar */
 ::-webkit-scrollbar {
   width: 7px;

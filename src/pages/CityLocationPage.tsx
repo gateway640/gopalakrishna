@@ -12,6 +12,12 @@ interface CityLocationPageProps {
 }
 
 export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, onOpenQuoteModal }) => {
+  const activePhone = cityData.regionalPhone || '+91 9866594908';
+  const activeRawPhone = cityData.regionalRawPhone || NURSERY_CONTACT.primaryPhone;
+  const activeWhatsappUrl =
+    cityData.regionalWhatsappUrl ||
+    `https://wa.me/919866594908?text=Hello%20Sri%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20wholesale%20plants%20delivery%20to%20${encodeURIComponent(cityData.city)}.`;
+
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -20,7 +26,7 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, on
     provider: {
       '@type': 'GardenStore',
       name: 'Sri Gopala Krishna Nursery',
-      telephone: '+919866594908',
+      telephone: activeRawPhone,
       address: {
         '@type': 'PostalAddress',
         streetAddress: '257/7, Veeravaram Road',
@@ -81,13 +87,19 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, on
               <span>Request Quote for {cityData.city} Delivery</span>
             </button>
             <a
-              href={`https://wa.me/919866594908?text=Hello%20Sri%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20wholesale%20plants%20delivery%20to%20${encodeURIComponent(cityData.city)}.`}
+              href={`tel:${activeRawPhone}`}
+              className="btn-secondary border-white/35 text-white hover:bg-white/10 min-h-[46px] px-5 text-xs"
+            >
+              <span>Call {cityData.city} Desk: {activePhone}</span>
+            </a>
+            <a
+              href={activeWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-whatsapp min-h-[46px] px-5 text-xs"
             >
               <MessageCircle className="w-4 h-4 fill-current" />
-              <span>Discuss Freight on WhatsApp</span>
+              <span>WhatsApp ({activePhone})</span>
             </a>
           </div>
         </div>
@@ -160,7 +172,7 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, on
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#B86B45]" />
-                  <span><strong>Packaging Guarantee:</strong> Moisture-sealed root balls with ventilated tarpaulins.</span>
+                  <span><strong>Regional Coordination Desk ({cityData.city}):</strong> <a href={`tel:${activeRawPhone}`} className="font-semibold text-[#1E4E3B] hover:underline">{activePhone}</a></span>
                 </div>
               </div>
             </div>

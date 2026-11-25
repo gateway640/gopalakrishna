@@ -173,6 +173,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                 >
                   <span>+91 8688645451</span>
                 </a>
+                <div className="mt-2 pt-2 border-t border-white/10">
+                  <div className="text-[10px] uppercase tracking-wider text-[#DFC07A]">
+                    Visakhapatnam Region
+                  </div>
+                  <a
+                    href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`}
+                    className="inline-flex items-center gap-2 text-[#FAF8F4] hover:text-[#DFC07A] font-medium text-xs mt-0.5"
+                  >
+                    <Phone className="w-3 h-3 text-[#DFC07A]" />
+                    <span>{NURSERY_CONTACT.visakhapatnamPhone}</span>
+                  </a>
+                </div>
               </li>
 
               <li>

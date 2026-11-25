@@ -114,6 +114,9 @@ export interface CityLocationData {
   localBuyerSegments: string[];
   transitTime: string;
   logisticsRoute: string;
+  regionalPhone?: string;
+  regionalRawPhone?: string;
+  regionalWhatsappUrl?: string;
   localFaqs: { question: string; answer: string }[];
 }
 

@@ -70,6 +70,18 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
                   <p className="mt-2 text-xs text-[#60685F] line-clamp-3 leading-relaxed font-light">
                     {city.heroSub}
                   </p>
+
+                  {city.regionalPhone && (
+                    <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#E2ECE5]/60 border border-[#1E4E3B]/20 text-[11px] font-semibold text-[#122B22]">
+                      <span>{city.city} Desk:</span>
+                      <a
+                        href={`tel:${city.regionalRawPhone || city.regionalPhone}`}
+                        className="text-[#D95D24] hover:underline font-mono"
+                      >
+                        {city.regionalPhone}
+                      </a>
+                    </div>
+                  )}
                 </div>
 
                 <div className="mt-6 pt-3 border-t border-[#E1E5DC]">

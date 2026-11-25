@@ -10,7 +10,7 @@ export const BlogListingPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchTerm, setSearchTerm] = useState<string>('');
 
-  const categories = ['All', 'Procurement Guide', 'Sourcing & Logistics', 'Landscape Architecture', 'Orchard & Agriculture', 'Urban Forestry', 'Hospitality Landscape'];
+  const categories = ['All', ...Array.from(new Set(BLOG_POSTS.map((post) => post.category)))];
 
   const filteredPosts = BLOG_POSTS.filter((post) => {
     const matchesCat = selectedCategory === 'All' || post.category === selectedCategory;
