@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
 import { NURSERY_IMAGES } from '../../data/nurseryImages';
@@ -12,7 +13,13 @@ export const LegacyStory: React.FC = () => {
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Vertical Editorial Portrait (3:4) */}
-          <div className="lg:col-span-5">
+          <motion.div
+            className="lg:col-span-5"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          >
             <figure className="relative">
               <div className="overflow-hidden rounded-2xl bg-[#F2EEE4] aspect-[3/4] shadow-sm">
                 <img
@@ -27,10 +34,16 @@ export const LegacyStory: React.FC = () => {
                 <span className="font-medium text-[#122B22]">Est. 1998</span>
               </figcaption>
             </figure>
-          </div>
+          </motion.div>
 
           {/* Right: Heritage Narrative & Trust Story */}
-          <div className="lg:col-span-7 space-y-6 text-left">
+          <motion.div
+            className="lg:col-span-7 space-y-6 text-left"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4F8A2C]">
               THE KADIYAM LEGACY
             </p>
@@ -60,7 +73,7 @@ export const LegacyStory: React.FC = () => {
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

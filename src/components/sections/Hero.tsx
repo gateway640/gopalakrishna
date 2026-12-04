@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
 import { NURSERY_IMAGES } from '../../data/nurseryImages';
@@ -65,7 +66,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
 
       {/* Foreground Content */}
       <div className="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16 sm:pb-20 lg:py-28">
-        <div className="max-w-3xl">
+        <motion.div
+          className="max-w-3xl"
+          initial={{ opacity: 0, y: 26 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        >
           <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-[#DFC07A] mb-4">
             Kadiyam, Andhra Pradesh · Sri Gopala Krishna Nursery
           </p>
@@ -105,7 +111,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
             <span className="hidden sm:inline text-[#DFC07A]" aria-hidden="true">·</span>
             <span>Pan-India Supply</span>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Subtle Scroll Down Indicator */}

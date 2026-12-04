@@ -20,9 +20,12 @@ export const NURSERY_CONTACT = {
   varietiesCount: '500+',
   customersCount: '10,000+',
   statesServedCount: '28+',
-  phones: ['+91 9866594908', '+91 8688645451'],
-  primaryPhone: '+919866594908',
+  phones: ['+91 86886 45451'],
+  primaryPhone: '+918688645451',
+  primaryPhoneDisplay: '+91 86886 45451',
   secondaryPhone: '+918688645451',
+  whatsappPhone: '+91 98665 94908',
+  whatsappRawPhone: '+919866594908',
   visakhapatnamPhone: '+91 70136 81229',
   visakhapatnamRawPhone: '+917013681229',
   visakhapatnamWhatsappUrl:
@@ -1051,7 +1054,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: '7. Partnering with Sri Gopala Krishna Nursery for Annual Supply',
         body: [
-          'Whether you operate a regional wholesale distribution nursery looking for steady seasonal restocking or manage landscape procurement for a multi-phase real estate developer, our Kadiyam desk (+91 9866594908) and Visakhapatnam regional desk (+91 70136 81229) provide transparent BOQ pricing, GST billing, and guaranteed dispatch timelines.',
+          'Whether you operate a regional wholesale distribution nursery looking for steady seasonal restocking or manage landscape procurement for a multi-phase real estate developer, our Kadiyam desk (+91 86886 45451) and Visakhapatnam regional desk (+91 70136 81229) provide transparent BOQ pricing, GST billing, and guaranteed dispatch timelines.',
         ],
       },
     ],
@@ -1358,7 +1361,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: '6. Pre-Booking Your Seasonal Quota at Sri Gopala Krishna Nursery',
         body: [
-          'To lock in priority farm-gate pricing and guaranteed dispatch dates for the upcoming planting cycle, connect directly with our Kadiyam main desk (+91 9866594908) or our Visakhapatnam regional desk (+91 70136 81229).',
+          'To lock in priority farm-gate pricing and guaranteed dispatch dates for the upcoming planting cycle, connect directly with our Kadiyam main desk (+91 86886 45451) or our Visakhapatnam regional desk (+91 70136 81229).',
         ],
       },
     ],

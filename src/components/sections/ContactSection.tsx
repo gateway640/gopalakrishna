@@ -45,13 +45,7 @@ export const ContactSection: React.FC = () => {
                         href={`tel:${NURSERY_CONTACT.primaryPhone}`}
                         className="block text-[#122B22] hover:text-[#D95D24] font-medium"
                       >
-                        +91 9866594908 <span className="text-xs text-[#515E55] font-normal">(Kadiyam Main)</span>
-                      </a>
-                      <a
-                        href={`tel:${NURSERY_CONTACT.secondaryPhone}`}
-                        className="block text-[#515E55] hover:text-[#D95D24]"
-                      >
-                        +91 8688645451
+                        +91 86886 45451 <span className="text-xs text-[#515E55] font-normal">(Kadiyam Main)</span>
                       </a>
                       <a
                         href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`}

@@ -15,7 +15,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
     provider: {
       '@type': 'GardenStore',
       name: 'Sri Gopala Krishna Nursery (Kadiyam Plants Nursery)',
-      telephone: '+919866594908',
+      telephone: '+918688645451',
       address: {
         '@type': 'PostalAddress',
         streetAddress: '257/7, Veeravaram Road',

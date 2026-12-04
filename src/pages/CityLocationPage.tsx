@@ -12,8 +12,9 @@ interface CityLocationPageProps {
 }
 
 export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, onOpenQuoteModal }) => {
-  const activePhone = cityData.regionalPhone || '+91 9866594908';
+  const activePhone = cityData.regionalPhone || '+91 86886 45451';
   const activeRawPhone = cityData.regionalRawPhone || NURSERY_CONTACT.primaryPhone;
+  const activeWhatsappPhone = cityData.regionalPhone || '+91 98665 94908';
   const activeWhatsappUrl =
     cityData.regionalWhatsappUrl ||
     `https://wa.me/919866594908?text=Hello%20Sri%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20wholesale%20plants%20delivery%20to%20${encodeURIComponent(cityData.city)}.`;
@@ -99,7 +100,7 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({ cityData, on
               className="btn-whatsapp min-h-[46px] px-5 text-xs"
             >
               <MessageCircle className="w-4 h-4 fill-current" />
-              <span>WhatsApp ({activePhone})</span>
+              <span>WhatsApp ({activeWhatsappPhone})</span>
             </a>
           </div>
         </div>

@@ -20,7 +20,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
     provider: {
       '@type': 'GardenStore',
       name: 'Sri Gopala Krishna Nursery',
-      telephone: '+919866594908',
+      telephone: '+918688645451',
       address: {
         '@type': 'PostalAddress',
         streetAddress: '257/7, Veeravaram Road',

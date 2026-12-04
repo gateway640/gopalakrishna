@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { PLANT_CATEGORIES, FEATURED_PLANTS, NURSERY_CONTACT } from '../data/nurseryData';
@@ -172,9 +173,11 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredCategories.map((cat) => (
-              <div
+              <motion.div
                 key={cat.id}
-                className="bg-white rounded-2xl border border-[#E5E9E2] overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow group"
+                whileHover={{ y: -7, scale: 1.018 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                className="plant-card-lift bg-white rounded-2xl border border-[#E5E9E2] overflow-hidden flex flex-col justify-between shadow-xs group"
               >
                 <div>
                   <div className="aspect-[16/10] overflow-hidden relative bg-stone-100">
@@ -247,7 +250,7 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
                   </button>
                 </div>
 
-              </div>
+              </motion.div>
             ))}
           </div>
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
 import { FEATURED_PLANTS, PLANT_CATEGORIES } from '../../data/nurseryData';
@@ -82,12 +83,21 @@ export const FeaturedPlantsSection: React.FC = () => {
 
         {/* Horizontal Editorial Showcase Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-          {PURPOSE_PLANTS.map((plant) => {
+          {PURPOSE_PLANTS.map((plant, index) => {
             const targetHref = CATEGORY_ROUTE_MAP[plant.id] || plant.href;
             return (
-              <article
+              <motion.article
                 key={plant.id}
-                className="group bg-[#FAF8F4] rounded-2xl overflow-hidden border border-[#E3DFD4] flex flex-col justify-between transition-shadow duration-300 hover:shadow-lg"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -7, scale: 1.018 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.65,
+                  delay: (index % 3) * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group plant-card-lift bg-[#FAF8F4] rounded-2xl overflow-hidden border border-[#E3DFD4] flex flex-col justify-between"
               >
                 <div>
                   <div className="overflow-hidden aspect-[4/3] bg-[#E3DFD4]">
@@ -118,7 +128,7 @@ export const FeaturedPlantsSection: React.FC = () => {
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>

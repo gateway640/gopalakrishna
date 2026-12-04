@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { PlantCategory } from '../types';
@@ -35,7 +36,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({ category
       seller: {
         '@type': 'GardenStore',
         name: 'Sri Gopala Krishna Nursery',
-        telephone: '+919866594908',
+        telephone: '+918688645451',
       },
     },
   };
@@ -159,9 +160,11 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({ category
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {category.popularVarieties.map((variety, idx) => (
-              <div
+              <motion.div
                 key={idx}
-                className="p-4 bg-white rounded-xl border border-[#E1E5DC] shadow-sm flex items-center justify-between"
+                whileHover={{ y: -5, scale: 1.016 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                className="plant-card-lift p-4 bg-white rounded-xl border border-[#E1E5DC] shadow-sm flex items-center justify-between"
               >
                 <div>
                   <div className="font-semibold text-sm text-[#081B15]">{variety}</div>
@@ -174,7 +177,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({ category
                   <span>Quote</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

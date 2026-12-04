@@ -50,7 +50,7 @@ export const WholesaleNurseryIndiaPage: React.FC<WholesaleNurseryIndiaPageProps>
     name: 'Kadiyam Plants Nursery — Wholesale Plant Nursery in India',
     alternateName: 'Sri Gopala Krishna Nursery',
     serviceType: 'Commercial Plant Nursery & Wholesale Supply',
-    telephone: '+919866594908',
+    telephone: '+918688645451',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '257/7, Veeravaram Road',

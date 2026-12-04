@@ -608,7 +608,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                     className="inline-flex items-center gap-1 hover:text-[#122B22] font-medium"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#4F8A2C]" />
-                    <span>+91 9866594908</span>
+                    <span>+91 86886 45451</span>
                   </a>
                   <Link
                     href="/locations/"

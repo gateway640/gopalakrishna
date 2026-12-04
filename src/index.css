@@ -184,6 +184,22 @@
   transform: translateY(-1px);
 }
 
+/* Subtle Editorial Scale-and-Lift Hover Animation for Plant Cards */
+.plant-card-lift {
+  will-change: transform, box-shadow;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.plant-card-lift:hover {
+  transform: translateY(-7px) scale(1.018);
+  box-shadow:
+    0 22px 44px -12px rgba(18, 43, 34, 0.22),
+    0 10px 22px -8px rgba(18, 43, 34, 0.14);
+}
+
 /* Glassmorphic & Slightly Transparent Dynamic Island Navigation — High-Contrast on All Backgrounds */
 .liquid-glass-island {
   position: relative;

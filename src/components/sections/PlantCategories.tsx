@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
 import { NURSERY_IMAGES } from '../../data/nurseryImages';
@@ -132,72 +133,97 @@ export const PlantCategories: React.FC = () => {
         {/* Top Asymmetric Feature Composition (1 Large + 2 Stacked/Balanced) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
           {heroTiles.map((tile, idx) => (
-            <Link
+            <motion.div
               key={tile.title}
-              href={tile.href}
-              className={`group relative overflow-hidden rounded-2xl bg-[#122B22] block ${
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -7, scale: 1.016 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.65,
+                delay: idx * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className={
                 idx === 0
                   ? 'lg:col-span-6 aspect-[4/3] lg:aspect-auto lg:min-h-[420px]'
                   : 'lg:col-span-3 aspect-[4/3] lg:aspect-auto lg:min-h-[420px]'
-              }`}
+              }
             >
-              <img
-                src={tile.image}
-                alt={tile.title}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-[#0B1D16]/90 via-[#0B1D16]/25 to-transparent"
-                aria-hidden="true"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-3">
-                <div>
-                  <h3 className="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#FAF8F4]">
-                    {tile.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#FAF8F4]/80 mt-1 line-clamp-2">
-                    {tile.subtitle}
-                  </p>
+              <Link
+                href={tile.href}
+                className="group plant-card-lift relative overflow-hidden rounded-2xl bg-[#122B22] block w-full h-full"
+              >
+                <img
+                  src={tile.image}
+                  alt={tile.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#0B1D16]/90 via-[#0B1D16]/25 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-3">
+                  <div>
+                    <h3 className="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#FAF8F4]">
+                      {tile.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#FAF8F4]/80 mt-1 line-clamp-2">
+                      {tile.subtitle}
+                    </p>
+                  </div>
+                  <span className="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-1">
+                    <ArrowRight className="w-4 h-4" />
+                  </span>
                 </div>
-                <span className="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-1">
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-              </div>
-            </Link>
+              </Link>
+            </motion.div>
           ))}
         </div>
 
         {/* Remaining 11 Categories in Crisp Editorial 2/3/4 Column Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {secondaryTiles.map((tile) => (
-            <Link
+          {secondaryTiles.map((tile, idx) => (
+            <motion.div
               key={tile.title}
-              href={tile.href}
-              className="group relative overflow-hidden rounded-xl bg-[#122B22] aspect-[4/3] block"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -7, scale: 1.018 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{
+                duration: 0.6,
+                delay: (idx % 4) * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-              <img
-                src={tile.image}
-                alt={tile.title}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-[#0B1D16]/90 via-[#0B1D16]/20 to-transparent"
-                aria-hidden="true"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-2">
-                <div>
-                  <h3 className="font-serif-editorial text-lg font-semibold text-[#FAF8F4]">
-                    {tile.title}
-                  </h3>
-                  <p className="text-xs text-[#FAF8F4]/80 mt-0.5 line-clamp-1">
-                    {tile.subtitle}
-                  </p>
+              <Link
+                href={tile.href}
+                className="group plant-card-lift relative overflow-hidden rounded-xl bg-[#122B22] aspect-[4/3] block"
+              >
+                <img
+                  src={tile.image}
+                  alt={tile.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#0B1D16]/90 via-[#0B1D16]/20 to-transparent"
+                  aria-hidden="true"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-2">
+                  <div>
+                    <h3 className="font-serif-editorial text-lg font-semibold text-[#FAF8F4]">
+                      {tile.title}
+                    </h3>
+                    <p className="text-xs text-[#FAF8F4]/80 mt-0.5 line-clamp-1">
+                      {tile.subtitle}
+                    </p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#DFC07A] shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#DFC07A] shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
-              </div>
-            </Link>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </div>

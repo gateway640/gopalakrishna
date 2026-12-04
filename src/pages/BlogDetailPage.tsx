@@ -211,7 +211,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
               </p>
 
               <div className="space-y-2 text-xs text-[#242923] pt-2 border-t border-[#E1E5DC]">
-                <div>📞 <strong>Kadiyam Desk:</strong> <a href="tel:+919866594908" className="hover:underline">+91 9866594908</a></div>
+                <div>📞 <strong>Kadiyam Desk:</strong> <a href="tel:+918688645451" className="hover:underline">+91 86886 45451</a></div>
                 <div>📞 <strong>Visakhapatnam Region:</strong> <a href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`} className="text-[#1E4E3B] font-semibold hover:underline">{NURSERY_CONTACT.visakhapatnamPhone}</a></div>
                 <div>💬 <strong>WhatsApp:</strong> Instant BOQ review</div>
                 <div>📍 <strong>Location:</strong> Kadiyam, East Godavari, AP</div>

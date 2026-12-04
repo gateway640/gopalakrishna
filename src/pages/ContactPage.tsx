@@ -46,7 +46,7 @@ export const ContactPage: React.FC = () => {
     <div className="bg-[#FAF8F5]">
       <SeoHead
         title="Contact Sri Gopala Krishna Nursery | Kadiyam, Andhra Pradesh"
-        description="Contact Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) for wholesale plant enquiries, pricing, and nursery visits. Call +91 9866594908 or chat on WhatsApp."
+        description="Contact Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) for wholesale plant enquiries, pricing, and nursery visits. Call +91 8688645451 or chat on WhatsApp."
         canonicalPath="/contact/"
         jsonLd={schema}
       />
@@ -110,10 +110,9 @@ export const ContactPage: React.FC = () => {
                     </div>
                     <div className="font-mono text-xs font-bold text-[#081B15] mt-2 space-y-1.5">
                       <div>
-                        <a href="tel:+919866594908" className="hover:underline">+91 9866594908</a>
+                        <a href="tel:+918688645451" className="hover:underline">+91 86886 45451</a>
                         <span className="block font-sans text-[10px] font-normal text-[#60685F]">Kadiyam HQ Desk</span>
                       </div>
-                      <div><a href="tel:+918688645451" className="hover:underline">+91 8688645451</a></div>
                       <div className="pt-1 border-t border-[#E1E5DC]">
                         <a href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`} className="text-[#1E4E3B] hover:underline">
                           {NURSERY_CONTACT.visakhapatnamPhone}
@@ -122,7 +121,7 @@ export const ContactPage: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                  <a href="tel:+919866594908" className="mt-4 btn-primary text-xs py-2 w-full">
+                  <a href="tel:+918688645451" className="mt-4 btn-primary text-xs py-2 w-full">
                     Call Nursery
                   </a>
                 </div>

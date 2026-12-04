@@ -1,5 +1,6 @@
 import React from 'react';
 import { SeoHead } from '../components/common/SeoHead';
+import { RevealOnScroll } from '../components/common/RevealOnScroll';
 import { Hero } from '../components/sections/Hero';
 import { LegacyStory } from '../components/sections/LegacyStory';
 import { StatsBanner } from '../components/sections/StatsBanner';
@@ -43,7 +44,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
       latitude: 16.9158,
       longitude: 81.8315,
     },
-    telephone: ['+919866594908', '+918688645451'],
+    telephone: ['+918688645451', '+919866594908', '+917013681229'],
     email: 'srigopalakrishnanursery@gmail.com',
     url: 'https://www.wholesaleplantsindia.com',
     priceRange: '₹₹',
@@ -63,49 +64,79 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
       <Hero onOpenQuoteModal={() => onOpenQuoteModal('Homepage Hero Enquiry')} />
 
       {/* 2. Brand Trust & Kadiyam Heritage */}
-      <LegacyStory />
+      <RevealOnScroll yOffset={32} duration={0.8}>
+        <LegacyStory />
+      </RevealOnScroll>
 
       {/* 3. Key Nursery Figures */}
-      <StatsBanner />
+      <RevealOnScroll yOffset={24} duration={0.7}>
+        <StatsBanner />
+      </RevealOnScroll>
 
       {/* 4. Asymmetric Curated Plant Collection */}
-      <PlantCategories />
+      <RevealOnScroll yOffset={32} duration={0.8}>
+        <PlantCategories />
+      </RevealOnScroll>
 
       {/* 5. Featured Signature Plants Showcase */}
-      <FeaturedPlantsSection />
+      <RevealOnScroll yOffset={32} duration={0.8}>
+        <FeaturedPlantsSection />
+      </RevealOnScroll>
 
       {/* 6. Wholesale & Bulk Project Supply */}
-      <WholesaleSection onOpenQuoteModal={onOpenQuoteModal} />
+      <RevealOnScroll yOffset={32} duration={0.8}>
+        <WholesaleSection onOpenQuoteModal={onOpenQuoteModal} />
+      </RevealOnScroll>
 
       {/* 7. Horticultural Services */}
-      <ServicesSection onOpenQuoteModal={onOpenQuoteModal} />
+      <RevealOnScroll yOffset={32} duration={0.8}>
+        <ServicesSection onOpenQuoteModal={onOpenQuoteModal} />
+      </RevealOnScroll>
 
       {/* 8. Why Grow With Us */}
-      <WhyChooseUs />
+      <RevealOnScroll yOffset={28} duration={0.75}>
+        <WhyChooseUs />
+      </RevealOnScroll>
 
       {/* 9. Atmospheric Full-Width Nursery Break */}
-      <CinematicBreak />
+      <RevealOnScroll yOffset={20} scale={0.985} duration={0.85}>
+        <CinematicBreak />
+      </RevealOnScroll>
 
       {/* 10. Pan-India Logistics & SVG Map */}
-      <PanIndiaSupply />
+      <RevealOnScroll yOffset={32} duration={0.8}>
+        <PanIndiaSupply />
+      </RevealOnScroll>
 
       {/* 11. Interactive Masonry Gallery & Lightbox */}
-      <GalleryMasonry />
+      <RevealOnScroll yOffset={32} duration={0.8}>
+        <GalleryMasonry />
+      </RevealOnScroll>
 
       {/* 12. From the Nursery Editorial Blog */}
-      <JournalBlog />
+      <RevealOnScroll yOffset={32} duration={0.8}>
+        <JournalBlog />
+      </RevealOnScroll>
 
       {/* 13. Client Testimonials Carousel */}
-      <TestimonialsCarousel />
+      <RevealOnScroll yOffset={28} duration={0.75}>
+        <TestimonialsCarousel />
+      </RevealOnScroll>
 
       {/* 14. Frequently Asked Questions */}
-      <FaqAccordion />
+      <RevealOnScroll yOffset={28} duration={0.75}>
+        <FaqAccordion />
+      </RevealOnScroll>
 
       {/* 15. Final Conversion Banner */}
-      <FinalCta onOpenQuoteModal={onOpenQuoteModal} />
+      <RevealOnScroll yOffset={24} duration={0.75}>
+        <FinalCta onOpenQuoteModal={onOpenQuoteModal} />
+      </RevealOnScroll>
 
       {/* 16. Nursery Contact & Embedded Map */}
-      <ContactSection />
+      <RevealOnScroll yOffset={28} duration={0.75}>
+        <ContactSection />
+      </RevealOnScroll>
     </>
   );
 };
