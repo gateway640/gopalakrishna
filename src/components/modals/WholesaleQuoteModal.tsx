@@ -300,9 +300,9 @@ export const WholesaleQuoteModal: React.FC<WholesaleQuoteModalProps> = ({
               <CheckCircle2 className="w-8 h-8 text-[#102F25]" />
             </div>
 
-            <h4 className="font-serif-editorial text-2xl font-bold text-[#102F25]">
+            <h3 className="font-serif-editorial text-2xl font-bold text-[#102F25]">
               Quote Request Generated!
-            </h4>
+            </h3>
             <p className="text-xs sm:text-sm text-[#536259] mt-2 max-w-md">
               Thank you, {fullName || 'Valued Partner'}. Our Kadiyam wholesale desk has logged your requirement for {destinationState}. We will contact you at <span className="font-mono font-bold text-[#102F25]">{phone}</span> within 2–4 business hours with an itemized rate estimate.
             </p>

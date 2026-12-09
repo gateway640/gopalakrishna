@@ -1,0 +1,353 @@
+import { NURSERY_CONTACT } from '../data/nurseryData';
+
+export const SITE_URL = 'https://www.wholesaleplantsindia.com';
+export const SITE_BRAND_NAME = 'Sri Gopala Krishna Nursery';
+export const SITE_TRADE_NAME = 'Kadiyam Plants Nursery';
+export const DEFAULT_OG_IMAGE_PATH = '/nursery/hero-nursery.jpg';
+export const ORGANIZATION_LOGO_PATH = '/logo.png';
+
+export const toAbsoluteUrl = (pathOrUrl?: string): string => {
+  if (!pathOrUrl) return `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
+  if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://')) {
+    return pathOrUrl;
+  }
+  const clean = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
+  return `${SITE_URL}${clean}`;
+};
+
+export const normalizeCanonicalPath = (path: string): string => {
+  if (!path) return '/';
+  const withoutQuery = path.split('#')[0].split('?')[0];
+  if (!withoutQuery || withoutQuery === '/') return '/';
+  const withLeading = withoutQuery.startsWith('/') ? withoutQuery : `/${withoutQuery}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+};
+
+export const toCanonicalUrl = (canonicalPath = '/'): string => {
+  const normalized = normalizeCanonicalPath(canonicalPath);
+  return `${SITE_URL}${normalized}`;
+};
+
+export interface BreadcrumbSchemaItem {
+  label: string;
+  href?: string;
+}
+
+export interface FaqSchemaItem {
+  question: string;
+  answer: string;
+}
+
+export interface ResolvedSeoMeta {
+  title: string;
+  description: string;
+  keywords: string;
+  canonicalUrl: string;
+  ogType: 'website' | 'article';
+  ogImage: string;
+  ogImageAlt: string;
+  robots: string;
+  geoRegion: string;
+  geoPlacename: string;
+  geoPosition: string;
+  icbm: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  jsonLdGraph: Record<string, any>;
+}
+
+export const buildOrganizationSchema = (): Record<string, any> => ({
+  '@type': ['GardenStore', 'WholesaleStore', 'LocalBusiness'],
+  '@id': `${SITE_URL}/#organization`,
+  name: NURSERY_CONTACT.businessName,
+  alternateName: [
+    NURSERY_CONTACT.tradeName,
+    'Sri Gopalakrishna Nursery',
+    'Gopala Krishna Nursery',
+    'Gopala Krishna Plant Nursery Kadiyam',
+    'Sri Gopala Krishna Plants Nursery Vizag',
+    'Wholesale Plants India',
+  ],
+  url: SITE_URL,
+  logo: {
+    '@type': 'ImageObject',
+    '@id': `${SITE_URL}/#logo`,
+    url: toAbsoluteUrl(ORGANIZATION_LOGO_PATH),
+    contentUrl: toAbsoluteUrl(ORGANIZATION_LOGO_PATH),
+    caption: `${NURSERY_CONTACT.businessName} (${NURSERY_CONTACT.tradeName}) Logo`,
+  },
+  image: [
+    toAbsoluteUrl('/nursery/hero-nursery.jpg'),
+    toAbsoluteUrl('/team/aboutimg1.jpeg'),
+    toAbsoluteUrl(ORGANIZATION_LOGO_PATH),
+  ],
+  description:
+    'Established plant & garden nursery in Kadiyam, East Godavari, Andhra Pradesh (Est. 1998) supplying 500+ varieties of fruit plants, flowering shrubs, indoor & outdoor garden plants, palms, bamboo, bonsai, topiary, and avenue trees across Visakhapatnam (Vizag), Srikakulam, Andhra Pradesh, and all of India.',
+  foundingDate: '1998',
+  telephone: [
+    NURSERY_CONTACT.primaryPhone,
+    NURSERY_CONTACT.whatsappRawPhone,
+    NURSERY_CONTACT.visakhapatnamRawPhone,
+  ],
+  email: NURSERY_CONTACT.email,
+  priceRange: '₹₹',
+  currenciesAccepted: 'INR',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${NURSERY_CONTACT.address.line1}, ${NURSERY_CONTACT.address.landmark}`,
+    addressLocality: NURSERY_CONTACT.address.locality,
+    addressRegion: NURSERY_CONTACT.address.state,
+    postalCode: NURSERY_CONTACT.address.pincode,
+    addressCountry: 'IN',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: NURSERY_CONTACT.coordinates.lat,
+    longitude: NURSERY_CONTACT.coordinates.lng,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '07:00',
+      closes: '19:00',
+    },
+  ],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: NURSERY_CONTACT.primaryPhone,
+      contactType: 'sales',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Telugu', 'Hindi'],
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: NURSERY_CONTACT.whatsappRawPhone,
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Telugu', 'Hindi'],
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: NURSERY_CONTACT.visakhapatnamRawPhone,
+      contactType: 'sales',
+      areaServed: [
+        { '@type': 'City', name: 'Visakhapatnam' },
+        { '@type': 'City', name: 'Srikakulam' },
+        { '@type': 'City', name: 'Vizianagaram' },
+      ],
+      availableLanguage: ['English', 'Telugu', 'Hindi'],
+    },
+  ],
+  areaServed: [
+    { '@type': 'City', name: 'Visakhapatnam' },
+    { '@type': 'City', name: 'Srikakulam' },
+    { '@type': 'City', name: 'Vizianagaram' },
+    { '@type': 'City', name: 'Kakinada' },
+    { '@type': 'City', name: 'Rajahmundry' },
+    { '@type': 'City', name: 'Kadiyam' },
+    { '@type': 'City', name: 'Vijayawada' },
+    { '@type': 'City', name: 'Guntur' },
+    { '@type': 'City', name: 'Hyderabad' },
+    { '@type': 'City', name: 'Bengaluru' },
+    { '@type': 'City', name: 'Chennai' },
+    { '@type': 'City', name: 'Bhubaneswar' },
+    { '@type': 'City', name: 'Kolkata' },
+    { '@type': 'City', name: 'Mumbai' },
+    { '@type': 'City', name: 'Pune' },
+    { '@type': 'AdministrativeArea', name: 'Andhra Pradesh' },
+    { '@type': 'AdministrativeArea', name: 'Telangana' },
+    { '@type': 'Country', name: 'India' },
+  ],
+  knowsAbout: [
+    'Plant Nursery',
+    'Garden Plants',
+    'Wholesale Plant Nursery',
+    'Wholesale Nursery India',
+    'Landscaping Plants',
+    'Fruit Plants and Grafts',
+    'Avenue and Shade Trees',
+    'Palms and Cycads',
+    'Indoor and Air-Purifying Plants',
+    'Outdoor Garden Shrubs',
+    'Flowering Plants',
+    'Bamboo Privacy Screening',
+    'Bonsai and Topiary',
+    'Kadiyam Plants Nursery',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Nursery & Garden Plants Catalog',
+    itemListElement: [
+      { '@type': 'OfferCatalog', name: 'Landscaping & Garden Plants' },
+      { '@type': 'OfferCatalog', name: 'Fruit Plants & Commercial Grafts' },
+      { '@type': 'OfferCatalog', name: 'Flowering Plants & Shrubs' },
+      { '@type': 'OfferCatalog', name: 'Avenue & Shade Trees' },
+      { '@type': 'OfferCatalog', name: 'Palms & Cycads' },
+      { '@type': 'OfferCatalog', name: 'Indoor & Air-Purifying Plants' },
+      { '@type': 'OfferCatalog', name: 'Outdoor Hardy Plants & Hedges' },
+      { '@type': 'OfferCatalog', name: 'Bamboo Plants & Privacy Screens' },
+      { '@type': 'OfferCatalog', name: 'Bonsai & Topiary Specimens' },
+      { '@type': 'OfferCatalog', name: 'Medicinal, Aquatic & Succulent Plants' },
+    ],
+  },
+});
+
+export const buildWebSiteSchema = (): Record<string, any> => ({
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: SITE_BRAND_NAME,
+  alternateName: [SITE_TRADE_NAME, 'Wholesale Plants India'],
+  publisher: { '@id': `${SITE_URL}/#organization` },
+  inLanguage: 'en-IN',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE_URL}/plant-catalogue/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+});
+
+export const buildBreadcrumbListSchema = (
+  items: BreadcrumbSchemaItem[],
+  canonicalUrl: string
+): Record<string, any> => {
+  const listItems: Record<string, any>[] = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${SITE_URL}/`,
+    },
+  ];
+
+  items.forEach((crumb, idx) => {
+    const isLast = idx === items.length - 1;
+    const itemUrl = crumb.href
+      ? toCanonicalUrl(crumb.href)
+      : isLast
+        ? canonicalUrl
+        : undefined;
+
+    listItems.push({
+      '@type': 'ListItem',
+      position: idx + 2,
+      name: crumb.label,
+      ...(itemUrl ? { item: itemUrl } : {}),
+    });
+  });
+
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: listItems,
+  };
+};
+
+export const buildFaqSchema = (
+  faqs: FaqSchemaItem[],
+  canonicalUrl: string
+): Record<string, any> => ({
+  '@type': 'FAQPage',
+  '@id': `${canonicalUrl}#faq`,
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+});
+
+export interface BuildSeoGraphOptions {
+  canonicalUrl: string;
+  title: string;
+  description: string;
+  ogImage: string;
+  pageType?:
+    | 'WebPage'
+    | 'CollectionPage'
+    | 'AboutPage'
+    | 'ContactPage'
+    | 'ItemPage'
+    | 'SearchResultsPage';
+  breadcrumbs?: BreadcrumbSchemaItem[];
+  faqs?: FaqSchemaItem[];
+  extraSchemas?: Record<string, any> | Record<string, any>[];
+}
+
+export const buildSeoGraph = ({
+  canonicalUrl,
+  title,
+  description,
+  ogImage,
+  pageType = 'WebPage',
+  breadcrumbs,
+  faqs,
+  extraSchemas,
+}: BuildSeoGraphOptions): Record<string, any> => {
+  const graph: Record<string, any>[] = [
+    buildOrganizationSchema(),
+    buildWebSiteSchema(),
+  ];
+
+  const breadcrumbSchema =
+    breadcrumbs && breadcrumbs.length > 0
+      ? buildBreadcrumbListSchema(breadcrumbs, canonicalUrl)
+      : null;
+
+  const webPageNode: Record<string, any> = {
+    '@type': pageType,
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: { '@id': `${SITE_URL}/#organization` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: ogImage,
+    },
+    inLanguage: 'en-IN',
+    ...(breadcrumbSchema ? { breadcrumb: { '@id': breadcrumbSchema['@id'] } } : {}),
+  };
+
+  graph.push(webPageNode);
+
+  if (breadcrumbSchema) {
+    graph.push(breadcrumbSchema);
+  }
+
+  if (faqs && faqs.length > 0) {
+    graph.push(buildFaqSchema(faqs, canonicalUrl));
+  }
+
+  if (extraSchemas) {
+    const extras = Array.isArray(extraSchemas) ? extraSchemas : [extraSchemas];
+    extras.forEach((node) => {
+      if (node && typeof node === 'object') {
+        const cleaned = { ...node };
+        delete cleaned['@context'];
+        graph.push(cleaned);
+      }
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+};

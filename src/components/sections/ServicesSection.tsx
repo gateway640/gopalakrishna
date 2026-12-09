@@ -39,7 +39,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenQuoteMod
                 <div className="overflow-hidden aspect-[16/10] bg-[#F2EEE4]">
                   <img
                     src={service.image}
-                    alt={service.title}
+                    alt={`${service.title} — ${service.subtitle} at Sri Gopala Krishna Nursery`}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />

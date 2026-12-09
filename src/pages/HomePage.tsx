@@ -17,47 +17,23 @@ import { TestimonialsCarousel } from '../components/sections/TestimonialsCarouse
 import { FaqAccordion } from '../components/sections/FaqAccordion';
 import { FinalCta } from '../components/sections/FinalCta';
 import { ContactSection } from '../components/sections/ContactSection';
+import { FAQS } from '../data/nurseryData';
 
 interface HomePageProps {
   onOpenQuoteModal: (topic?: string) => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'GardenStore',
-    name: 'Sri Gopala Krishna Nursery — Kadiyam Plants Nursery',
-    alternateName: 'Kadiyam Plants Nursery',
-    image: 'https://www.wholesaleplantsindia.com/logo.png',
-    description:
-      'Established wholesale and retail plant nursery in Kadiyam, Andhra Pradesh. Supplying healthy fruit grafts, flowering plants, palms, bamboo, indoor foliage, and avenue trees across India for over 25 years.',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '257/7, Veeravaram Road, Near Kadiyapulanka Bridge',
-      addressLocality: 'Kadiyam',
-      addressRegion: 'Andhra Pradesh',
-      postalCode: '533126',
-      addressCountry: 'IN',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 16.9158,
-      longitude: 81.8315,
-    },
-    telephone: ['+918688645451', '+919866594908', '+917013681229'],
-    email: 'srigopalakrishnanursery@gmail.com',
-    url: 'https://www.wholesaleplantsindia.com',
-    priceRange: '₹₹',
-    areaServed: 'India',
-  };
-
   return (
     <>
       <SeoHead
-        title="Sri Gopala Krishna Nursery | Kadiyam Wholesale & Retail Plant Nursery India"
-        description="India's trusted wholesale and retail plant nursery in Kadiyam, Andhra Pradesh. Over 25 years of growing 500+ plant varieties—fruit grafts, palms, avenue trees, indoor, outdoor, and landscaping plants supplied across India."
+        title="Sri Gopala Krishna Nursery | Kadiyam Plant & Garden Nursery India"
+        description="Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) — Trusted wholesale & retail plant nursery in Kadiyam, Andhra Pradesh. 500+ garden plants, fruit grafts, flowering shrubs, palms & avenue trees delivered to Visakhapatnam (Vizag), Srikakulam, Hyderabad & pan-India."
+        keywords="Sri Gopala Krishna Nursery, Kadiyam Plants Nursery, Plant Nursery, Garden Plants, Nursery in Vizag, Nursery in Visakhapatnam, Nursery in Srikakulam, Wholesale Plant Nursery in India, Fruit Plants, Flowering Plants, Landscaping Plants, Avenue Trees, Indoor Plants"
         canonicalPath="/"
-        jsonLd={schema}
+        ogImage="/nursery/hero-nursery.jpg"
+        ogImageAlt="Sri Gopala Krishna Nursery in Kadiyam supplying garden and landscaping plants across Vizag, Srikakulam and India"
+        faqs={FAQS}
       />
 
       {/* 1. Full-Viewport Editorial Hero */}

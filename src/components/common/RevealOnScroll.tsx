@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 interface RevealOnScrollProps {
@@ -23,13 +23,32 @@ export const RevealOnScroll: React.FC<RevealOnScrollProps> = ({
   amount = 0.12,
 }) => {
   const prefersReducedMotion = useReducedMotion();
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [animateOnScroll, setAnimateOnScroll] = useState(false);
 
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const el = wrapperRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    // Only apply scroll-reveal animation to sections that start below the initial viewport
+    // so SSR HTML stays 100% visible (opacity: 1) and hydration matches cleanly.
+    if (rect.top > window.innerHeight * 0.95) {
+      setAnimateOnScroll(true);
+    }
+  }, [prefersReducedMotion]);
+
+  if (!animateOnScroll || prefersReducedMotion) {
+    return (
+      <div ref={wrapperRef} className={className}>
+        {children}
+      </div>
+    );
   }
 
   return (
     <motion.div
+      ref={wrapperRef}
       className={className}
       initial={{
         opacity: 0,

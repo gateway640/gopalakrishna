@@ -103,6 +103,7 @@ export interface CityLocationData {
   path: string;
   title: string;
   metaDesc: string;
+  keywords?: string;
   heroH1: string;
   heroSub: string;
   localClimateAdvice: string;
@@ -112,6 +113,9 @@ export interface CityLocationData {
     whySuitable: string;
   }[];
   localBuyerSegments: string[];
+  areasServed?: string[];
+  homeGardenHighlights?: string[];
+  coordinates?: { lat: number; lng: number };
   transitTime: string;
   logisticsRoute: string;
   regionalPhone?: string;

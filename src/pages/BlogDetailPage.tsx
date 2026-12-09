@@ -4,6 +4,7 @@ import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { BlogPost } from '../types';
 import { SafeImage } from '../components/common/SafeImage';
 import { NURSERY_CONTACT, PLANT_CATEGORIES } from '../data/nurseryData';
+import { SITE_URL, toAbsoluteUrl, toCanonicalUrl } from '../seo/seoConfig';
 import { BookOpen, Clock, Calendar, CheckCircle2, ShoppingBag, MessageCircle, ArrowRight, User } from 'lucide-react';
 import { Link } from '../context/RouterContext';
 
@@ -13,36 +14,47 @@ interface BlogDetailPageProps {
 }
 
 export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuoteModal }) => {
+  const canonicalPath = `/blog/${post.slug}/`;
+  const canonicalUrl = toCanonicalUrl(canonicalPath);
+  const absoluteImg = toAbsoluteUrl(post.image);
+
   const schema = {
-    '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
     description: post.excerpt,
-    image: post.image,
+    image: [absoluteImg],
     datePublished: post.publishedDate,
     dateModified: post.publishedDate,
+    keywords: post.targetKeyword,
     author: {
       '@type': 'Organization',
-      name: 'Sri Gopala Krishna Nursery Editorial Desk',
+      name: post.author || 'Sri Gopala Krishna Nursery Editorial Desk',
+      url: SITE_URL,
     },
-    publisher: {
-      '@type': 'GardenStore',
-      name: 'Sri Gopala Krishna Nursery (Kadiyam Plants Nursery)',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://www.wholesaleplantsindia.com/logo.png',
-      },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
     },
-    mainEntityOfPage: `https://www.wholesaleplantsindia.com/blog/${post.slug}/`,
   };
 
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title={`${post.title} | Kadiyam Nursery Blog`}
+        title={`${post.title} | Sri Gopala Krishna Nursery Blog`}
         description={post.excerpt.slice(0, 155)}
-        canonicalPath={`/blog/${post.slug}/`}
+        keywords={`${post.targetKeyword}, ${post.category}, Sri Gopala Krishna Nursery, Kadiyam Plants Nursery`}
+        canonicalPath={canonicalPath}
         ogType="article"
+        ogImage={post.image}
+        ogImageAlt={`${post.title} — Kadiyam Plants Nursery`}
+        publishedTime={post.publishedDate}
+        modifiedTime={post.publishedDate}
+        breadcrumbs={[
+          { label: 'Resources & Blog', href: '/blog/' },
+          { label: post.title },
+        ]}
+        faqs={post.faqs?.map((f) => ({ question: f.q, answer: f.a }))}
         jsonLd={schema}
       />
 
@@ -151,14 +163,14 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
             {/* Contextual FAQs if present */}
             {post.faqs && post.faqs.length > 0 && (
               <div className="mt-10 pt-8 border-t border-[#E1E5DC] space-y-4">
-                <h3 className="font-serif-editorial text-2xl font-bold text-[#081B15]">
+                <h2 className="font-serif-editorial text-2xl font-bold text-[#081B15]">
                   Frequently Asked Questions
-                </h3>
+                </h2>
                 {post.faqs.map((faq, fIdx) => (
                   <div key={fIdx} className="p-5 bg-white rounded-xl border border-[#E1E5DC]">
-                    <h4 className="font-serif-editorial text-base font-bold text-[#081B15]">
+                    <h3 className="font-serif-editorial text-base font-bold text-[#081B15]">
                       {faq.q}
-                    </h4>
+                    </h3>
                     <p className="mt-1.5 text-xs sm:text-sm text-[#60685F] leading-relaxed">
                       {faq.a}
                     </p>
@@ -170,9 +182,9 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
             {/* In-Article Conversion Banner */}
             <div className="mt-12 p-8 rounded-2xl bg-[#06140F] text-white flex flex-col sm:flex-row items-center justify-between gap-6">
               <div>
-                <h3 className="font-serif-editorial text-xl font-bold text-white">
+                <h2 className="font-serif-editorial text-xl font-bold text-white">
                   Have a Project Requirement for this Category?
-                </h3>
+                </h2>
                 <p className="text-xs text-stone-200 mt-1 max-w-md">
                   Discuss live nursery stock, container sizes, and truckload rates directly with our Kadiyam horticulturists.
                 </p>
@@ -203,16 +215,16 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
           <aside className="lg:col-span-4 space-y-6">
             {/* Quick Sourcing Action Box */}
             <div className="bg-white rounded-xl p-6 border border-[#E1E5DC] shadow-sm space-y-4">
-              <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">
+              <h2 className="font-serif-editorial text-lg font-bold text-[#081B15]">
                 Wholesale Sourcing Desk
-              </h3>
+              </h2>
               <p className="text-xs text-[#60685F] leading-relaxed">
-                Sri Gopala Krishna Nursery supplies project-scale botanical stock direct from Kadiyam, Andhra Pradesh to all Indian states.
+                Sri Gopala Krishna Nursery supplies garden &amp; project-scale botanical stock direct from Kadiyam, Andhra Pradesh to Visakhapatnam (Vizag), Srikakulam, and all Indian states.
               </p>
 
               <div className="space-y-2 text-xs text-[#242923] pt-2 border-t border-[#E1E5DC]">
                 <div>📞 <strong>Kadiyam Desk:</strong> <a href="tel:+918688645451" className="hover:underline">+91 86886 45451</a></div>
-                <div>📞 <strong>Visakhapatnam Region:</strong> <a href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`} className="text-[#1E4E3B] font-semibold hover:underline">{NURSERY_CONTACT.visakhapatnamPhone}</a></div>
+                <div>📞 <strong>Vizag &amp; Srikakulam Region:</strong> <a href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`} className="text-[#1E4E3B] font-semibold hover:underline">{NURSERY_CONTACT.visakhapatnamPhone}</a></div>
                 <div>💬 <strong>WhatsApp:</strong> Instant BOQ review</div>
                 <div>📍 <strong>Location:</strong> Kadiyam, East Godavari, AP</div>
               </div>

@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
-import { RouterProvider, useRouter } from './context/RouterContext';
+import { RouterProvider, useRouter, Link } from './context/RouterContext';
+import { SeoProvider } from './context/SeoContext';
+import { ResolvedSeoMeta } from './seo/seoConfig';
+import { SeoHead } from './components/common/SeoHead';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { WholesaleQuoteModal } from './components/modals/WholesaleQuoteModal';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { PlantCataloguePage } from './pages/PlantCataloguePage';
+import { CategoriesDirectoryPage } from './pages/CategoriesDirectoryPage';
 import { WholesaleNurseryIndiaPage } from './pages/WholesaleNurseryIndiaPage';
 import { WholesalePillarPage } from './pages/WholesalePillarPage';
 import { WholesaleSupplierPage } from './pages/WholesaleSupplierPage';
@@ -25,7 +29,6 @@ import {
   NURSERY_CONTACT,
 } from './data/nurseryData';
 import { ArrowLeft, MessageCircle } from 'lucide-react';
-import { Link } from './context/RouterContext';
 
 function AppContent() {
   const { currentPath } = useRouter();
@@ -50,8 +53,12 @@ function AppContent() {
       return <ContactPage />;
     }
 
-    if (currentPath === '/plant-catalogue/' || currentPath === '/plant-categories/') {
+    if (currentPath === '/plant-catalogue/') {
       return <PlantCataloguePage onOpenQuoteModal={handleOpenQuoteModal} />;
+    }
+
+    if (currentPath === '/plant-categories/') {
+      return <CategoriesDirectoryPage onOpenQuoteModal={handleOpenQuoteModal} />;
     }
 
     if (currentPath === '/wholesale-plant-nursery-india/') {
@@ -104,23 +111,31 @@ function AppContent() {
     }
 
     return (
-      <div className="pt-28 pb-24 text-center px-4 max-w-xl mx-auto space-y-4">
-        <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#122B22]">
-          Page Not Found
-        </h1>
-        <p className="text-sm text-[#515E55]">
-          The page you requested could not be located. Explore our wholesale plant categories or return to the homepage.
-        </p>
-        <div className="pt-4 flex flex-wrap justify-center gap-3">
-          <Link href="/" className="btn-primary">
-            <ArrowLeft className="w-4 h-4" />
-            <span>Return to Homepage</span>
-          </Link>
-          <Link href="/plant-catalogue/" className="btn-secondary">
-            <span>Browse Plant Catalogue</span>
-          </Link>
+      <>
+        <SeoHead
+          title="Page Not Found | Sri Gopala Krishna Nursery — Kadiyam Plants Nursery"
+          description="The requested page could not be found. Browse our wholesale plant catalogue, categories, and city nursery supply pages."
+          canonicalPath={currentPath}
+          noIndex={true}
+        />
+        <div className="pt-28 pb-24 text-center px-4 max-w-xl mx-auto space-y-4">
+          <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#122B22]">
+            Page Not Found
+          </h1>
+          <p className="text-sm text-[#515E55]">
+            The page you requested could not be located. Explore our wholesale plant categories, Visakhapatnam &amp; Srikakulam supply pages, or return to the homepage.
+          </p>
+          <div className="pt-4 flex flex-wrap justify-center gap-3">
+            <Link href="/" className="btn-primary">
+              <ArrowLeft className="w-4 h-4" />
+              <span>Return to Homepage</span>
+            </Link>
+            <Link href="/plant-catalogue/" className="btn-secondary">
+              <span>Browse Plant Catalogue</span>
+            </Link>
+          </div>
         </div>
-      </div>
+      </>
     );
   };
 
@@ -153,10 +168,18 @@ function AppContent() {
   );
 }
 
-export default function App() {
+export interface AppProps {
+  initialPath?: string;
+  initialSearch?: string;
+  onCollectSeo?: (meta: ResolvedSeoMeta) => void;
+}
+
+export default function App({ initialPath, initialSearch, onCollectSeo }: AppProps = {}) {
   return (
-    <RouterProvider>
-      <AppContent />
-    </RouterProvider>
+    <SeoProvider onCollectSeo={onCollectSeo}>
+      <RouterProvider initialPath={initialPath} initialSearch={initialSearch}>
+        <AppContent />
+      </RouterProvider>
+    </SeoProvider>
   );
 }

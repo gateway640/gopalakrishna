@@ -3,16 +3,33 @@ import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { PLANT_CATEGORIES, FEATURED_PLANTS } from '../data/nurseryData';
 import { SafeImage } from '../components/common/SafeImage';
+import { toCanonicalUrl } from '../seo/seoConfig';
 import { ShoppingBag, ArrowRight, CheckCircle2, Leaf } from 'lucide-react';
 import { Link } from '../context/RouterContext';
 
 export const CategoriesDirectoryPage: React.FC<{ onOpenQuoteModal: (cat?: string) => void }> = ({ onOpenQuoteModal }) => {
+  const schema = {
+    '@type': 'ItemList',
+    name: 'Nursery & Garden Plant Categories Directory',
+    numberOfItems: PLANT_CATEGORIES.length,
+    itemListElement: PLANT_CATEGORIES.map((cat, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: cat.name,
+      url: toCanonicalUrl(`/${cat.slug}/`),
+    })),
+  };
+
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Wholesale Plant Categories Directory | Kadiyam Plants Nursery"
-        description="Browse 13 wholesale plant categories cultivated at Sri Gopala Krishna Nursery in Kadiyam: Fruit plants, avenue trees, palms, bougainvillea, bamboo, and landscaping species."
+        title="Plant & Garden Categories Directory | Sri Gopala Krishna Nursery Kadiyam"
+        description="Browse 14 garden and wholesale plant categories cultivated at Sri Gopala Krishna Nursery in Kadiyam: Fruit plants, avenue trees, palms, bougainvillea, indoor foliage, bamboo, bonsai & landscaping species."
+        keywords="plant categories Kadiyam, garden plant categories, wholesale fruit plants, avenue trees, ornamental plants, indoor plants, palms, Sri Gopala Krishna Nursery"
         canonicalPath="/plant-categories/"
+        pageType="CollectionPage"
+        breadcrumbs={[{ label: 'Plant Categories' }]}
+        jsonLd={schema}
       />
 
       <Breadcrumbs items={[{ label: 'Plant Categories' }]} />
@@ -45,7 +62,7 @@ export const CategoriesDirectoryPage: React.FC<{ onOpenQuoteModal: (cat?: string
                 <div className="lg:col-span-4 rounded-xl overflow-hidden aspect-[16/11] border border-[#E1E5DC]">
                   <SafeImage
                     src={cat.image}
-                    alt={cat.name}
+                    alt={`${cat.name} — ${cat.shortDesc}`}
                     aspectRatio="aspect-[16/11]"
                     categoryTag={cat.name}
                   />

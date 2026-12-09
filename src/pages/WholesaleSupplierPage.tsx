@@ -2,16 +2,45 @@ import React from 'react';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { NURSERY_CONTACT, PLANT_CATEGORIES, BUYER_INDUSTRIES } from '../data/nurseryData';
+import { SITE_URL } from '../seo/seoConfig';
 import { ShoppingBag, MessageCircle, ShieldCheck, Truck, MapPin, CheckCircle2, ArrowRight } from 'lucide-react';
 import { Link } from '../context/RouterContext';
 
 export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQuoteModal }) => {
+  const supplierSchema = {
+    '@type': 'Service',
+    name: 'Wholesale Plant Supplier in India',
+    serviceType: 'B2B Commercial Plant Supply & Growers',
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: 'India',
+    description:
+      'Direct farm-gate wholesale plant supplier from Kadiyam, Andhra Pradesh supplying 500+ plant varieties to landscapers, developers, nurseries, and resorts across India.',
+  };
+
+  const supplierFaqs = [
+    {
+      question: 'Why choose Sri Gopala Krishna Nursery as your wholesale plant supplier in India?',
+      answer: 'With 25+ years of propagation in Kadiyam’s Godavari delta silt, we supply direct farm-gate stock across 500+ varieties with zero broker markups, verified stem calipers, and pan-India road freight.',
+    },
+    {
+      question: 'Do you supply to Visakhapatnam (Vizag), Srikakulam, and across all Indian states?',
+      answer: 'Yes. We provide rapid 5–9 hour NH-16 delivery to Visakhapatnam, Vizianagaram, and Srikakulam (+91 70136 81229), alongside 1–4 day dedicated container truck transit across 28+ Indian states.',
+    },
+  ];
+
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Wholesale Plant Supplier India | Sri Gopala Krishna Nursery"
-        description="India's verified wholesale plant supplier based in Kadiyam. Direct farm-gate supply of 500+ plant varieties to landscapers, developers, and resorts across India."
+        title="Wholesale Plant Supplier India | Sri Gopala Krishna Nursery Kadiyam"
+        description="India's verified wholesale plant supplier based in Kadiyam. Direct farm-gate supply of 500+ plant varieties to landscapers, builders, nurseries & resorts across Vizag, Srikakulam & pan-India."
+        keywords="Wholesale Plant Supplier India, Bulk Plant Suppliers Kadiyam, B2B Plant Nursery Supplier, Sri Gopala Krishna Nursery"
         canonicalPath="/wholesale-plant-supplier-india/"
+        breadcrumbs={[
+          { label: 'Wholesale Plants India', href: '/wholesale-plants-india/' },
+          { label: 'Wholesale Plant Supplier India' },
+        ]}
+        faqs={supplierFaqs}
+        jsonLd={supplierSchema}
       />
 
       <Breadcrumbs
@@ -56,9 +85,9 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
               <div className="w-10 h-10 rounded-lg bg-[#E2ECE5] flex items-center justify-center text-[#081B15] font-bold">
                 01
               </div>
-              <h3 className="font-serif-editorial text-xl font-bold text-[#081B15]">
+              <h2 className="font-serif-editorial text-xl font-bold text-[#081B15]">
                 Mass Propagation Scale
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-[#60685F] leading-relaxed">
                 Extensive field nursery acreage in Kadiyam cultivating over 500 botanical varieties with strict propagation quality controls and mother stock indexing.
               </p>
@@ -68,9 +97,9 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
               <div className="w-10 h-10 rounded-lg bg-[#E2ECE5] flex items-center justify-center text-[#081B15] font-bold">
                 02
               </div>
-              <h3 className="font-serif-editorial text-xl font-bold text-[#081B15]">
+              <h2 className="font-serif-editorial text-xl font-bold text-[#081B15]">
                 Zero Middlemen Pricing
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-[#60685F] leading-relaxed">
                 Transparent farm-gate price tiers based strictly on container sizing, stem caliper, and order volume — saving buyers 25% to 40% on landscape procurement budgets.
               </p>
@@ -80,9 +109,9 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
               <div className="w-10 h-10 rounded-lg bg-[#E2ECE5] flex items-center justify-center text-[#081B15] font-bold">
                 03
               </div>
-              <h3 className="font-serif-editorial text-xl font-bold text-[#081B15]">
+              <h2 className="font-serif-editorial text-xl font-bold text-[#081B15]">
                 Highway Freight Network
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-[#60685F] leading-relaxed">
                 Daily truckload dispatches across South, Central, West, and North India via direct national highway routes with moisture protection and transit e-way bills.
               </p>

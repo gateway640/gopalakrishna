@@ -51,8 +51,25 @@ export const ContactSection: React.FC = () => {
                         href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`}
                         className="block text-[#122B22] hover:text-[#D95D24] font-medium pt-0.5"
                       >
-                        {NURSERY_CONTACT.visakhapatnamPhone} <span className="text-xs text-[#4F8A2C] font-semibold">(Visakhapatnam Region)</span>
+                        {NURSERY_CONTACT.visakhapatnamPhone}{' '}
+                        <span className="text-xs text-[#4F8A2C] font-semibold">
+                          (Visakhapatnam / Vizag &amp; Srikakulam Region)
+                        </span>
                       </a>
+                    </div>
+                    <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                      <Link
+                        href="/wholesale-plants-india/andhra-pradesh/visakhapatnam/"
+                        className="text-[#122B22] underline hover:text-[#D95D24]"
+                      >
+                        Vizag Supply →
+                      </Link>
+                      <Link
+                        href="/wholesale-plants-india/andhra-pradesh/srikakulam/"
+                        className="text-[#122B22] underline hover:text-[#D95D24]"
+                      >
+                        Srikakulam Supply →
+                      </Link>
                     </div>
                   </div>
                 </div>

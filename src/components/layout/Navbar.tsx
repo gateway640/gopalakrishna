@@ -126,6 +126,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
       desc: 'Direct boulevard & residential park greenery',
     },
     {
+      title: 'Visakhapatnam (Vizag) Nursery',
+      path: '/wholesale-plants-india/andhra-pradesh/visakhapatnam/',
+      desc: 'Garden, coastal palm & bulk plants (+91 70136 81229)',
+    },
+    {
+      title: 'Srikakulam Nursery Supply',
+      path: '/wholesale-plants-india/andhra-pradesh/srikakulam/',
+      desc: 'Fruit grafts, home garden & NH-16 delivery',
+    },
+    {
       title: 'All Delivery Locations',
       path: '/locations/',
       desc: 'Dedicated highway corridors across 28+ states',

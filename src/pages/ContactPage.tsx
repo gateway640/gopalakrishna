@@ -19,15 +19,18 @@ export const ContactPage: React.FC = () => {
   };
 
   const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'GardenStore',
+    '@type': 'LocalBusiness',
     name: NURSERY_CONTACT.businessName,
-    alternateName: NURSERY_CONTACT.tradeName,
-    telephone: [NURSERY_CONTACT.primaryPhone, NURSERY_CONTACT.secondaryPhone, NURSERY_CONTACT.visakhapatnamRawPhone],
+    alternateName: [NURSERY_CONTACT.tradeName, 'Sri Gopalakrishna Nursery'],
+    telephone: [
+      NURSERY_CONTACT.primaryPhone,
+      NURSERY_CONTACT.whatsappRawPhone,
+      NURSERY_CONTACT.visakhapatnamRawPhone,
+    ],
     email: NURSERY_CONTACT.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: NURSERY_CONTACT.address.line1,
+      streetAddress: `${NURSERY_CONTACT.address.line1}, ${NURSERY_CONTACT.address.landmark}`,
       addressLocality: NURSERY_CONTACT.address.locality,
       addressRegion: NURSERY_CONTACT.address.state,
       postalCode: NURSERY_CONTACT.address.pincode,
@@ -38,16 +41,26 @@ export const ContactPage: React.FC = () => {
       latitude: NURSERY_CONTACT.coordinates.lat,
       longitude: NURSERY_CONTACT.coordinates.lng,
     },
-    openingHours: 'Mo-Su 07:00-19:00',
-    url: 'https://www.wholesaleplantsindia.com',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '07:00',
+        closes: '19:00',
+      },
+    ],
+    url: 'https://www.wholesaleplantsindia.com/contact/',
   };
 
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Contact Sri Gopala Krishna Nursery | Kadiyam, Andhra Pradesh"
-        description="Contact Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) for wholesale plant enquiries, pricing, and nursery visits. Call +91 8688645451 or chat on WhatsApp."
+        title="Contact Sri Gopala Krishna Nursery | Kadiyam, Vizag & Srikakulam Desk"
+        description="Contact Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) for garden and wholesale plant orders. Call Kadiyam HQ +91 86886 45451, WhatsApp +91 98665 94908, or Visakhapatnam (Vizag) & Srikakulam Desk +91 70136 81229."
+        keywords="Contact Sri Gopala Krishna Nursery, Kadiyam Nursery phone number, Visakhapatnam nursery contact, Srikakulam nursery contact, Kadiyam Plants Nursery address"
         canonicalPath="/contact/"
+        pageType="ContactPage"
+        breadcrumbs={[{ label: 'Contact Us' }]}
         jsonLd={schema}
       />
 
@@ -117,7 +130,7 @@ export const ContactPage: React.FC = () => {
                         <a href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`} className="text-[#1E4E3B] hover:underline">
                           {NURSERY_CONTACT.visakhapatnamPhone}
                         </a>
-                        <span className="block font-sans text-[10px] font-semibold text-[#B86B45]">Visakhapatnam Region</span>
+                        <span className="block font-sans text-[10px] font-semibold text-[#B86B45]">Visakhapatnam (Vizag) &amp; Srikakulam</span>
                       </div>
                     </div>
                   </div>
@@ -189,9 +202,9 @@ export const ContactPage: React.FC = () => {
             <div className="lg:col-span-7 space-y-8">
               {/* Form */}
               <div className="bg-[#FAF8F5] p-7 rounded-2xl border border-[#E1E5DC]">
-                <h3 className="font-serif-editorial text-xl font-bold text-[#081B15] mb-1">
+                <h2 className="font-serif-editorial text-xl font-bold text-[#081B15] mb-1">
                   Send a Message to the Nursery
-                </h3>
+                </h2>
                 <p className="text-xs text-[#60685F] mb-6">
                   Fill in your details and requirement. We respond to all commercial enquiries within 2–4 hours.
                 </p>
@@ -265,9 +278,9 @@ export const ContactPage: React.FC = () => {
                 ) : (
                   <div className="py-6 text-center space-y-2">
                     <CheckCircle2 className="w-10 h-10 text-[#1E4E3B] mx-auto" />
-                    <h4 className="font-serif-editorial text-lg font-bold text-[#081B15]">
+                    <h3 className="font-serif-editorial text-lg font-bold text-[#081B15]">
                       Thank you for contacting us, {name}!
-                    </h4>
+                    </h3>
                     <p className="text-xs text-[#60685F] max-w-sm mx-auto">
                       Our nursery staff will review your message and contact you at {phone} shortly.
                     </p>

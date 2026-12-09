@@ -15,7 +15,7 @@ export const LegacyStory: React.FC = () => {
           {/* Left: Vertical Editorial Portrait (3:4) */}
           <motion.div
             className="lg:col-span-5"
-            initial={{ opacity: 0, y: 24 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
@@ -39,7 +39,7 @@ export const LegacyStory: React.FC = () => {
           {/* Right: Heritage Narrative & Trust Story */}
           <motion.div
             className="lg:col-span-7 space-y-6 text-left"
-            initial={{ opacity: 0, y: 24 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}

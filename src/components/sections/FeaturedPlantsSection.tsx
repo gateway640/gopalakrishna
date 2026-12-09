@@ -88,7 +88,7 @@ export const FeaturedPlantsSection: React.FC = () => {
             return (
               <motion.article
                 key={plant.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -7, scale: 1.018 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -103,7 +103,7 @@ export const FeaturedPlantsSection: React.FC = () => {
                   <div className="overflow-hidden aspect-[4/3] bg-[#E3DFD4]">
                     <img
                       src={plant.image}
-                      alt={plant.title}
+                      alt={`${plant.title} — ${plant.subtitle} | Kadiyam Plants Nursery`}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />

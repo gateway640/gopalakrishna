@@ -3,6 +3,7 @@ import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { BLOG_POSTS, NURSERY_CONTACT } from '../data/nurseryData';
 import { SafeImage } from '../components/common/SafeImage';
+import { toCanonicalUrl } from '../seo/seoConfig';
 import { BookOpen, ArrowRight, Search, Clock, Calendar } from 'lucide-react';
 import { Link } from '../context/RouterContext';
 
@@ -21,12 +22,28 @@ export const BlogListingPage: React.FC = () => {
     return matchesCat && matchesSearch;
   });
 
+  const blogSchema = {
+    '@type': 'ItemList',
+    name: 'Sri Gopala Krishna Nursery — Horticulture & Plant Guides',
+    numberOfItems: BLOG_POSTS.length,
+    itemListElement: BLOG_POSTS.map((post, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: post.title,
+      url: toCanonicalUrl(`/blog/${post.slug}/`),
+    })),
+  };
+
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Wholesale Nursery Blog & Commercial Planting Guides | Kadiyam Nursery"
-        description="Comprehensive guides for landscape architects, contractors, and farm owners on wholesale plant procurement, species selection, and road logistics from Kadiyam."
+        title="Plant Nursery & Garden Procurement Blog | Sri Gopala Krishna Nursery"
+        description="Expert horticultural guides from Kadiyam growers on choosing garden plants, Visakhapatnam & Srikakulam coastal species, orchard fruit grafts, avenue trees & wholesale plant logistics."
+        keywords="Kadiyam nursery blog, garden plants guide, Visakhapatnam coastal plants guide, Srikakulam nursery guide, wholesale plant procurement India"
         canonicalPath="/blog/"
+        pageType="CollectionPage"
+        breadcrumbs={[{ label: 'Resources & Blog' }]}
+        jsonLd={blogSchema}
       />
 
       <Breadcrumbs items={[{ label: 'Resources & Blog' }]} />
@@ -92,7 +109,7 @@ export const BlogListingPage: React.FC = () => {
                   <div className="aspect-[16/10] overflow-hidden">
                     <SafeImage
                       src={post.image}
-                      alt={post.title}
+                      alt={`${post.title} — ${post.category} by Sri Gopala Krishna Nursery`}
                       aspectRatio="aspect-[16/10]"
                       categoryTag={post.category}
                       className="group-hover:scale-105 transition-transform duration-500"

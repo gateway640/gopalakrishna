@@ -1,76 +1,177 @@
 import React, { useEffect } from 'react';
+import {
+  BreadcrumbSchemaItem,
+  FaqSchemaItem,
+  ResolvedSeoMeta,
+  SITE_BRAND_NAME,
+  buildSeoGraph,
+  toAbsoluteUrl,
+  toCanonicalUrl,
+} from '../../seo/seoConfig';
+import { useSeoCollector } from '../../context/SeoContext';
 
-interface SeoHeadProps {
+export interface SeoHeadProps {
   title: string;
   description: string;
+  keywords?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+  pageType?:
+    | 'WebPage'
+    | 'CollectionPage'
+    | 'AboutPage'
+    | 'ContactPage'
+    | 'ItemPage'
+    | 'SearchResultsPage';
+  breadcrumbs?: BreadcrumbSchemaItem[];
+  faqs?: FaqSchemaItem[];
+  publishedTime?: string;
+  modifiedTime?: string;
+  geoPlacename?: string;
+  geoPosition?: string;
+  noIndex?: boolean;
   jsonLd?: Record<string, any> | Record<string, any>[];
 }
 
-const BASE_URL = 'https://www.wholesaleplantsindia.com';
+const DEFAULT_KEYWORDS =
+  'Sri Gopala Krishna Nursery, Kadiyam Plants Nursery, Plant Nursery, Garden Plants, Nursery in Vizag, Nursery in Visakhapatnam, Nursery in Srikakulam, Wholesale Plant Nursery, Wholesale Plants India, Landscaping Plants, Fruit Plants, Avenue Trees, Palm Plants, Indoor Plants, Outdoor Plants';
+
+const upsertMetaTag = (
+  selectorAttr: 'name' | 'property',
+  attrValue: string,
+  content: string
+) => {
+  let tag = document.querySelector(`meta[${selectorAttr}="${attrValue}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(selectorAttr, attrValue);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+};
+
+const removeMetaTag = (selectorAttr: 'name' | 'property', attrValue: string) => {
+  const tag = document.querySelector(`meta[${selectorAttr}="${attrValue}"]`);
+  if (tag) tag.remove();
+};
 
 export const SeoHead: React.FC<SeoHeadProps> = ({
   title,
   description,
+  keywords = DEFAULT_KEYWORDS,
   canonicalPath = '/',
   ogType = 'website',
+  ogImage,
+  ogImageAlt,
+  pageType = 'WebPage',
+  breadcrumbs,
+  faqs,
+  publishedTime,
+  modifiedTime,
+  geoPlacename = 'Kadiyam, Visakhapatnam, Srikakulam, Andhra Pradesh, India',
+  geoPosition = '16.9158;81.8315',
+  noIndex = false,
   jsonLd,
 }) => {
+  const collectSeo = useSeoCollector();
+
+  const canonicalUrl = toCanonicalUrl(canonicalPath);
+  const absoluteOgImage = toAbsoluteUrl(ogImage);
+  const resolvedOgImageAlt =
+    ogImageAlt || `${title} — ${SITE_BRAND_NAME}`;
+  const robots = noIndex
+    ? 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+  const jsonLdGraph = buildSeoGraph({
+    canonicalUrl,
+    title,
+    description,
+    ogImage: absoluteOgImage,
+    pageType,
+    breadcrumbs,
+    faqs,
+    extraSchemas: jsonLd,
+  });
+
+  const resolvedMeta: ResolvedSeoMeta = {
+    title,
+    description,
+    keywords,
+    canonicalUrl,
+    ogType,
+    ogImage: absoluteOgImage,
+    ogImageAlt: resolvedOgImageAlt,
+    robots,
+    geoRegion: 'IN-AP',
+    geoPlacename,
+    geoPosition,
+    icbm: geoPosition.replace(';', ', '),
+    publishedTime,
+    modifiedTime,
+    jsonLdGraph,
+  };
+
+  if (typeof window === 'undefined' && collectSeo) {
+    collectSeo(resolvedMeta);
+  }
+
   useEffect(() => {
-    // 1. Update Title
-    document.title = title;
+    document.title = resolvedMeta.title;
 
-    // 2. Update Description
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute('content', description);
+    upsertMetaTag('name', 'description', resolvedMeta.description);
+    upsertMetaTag('name', 'keywords', resolvedMeta.keywords);
+    upsertMetaTag('name', 'robots', resolvedMeta.robots);
+    upsertMetaTag('name', 'geo.region', resolvedMeta.geoRegion);
+    upsertMetaTag('name', 'geo.placename', resolvedMeta.geoPlacename);
+    upsertMetaTag('name', 'geo.position', resolvedMeta.geoPosition);
+    upsertMetaTag('name', 'ICBM', resolvedMeta.icbm);
 
-    // 3. Update Canonical URL
-    const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : '/' + canonicalPath;
-    const fullCanonical = `${BASE_URL}${cleanPath}`;
     let linkCanonical = document.querySelector('link[rel="canonical"]');
     if (!linkCanonical) {
       linkCanonical = document.createElement('link');
       linkCanonical.setAttribute('rel', 'canonical');
       document.head.appendChild(linkCanonical);
     }
-    linkCanonical.setAttribute('href', fullCanonical);
+    linkCanonical.setAttribute('href', resolvedMeta.canonicalUrl);
 
-    // 4. Update OpenGraph Tags
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', title);
+    upsertMetaTag('property', 'og:type', resolvedMeta.ogType);
+    upsertMetaTag('property', 'og:url', resolvedMeta.canonicalUrl);
+    upsertMetaTag('property', 'og:title', resolvedMeta.title);
+    upsertMetaTag('property', 'og:description', resolvedMeta.description);
+    upsertMetaTag('property', 'og:image', resolvedMeta.ogImage);
+    upsertMetaTag('property', 'og:image:alt', resolvedMeta.ogImageAlt);
+    upsertMetaTag('property', 'og:locale', 'en_IN');
 
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', description);
-
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (!ogUrl) {
-      ogUrl = document.createElement('meta');
-      ogUrl.setAttribute('property', 'og:url');
-      document.head.appendChild(ogUrl);
+    if (resolvedMeta.ogType === 'article' && resolvedMeta.publishedTime) {
+      upsertMetaTag('property', 'article:published_time', resolvedMeta.publishedTime);
+      upsertMetaTag(
+        'property',
+        'article:modified_time',
+        resolvedMeta.modifiedTime || resolvedMeta.publishedTime
+      );
+    } else {
+      removeMetaTag('property', 'article:published_time');
+      removeMetaTag('property', 'article:modified_time');
     }
-    ogUrl.setAttribute('content', fullCanonical);
 
-    let ogTypeTag = document.querySelector('meta[property="og:type"]');
-    if (ogTypeTag) ogTypeTag.setAttribute('content', ogType);
+    upsertMetaTag('name', 'twitter:card', 'summary_large_image');
+    upsertMetaTag('name', 'twitter:title', resolvedMeta.title);
+    upsertMetaTag('name', 'twitter:description', resolvedMeta.description);
+    upsertMetaTag('name', 'twitter:image', resolvedMeta.ogImage);
+    upsertMetaTag('name', 'twitter:image:alt', resolvedMeta.ogImageAlt);
 
-    // 5. Update JSON-LD structured data script
-    if (jsonLd) {
-      let scriptTag = document.getElementById('dynamic-jsonld-schema');
-      if (!scriptTag) {
-        scriptTag = document.createElement('script');
-        scriptTag.setAttribute('type', 'application/ld+json');
-        scriptTag.setAttribute('id', 'dynamic-jsonld-schema');
-        document.head.appendChild(scriptTag);
-      }
-      scriptTag.textContent = JSON.stringify(jsonLd);
+    let scriptTag = document.getElementById('dynamic-jsonld-schema');
+    if (!scriptTag) {
+      scriptTag = document.createElement('script');
+      scriptTag.setAttribute('type', 'application/ld+json');
+      scriptTag.setAttribute('id', 'dynamic-jsonld-schema');
+      document.head.appendChild(scriptTag);
     }
-  }, [title, description, canonicalPath, ogType, jsonLd]);
+    scriptTag.textContent = JSON.stringify(resolvedMeta.jsonLdGraph);
+  });
 
   return null;
 };

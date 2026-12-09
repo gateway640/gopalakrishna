@@ -135,7 +135,7 @@ export const PlantCategories: React.FC = () => {
           {heroTiles.map((tile, idx) => (
             <motion.div
               key={tile.title}
-              initial={{ opacity: 0, y: 24 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               whileHover={{ y: -7, scale: 1.016 }}
               viewport={{ once: true, amount: 0.15 }}
@@ -156,7 +156,7 @@ export const PlantCategories: React.FC = () => {
               >
                 <img
                   src={tile.image}
-                  alt={tile.title}
+                  alt={`${tile.title} — ${tile.subtitle} at Sri Gopala Krishna Nursery Kadiyam`}
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -187,7 +187,7 @@ export const PlantCategories: React.FC = () => {
           {secondaryTiles.map((tile, idx) => (
             <motion.div
               key={tile.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               whileHover={{ y: -7, scale: 1.018 }}
               viewport={{ once: true, amount: 0.12 }}
@@ -203,7 +203,7 @@ export const PlantCategories: React.FC = () => {
               >
                 <img
                   src={tile.image}
-                  alt={tile.title}
+                  alt={`${tile.title} — ${tile.subtitle} at Sri Gopala Krishna Nursery Kadiyam`}
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />

@@ -1,9 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { PLANT_CATEGORIES, FEATURED_PLANTS, NURSERY_CONTACT } from '../data/nurseryData';
 import { SafeImage } from '../components/common/SafeImage';
+import { toCanonicalUrl } from '../seo/seoConfig';
 import { 
   ShoppingBag, 
   ArrowRight, 
@@ -19,15 +20,27 @@ import {
   Leaf,
   Palmtree
 } from 'lucide-react';
-import { Link } from '../context/RouterContext';
+import { Link, useRouter } from '../context/RouterContext';
 
 interface PlantCataloguePageProps {
   onOpenQuoteModal: (topic?: string) => void;
 }
 
 export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQuoteModal }) => {
+  const { currentSearch } = useRouter();
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchQuery, setSearchQuery] = useState<string>(() => {
+    if (!currentSearch) return '';
+    const params = new URLSearchParams(currentSearch);
+    return params.get('q') || '';
+  });
+
+  useEffect(() => {
+    if (!currentSearch) return;
+    const params = new URLSearchParams(currentSearch);
+    const q = params.get('q');
+    if (q !== null) setSearchQuery(q);
+  }, [currentSearch]);
 
   const filterTabs = [
     { id: 'all', label: 'All Categories' },
@@ -68,12 +81,28 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
     });
   }, [selectedFilter, searchQuery]);
 
+  const catalogueSchema = {
+    '@type': 'ItemList',
+    name: 'Kadiyam Plants Nursery Complete Plant & Garden Catalogue',
+    numberOfItems: PLANT_CATEGORIES.length,
+    itemListElement: PLANT_CATEGORIES.map((cat, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: cat.name,
+      url: toCanonicalUrl(`/${cat.slug}/`),
+    })),
+  };
+
   return (
     <div className="bg-[#FAF8F4]">
       <SeoHead
-        title="Plant Catalogue — Wholesale Plant Nursery | Kadiyam Plants Nursery"
-        description="Explore the complete wholesale nursery plant catalogue from Kadiyam, Andhra Pradesh. Fruit plants, avenue trees, flowering shrubs, landscape palms, bamboo, and indoor foliage for bulk project procurement."
+        title="Plant & Garden Catalogue | Sri Gopala Krishna Nursery Kadiyam"
+        description="Explore 500+ garden and wholesale nursery plants from Sri Gopala Krishna Nursery, Kadiyam: fruit plants, flowering shrubs, avenue trees, indoor plants, palms & landscaping greenery delivered across Vizag, Srikakulam & India."
+        keywords="plant catalogue Kadiyam, garden plants list, wholesale plant nursery catalogue, fruit plants, flowering plants, indoor plants, avenue trees, Sri Gopala Krishna Nursery"
         canonicalPath="/plant-catalogue/"
+        pageType="CollectionPage"
+        breadcrumbs={[{ label: 'Plant Catalogue' }]}
+        jsonLd={catalogueSchema}
       />
 
       <Breadcrumbs items={[{ label: 'Plant Catalogue' }]} />
@@ -183,7 +212,7 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
                   <div className="aspect-[16/10] overflow-hidden relative bg-stone-100">
                     <SafeImage
                       src={cat.image}
-                      alt={cat.name}
+                      alt={`${cat.name} — ${cat.shortDesc} at Sri Gopala Krishna Nursery`}
                       aspectRatio="aspect-[16/10]"
                       categoryTag={cat.name}
                     />
@@ -286,7 +315,7 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
                 <Truck className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#081B15]">Container Truck Staging</h4>
+                <h3 className="text-sm font-bold text-[#081B15]">Container Truck Staging</h3>
                 <p className="text-xs text-[#536259] mt-1 leading-relaxed">
                   Consolidate trees, shrubs, and groundcovers in dedicated 20ft, 24ft, or 32ft ventilated container trucks.
                 </p>
@@ -298,7 +327,7 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#081B15]">Real-Time Stock Verification</h4>
+                <h3 className="text-sm font-bold text-[#081B15]">Real-Time Stock Verification</h3>
                 <p className="text-xs text-[#536259] mt-1 leading-relaxed">
                   Before confirming orders, our team inspects field batches and shares real photographic evidence of current heights and caliper.
                 </p>
@@ -310,7 +339,7 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
                 <MessageCircle className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#081B15]">WhatsApp BOQ Review</h4>
+                <h3 className="text-sm font-bold text-[#081B15]">WhatsApp BOQ Review</h3>
                 <p className="text-xs text-[#536259] mt-1 leading-relaxed">
                   Send your landscape architect's BOQ or plant schedule directly to our desk on WhatsApp for fast turn-around.
                 </p>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, MapPin, Truck } from 'lucide-react';
-import { PAN_INDIA_STATES } from '../../data/nurseryData';
+import { PAN_INDIA_STATES, CITY_LOCATIONS } from '../../data/nurseryData';
 import { Link } from '../../context/RouterContext';
 
 /**
@@ -283,6 +283,17 @@ const MAP_HUBS: MapHub[] = [
     dx: 9,
     dy: 3,
     href: '/wholesale-plants-india/odisha/bhubaneswar/',
+  },
+  {
+    id: 'vizag-srikakulam',
+    label: 'Vizag / Srikakulam',
+    stateName: 'Telangana & Andhra Pradesh',
+    lng: 83.45,
+    lat: 17.95,
+    labelAlign: 'start',
+    dx: 9,
+    dy: 2,
+    href: '/wholesale-plants-india/andhra-pradesh/visakhapatnam/',
   },
   {
     id: 'karnataka',
@@ -605,6 +616,28 @@ export const PanIndiaSupply: React.FC = () => {
                   <span>Explore City Delivery Hubs</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
+              </div>
+            </div>
+
+            {/* Direct City Hub Internal Links for Crawlability & Fast Discovery */}
+            <div className="pt-1">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#515E55] mb-2.5">
+                Direct Nursery &amp; Garden Plant Delivery Pages:
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {CITY_LOCATIONS.map((cityItem) => (
+                  <Link
+                    key={cityItem.slug}
+                    href={cityItem.path}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                      cityItem.slug === 'visakhapatnam' || cityItem.slug === 'srikakulam'
+                        ? 'bg-[#122B22] text-[#FAF8F4] border-[#122B22] hover:bg-[#1B3D2F]'
+                        : 'bg-white text-[#122B22] border-[#E3DFD4] hover:border-[#122B22]'
+                    }`}
+                  >
+                    {cityItem.city === 'Visakhapatnam' ? 'Visakhapatnam (Vizag)' : cityItem.city}
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

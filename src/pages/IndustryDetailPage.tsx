@@ -3,6 +3,7 @@ import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { IndustryBuyerData } from '../types';
 import { NURSERY_CONTACT } from '../data/nurseryData';
+import { SITE_URL } from '../seo/seoConfig';
 import { ShoppingBag, MessageCircle, CheckCircle2, ArrowRight, ShieldCheck, ClipboardCheck, Building2 } from 'lucide-react';
 import { Link } from '../context/RouterContext';
 
@@ -13,23 +14,11 @@ interface IndustryDetailPageProps {
 
 export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, onOpenQuoteModal }) => {
   const schema = {
-    '@context': 'https://schema.org',
     '@type': 'Service',
     name: data.heroTitle,
     serviceType: 'Commercial Horticulture Procurement',
-    provider: {
-      '@type': 'GardenStore',
-      name: 'Sri Gopala Krishna Nursery',
-      telephone: '+918688645451',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '257/7, Veeravaram Road',
-        addressLocality: 'Kadiyam',
-        addressRegion: 'Andhra Pradesh',
-        postalCode: '533126',
-        addressCountry: 'IN',
-      },
-    },
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: 'India',
     description: data.overview,
   };
 
@@ -38,7 +27,13 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
       <SeoHead
         title={`${data.title} | Sri Gopala Krishna Nursery Kadiyam`}
         description={data.overview.slice(0, 155)}
+        keywords={`${data.title}, wholesale plants India, Kadiyam nursery, landscaping plant supplier, Sri Gopala Krishna Nursery`}
         canonicalPath={data.path}
+        breadcrumbs={[
+          { label: 'Industry Solutions', href: '/wholesale-plants-india/' },
+          { label: data.title },
+        ]}
+        faqs={data.faqs}
         jsonLd={schema}
       />
 
@@ -138,9 +133,9 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
             <div className="text-xs font-mono font-semibold text-[#B86B45] uppercase tracking-wider mb-1">
               Real Project Delivery Framework
             </div>
-            <h3 className="font-serif-editorial text-2xl font-bold text-[#081B15]">
+            <h2 className="font-serif-editorial text-2xl font-bold text-[#081B15]">
               Example Supply Execution
-            </h3>
+            </h2>
             <div className="mt-4 space-y-3 text-xs sm:text-sm text-[#60685F] leading-relaxed">
               <div>
                 <strong className="text-[#081B15]">Project Requirement: </strong>
@@ -173,9 +168,9 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
           <div className="space-y-4">
             {data.faqs.map((faq, idx) => (
               <div key={idx} className="p-6 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC]">
-                <h4 className="font-serif-editorial text-base font-bold text-[#081B15]">
+                <h3 className="font-serif-editorial text-base font-bold text-[#081B15]">
                   {faq.question}
-                </h4>
+                </h3>
                 <p className="mt-2 text-xs sm:text-sm text-[#60685F] leading-relaxed font-light">
                   {faq.answer}
                 </p>

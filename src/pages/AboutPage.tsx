@@ -3,6 +3,7 @@ import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { NURSERY_CONTACT, NURSERY_TEAM } from '../data/nurseryData';
 import { SafeImage } from '../components/common/SafeImage';
+import { SITE_URL, toAbsoluteUrl } from '../seo/seoConfig';
 import { 
   Award, 
   ShieldCheck, 
@@ -20,12 +21,27 @@ import {
 import { Link } from '../context/RouterContext';
 
 export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQuoteModal }) => {
+  const teamSchemas = NURSERY_TEAM.map((member) => ({
+    '@type': 'Person',
+    name: member.name,
+    jobTitle: member.role,
+    description: member.bio,
+    image: toAbsoluteUrl(member.image),
+    worksFor: { '@id': `${SITE_URL}/#organization` },
+  }));
+
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="About Our Team & Nursery | Sri Gopala Krishna Nursery Kadiyam"
-        description="Meet the leadership and master horticulturists behind Sri Gopala Krishna Nursery in Kadiyam, Andhra Pradesh. Decades of horticultural expertise supplying wholesale plants across India."
+        title="About Sri Gopala Krishna Nursery | Kadiyam Plant & Garden Nursery"
+        description="Meet the leadership and master horticulturists behind Sri Gopala Krishna Nursery (Kadiyam Plants Nursery). Over 25 years growing 500+ garden, fruit, palm & landscape plants supplied to Vizag, Srikakulam & pan-India."
+        keywords="Sri Gopala Krishna Nursery, Kadiyam Plants Nursery, About Gopala Krishna Nursery, Kadiyam Horticulture Team, Plant Nursery Kadiyam Andhra Pradesh"
         canonicalPath="/about/"
+        pageType="AboutPage"
+        ogImage="/team/aboutimg1.jpeg"
+        ogImageAlt="Sri Gopala Krishna Nursery cultivation fields in Kadiyam, Andhra Pradesh"
+        breadcrumbs={[{ label: 'About Us & Our Team' }]}
+        jsonLd={teamSchemas}
       />
 
       <Breadcrumbs items={[{ label: 'About Us & Our Team' }]} />
@@ -122,7 +138,7 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
                 <div className="relative aspect-[3/4] bg-[#06140F] overflow-hidden">
                   <img
                     src={member.image}
-                    alt={member.name}
+                    alt={`${member.name} — ${member.role} at Sri Gopala Krishna Nursery Kadiyam`}
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />

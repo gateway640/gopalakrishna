@@ -478,40 +478,281 @@ export const CITY_LOCATIONS: CityLocationData[] = [
   {
     city: 'Visakhapatnam',
     state: 'Andhra Pradesh',
-    zone: 'Coastal Andhra Corridor',
+    zone: 'North Coastal Andhra Corridor',
     slug: 'visakhapatnam',
     path: '/wholesale-plants-india/andhra-pradesh/visakhapatnam/',
-    title: 'Wholesale Plants in Visakhapatnam | Bulk Nursery Supply Vizag (+91 70136 81229)',
-    metaDesc: 'Direct wholesale plant supply from Kadiyam to Visakhapatnam. Call Visakhapatnam Regional Desk at +91 70136 81229 for salt-tolerant avenue trees, coastal palms, and landscaping plants.',
-    heroH1: 'Wholesale Plants in Visakhapatnam — Sourced Direct from Kadiyam',
-    heroSub: 'Serving developers, ports, industrial complexes, and resorts across Visakhapatnam, Madhurawada, Bheemili, and Gajuwaka with salt-tolerant and tropical nursery stock. Dedicated Visakhapatnam Region Line: +91 70136 81229.',
-    localClimateAdvice: 'Vizag has a humid tropical coastal climate with saline ocean breezes and periodic cyclone winds. Species must possess flexible trunks, deep wind-firm root systems, and maritime salt tolerance.',
+    title: 'Plant Nursery in Visakhapatnam (Vizag) | Sri Gopala Krishna Nursery',
+    metaDesc: 'Looking for the best plant & garden nursery in Visakhapatnam (Vizag)? Sri Gopala Krishna Nursery supplies 500+ fruit grafts, flowering plants, indoor air-purifiers, coastal palms & landscaping trees direct from Kadiyam to Madhurawada, Bheemili, Gajuwaka & MVP Colony. Call +91 70136 81229.',
+    keywords: 'nursery in vizag, plant nursery in vizag, plant nursery in visakhapatnam, best nursery in vizag, garden nursery vizag, garden plants vizag, wholesale plant nursery visakhapatnam, Sri Gopala Krishna Nursery Visakhapatnam, nursery madhurawada, nursery bheemili, nursery gajuwada, mango plants vizag, indoor plants vizag, landscaping plants visakhapatnam',
+    heroH1: 'Plant & Garden Nursery in Visakhapatnam (Vizag) — Sri Gopala Krishna Nursery',
+    heroSub: 'Direct from Kadiyam’s Godavari delta to Visakhapatnam (Vizag): 500+ varieties of home garden plants, grafted fruit trees, indoor air-purifiers, salt-tolerant coastal palms & commercial landscaping trees across Madhurawada, Bheemili, MVP Colony, Gajuwaka, and Anakapalle. Visakhapatnam Regional Desk: +91 70136 81229.',
+    localClimateAdvice: 'Visakhapatnam (Vizag) features a humid tropical coastal climate with Bay of Bengal saline sea breezes, hilly red-laterite stretches around Kailasagiri and Madhurawada, and periodic cyclone winds. Plants must combine maritime salt tolerance, wind-firm deep root systems, and sturdy stems—qualities naturally developed in our Godavari estuarine soils in Kadiyam.',
+    coordinates: { lat: 17.6868, lng: 83.2185 },
+    areasServed: [
+      'Madhurawada',
+      'MVP Colony',
+      'Seethammadhara',
+      'Bheemili (Bheemunipatnam)',
+      'Rushikonda',
+      'Gajuwaka',
+      'Anakapalle',
+      'Pendurthi',
+      'Yendada',
+      'PM Palem',
+      'Kurmannapalem',
+      'Duvvada',
+      'Sabbavaram',
+      'Atchutapuram SEZ',
+      'Tagarapuvalasa',
+    ],
+    homeGardenHighlights: [
+      'Home & Terrace Garden Plants: Mogra Jasmine, Grafted Hibiscus, Multi-Color Bougainvillea, Dwarf Lemon & Pomegranate Saplings',
+      'Indoor & Balcony Air-Purifiers: Snake Plant (Sansevieria), ZZ Plant, Aglaonema, Peace Lily & Fiddle Leaf Fig for Vizag apartments',
+      'Coastal Beachfront & Resort Palms: Foxtail Palms, Hybrid Deccan Coconut, Royal Palms & Silver Bismarckia resilient to sea air',
+      'Commercial & Township Landscaping BOQs: Uniform Tabebuia, Conocarpus, Golden Bamboo & Groundcovers for Vizag builders and SEZs',
+    ],
     regionalPhone: '+91 70136 81229',
     regionalRawPhone: '+917013681229',
-    regionalWhatsappUrl: 'https://wa.me/917013681229?text=Hello%20Sri%20Gopala%20Krishna%20Nursery%20(Visakhapatnam%20Desk),%20I%20am%20enquiring%20about%20wholesale%20plants%20delivery%20to%20Visakhapatnam.',
+    regionalWhatsappUrl: 'https://wa.me/917013681229?text=Hello%20Sri%20Gopala%20Krishna%20Nursery%20(Visakhapatnam%20Vizag%20Desk),%20I%20am%20enquiring%20about%20garden%20and%20wholesale%20plants%20for%20Visakhapatnam.',
     topSpeciesRecommended: [
       {
-        categoryName: 'Coastal Hardy Avenue Trees',
-        varieties: ['Conocarpus Erectus', 'Casuarina Equisetifolia', 'Pongamia Pinnata', 'Thespesia Populnea'],
-        whySuitable: 'Exceptional tolerance to coastal salinity and high sea-breeze resistance.',
+        categoryName: 'Coastal Hardy Avenue & Shade Trees',
+        varieties: ['Conocarpus Erectus', 'Casuarina Equisetifolia', 'Pongamia Pinnata', 'Tabebuia Rosea', 'Thespesia Populnea'],
+        whySuitable: 'Exceptional tolerance to coastal salinity, humid sea breeze, and cyclone wind stress across Vizag.',
       },
       {
-        categoryName: 'Beachfront Resort Palms',
-        varieties: ['Coconut Hybrids', 'Foxtail Palm', 'Bismarckia Nobilis'],
-        whySuitable: 'Graceful tropical canopy resilient to coastal humidity along Bheemili beach road.',
+        categoryName: 'Beachfront Resort & Villa Palms',
+        varieties: ['Deccan Hybrid Coconut T×D', 'Foxtail Palm', 'Bismarckia Nobilis', 'Areca Palm'],
+        whySuitable: 'Graceful tropical canopy thriving along Bheemili beach road, Rushikonda, and coastal resorts.',
+      },
+      {
+        categoryName: 'Home Garden, Fruit Grafts & Indoor Plants',
+        varieties: ['Banganapalli Mango', 'Taiwan Pink Guava', 'Bougainvillea Hybrids', 'Sansevieria & Aglaonema'],
+        whySuitable: 'Ideal for Vizag independent home gardens, terrace pots, apartment balconies, and Anakapalle farmhouses.',
       },
     ],
-    localBuyerSegments: ['Coastal Resorts & Hotels', 'Industrial Campuses in Steel Plant & Gajuwaka', 'Hill & Villa Developers in Madhurawada', 'Port & Logistics Green Belts'],
+    localBuyerSegments: [
+      'Home Gardeners, Villa Owners & Terrace Gardens in MVP Colony, Seethammadhara & Madhurawada',
+      'Beachfront Resorts & Hotels along Rushikonda & Bheemili Road',
+      'Industrial Campuses in Visakhapatnam Steel Plant, Gajuwaka, Duvvada & Atchutapuram SEZ',
+      'Local Retail Garden Nurseries, Educational Campuses & Port Green Belts',
+    ],
     transitTime: 'Same Day / Overnight (5–7 Hours via NH-16)',
-    logisticsRoute: 'Direct express route along NH-16 straight from Kadiyam through Tuni and Anakapalle into Vizag.',
+    logisticsRoute: 'Direct express route along NH-16 straight from Kadiyam through Tuni, Yelamanchili, and Anakapalle into Visakhapatnam.',
     localFaqs: [
       {
-        question: 'Are Kadiyam plants tolerant to Visakhapatnam coastal sea air?',
-        answer: 'Yes, Kadiyam is situated near the Godavari estuary and cultivates numerous salt-hardened coastal species proven along the Bay of Bengal coast.',
+        question: 'How can I order nursery and garden plants in Visakhapatnam (Vizag)?',
+        answer: 'You can call or WhatsApp our dedicated Visakhapatnam Regional Coordinator directly at +91 70136 81229 (or our Kadiyam HQ desk at +91 86886 45451). Share your plant list for home gardens, farmhouses, retail nursery restocking, or commercial landscaping and receive live Kadiyam batch photos with fast NH-16 delivery.',
       },
       {
-        question: 'What is the direct contact number for Visakhapatnam region orders?',
-        answer: 'For Visakhapatnam, Madhurawada, Bheemili, Gajuwaka, and Anakapalle wholesale plant orders, you can directly call or WhatsApp our Visakhapatnam Regional Coordinator at +91 70136 81229.',
+        question: 'Are Kadiyam plants suitable for Visakhapatnam coastal sea air and soil?',
+        answer: 'Yes. Kadiyam sits along the humid Godavari delta near the Bay of Bengal, producing salt-hardened palms, coastal avenue trees, hibiscus, bougainvilleas, and grafted fruit plants that establish immediately across Vizag’s coastal sandy and red laterite soils.',
+      },
+      {
+        question: 'Which areas in Vizag do you supply plants to?',
+        answer: 'We regularly dispatch orders across Madhurawada, Yendada, Rushikonda, Bheemili, MVP Colony, Seethammadhara, Gajuwaka, Kurmannapalem, Duvvada, Pendurthi, Sabbavaram, Anakapalle, and Atchutapuram SEZ.',
+      },
+      {
+        question: 'Do you supply both home garden plants and bulk commercial landscaping orders in Vizag?',
+        answer: 'Yes! Whether you are setting up a home or farmhouse garden, restocking a local Vizag nursery, or executing a multi-acre resort or township landscape BOQ, you get direct farm-gate quality from Sri Gopala Krishna Nursery.',
+      },
+    ],
+  },
+  {
+    city: 'Srikakulam',
+    state: 'Andhra Pradesh',
+    zone: 'North Coastal Andhra Corridor',
+    slug: 'srikakulam',
+    path: '/wholesale-plants-india/andhra-pradesh/srikakulam/',
+    title: 'Plant Nursery in Srikakulam | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Looking for the best plant & garden nursery in Srikakulam? Sri Gopala Krishna Nursery delivers 500+ fruit grafts, coconut saplings, flowering shrubs, avenue trees & landscaping plants direct from Kadiyam to Srikakulam, Amadalavalasa, Palasa, Narasannapeta & Rajam. Call +91 70136 81229.',
+    keywords: 'nursery in srikakulam, plant nursery in srikakulam, best nursery in srikakulam, garden nursery srikakulam, wholesale plant nursery srikakulam, garden plants srikakulam, fruit plants srikakulam, coconut plants srikakulam, mango grafts srikakulam, landscaping plants srikakulam, Sri Gopala Krishna Nursery Srikakulam, nursery amadalavalasa, nursery palasa, nursery rajam, nursery tekkali, nursery narasannapeta',
+    heroH1: 'Plant & Garden Nursery Supply in Srikakulam — Sri Gopala Krishna Nursery',
+    heroSub: 'Direct from Kadiyam to Srikakulam District: supplying certified mango & coconut grafts, home garden flowering plants, indoor foliage, cyclone-hardy shade trees, and bulk landscaping stock across Srikakulam Town, Amadalavalasa, Palasa, Narasannapeta, Tekkali, and Rajam. North Andhra Regional Desk: +91 70136 81229.',
+    localClimateAdvice: 'Srikakulam District spans fertile Nagavali and Vamsadhara river basins alongside the Bay of Bengal coast, featuring humid tropical summers, heavy coastal monsoons, and coastal winds near Kalingapatnam and Palasa. Deep-rooted grafted mango and hybrid coconut saplings, cyclone-firm avenue trees, and sun-hardened flowering shrubs adapt naturally in Srikakulam red loamy and coastal alluvial soils.',
+    coordinates: { lat: 18.2949, lng: 83.8938 },
+    areasServed: [
+      'Srikakulam Town',
+      'Amadalavalasa',
+      'Narasannapeta',
+      'Palasa-Kasibugga',
+      'Tekkali',
+      'Rajam',
+      'Etcherla',
+      'Ranasthalam',
+      'Ponduru',
+      'Ichchapuram',
+      'Sompeta',
+      'Pathapatnam',
+      'Kotabommali',
+      'Kalingapatnam Coast',
+    ],
+    homeGardenHighlights: [
+      'Orchard & Backyard Fruit Grafts: Banganapalli & Himayat Mango, Deccan Hybrid Coconut T×D, Taiwan Pink Guava, Sapota & Water Apple',
+      'Home Garden & Puja Flowers: Multi-color Bougainvillea, Hibiscus, Mogra Jasmine, Parijatam, Plumeria & Rose varieties',
+      'Cyclone-Firm Coastal & Highway Trees: Casuarina, Neem, Pongamia, Tabebuia Rosea, Conocarpus & Peltophorum',
+      'Farm Forestry & Commercial Supply: Burma Teak, Malabar Neem, Red Sanders & Wholesale Nursery Stock for Srikakulam Resellers',
+    ],
+    regionalPhone: '+91 70136 81229',
+    regionalRawPhone: '+917013681229',
+    regionalWhatsappUrl: 'https://wa.me/917013681229?text=Hello%20Sri%20Gopala%20Krishna%20Nursery%20(Srikakulam%20%26%20North%20Andhra%20Desk),%20I%20am%20enquiring%20about%20nursery%20and%20garden%20plants%20for%20Srikakulam.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Commercial Fruit & Coconut Grafts',
+        varieties: ['Banganapalli Mango', 'Himayat Mango', 'Deccan Hybrid Coconut T×D', 'Taiwan Pink Guava', 'Kagzi Lime'],
+        whySuitable: 'True-to-type early-fruiting grafts tailored for Srikakulam coastal plantations, orchards, and backyards.',
+      },
+      {
+        categoryName: 'Cyclone-Hardy Avenue & Agroforestry Trees',
+        varieties: ['Casuarina Equisetifolia', 'Tabebuia Rosea', 'Pongamia Pinnata', 'Burma Teak', 'Malabar Neem'],
+        whySuitable: 'Wind-firm deep taproots ideal for coastal highways, institutional campuses in Etcherla, and farm boundaries.',
+      },
+      {
+        categoryName: 'Home Garden Flowers, Palms & Landscaping',
+        varieties: ['Foxtail Palm', 'Areca Palm', 'Bougainvillea Hybrids', 'Hawaiian Hibiscus', 'Golden Bamboo'],
+        whySuitable: 'Vibrant low-maintenance greenery for homes, resorts, and retail garden nurseries in Srikakulam.',
+      },
+    ],
+    localBuyerSegments: [
+      'Orchard, Coconut & Farmhouse Planters across Amadalavalasa, Palasa, Sompeta & Ichchapuram',
+      'Home Gardeners & New House Constructions in Srikakulam Town, Etcherla & Narasannapeta',
+      'Pharma, Industrial & University Campuses in Ranasthalam, Pydibhimavaram & Etcherla',
+      'Local Retail Plant Nurseries & Landscape Contractors across Srikakulam District',
+    ],
+    transitTime: 'Same Day / Overnight (7–9 Hours via NH-16)',
+    logisticsRoute: 'Direct NH-16 expressway from Kadiyam via Anakapalle, Visakhapatnam bypass, Tagarapuvalasa, Ranasthalam, Etcherla, and Srikakulam up to Palasa & Ichchapuram.',
+    localFaqs: [
+      {
+        question: 'How do I buy garden or wholesale plants from Kadiyam for Srikakulam?',
+        answer: 'Call or WhatsApp our North Andhra & Srikakulam Regional Desk at +91 70136 81229 or our Kadiyam HQ at +91 86886 45451. We confirm current live stock from our Kadiyam fields and dispatch safely along NH-16 straight to Srikakulam.',
+      },
+      {
+        question: 'Which fruit and garden plants grow best in Srikakulam climate and soil?',
+        answer: 'Deccan T×D Hybrid Coconut, Banganapalli and Himayat Mango grafts, Taiwan Pink Guava, Lemon, Hibiscus, Jasmine, Bougainvillea, Casuarina, and Foxtail Palms thrive exceptionally well in Srikakulam’s coastal and Nagavali alluvial soils.',
+      },
+      {
+        question: 'Do you deliver to Amadalavalasa, Palasa, Tekkali, Rajam, and Ranasthalam?',
+        answer: 'Yes! Our NH-16 vehicles deliver across Srikakulam Town, Etcherla, Ranasthalam, Amadalavalasa, Narasannapeta, Kotabommali, Tekkali, Palasa-Kasibugga, Sompeta, Ichchapuram, and Rajam.',
+      },
+      {
+        question: 'Can local retail nurseries and farm owners in Srikakulam order mixed varieties?',
+        answer: 'Yes. You can combine fruit grafts, flowering plants, indoor foliage, shade trees, and palms in a single consolidated dispatch at direct Kadiyam grower pricing.',
+      },
+    ],
+  },
+  {
+    city: 'Vizianagaram',
+    state: 'Andhra Pradesh',
+    zone: 'North Coastal Andhra Corridor',
+    slug: 'vizianagaram',
+    path: '/wholesale-plants-india/andhra-pradesh/vizianagaram/',
+    title: 'Plant Nursery in Vizianagaram | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Direct nursery & garden plant supply from Kadiyam to Vizianagaram, Bhogapuram, Bobbili & Kothavalasa. Certified mango grafts, flowering plants, palms & landscaping trees. Call +91 70136 81229.',
+    keywords: 'nursery in vizianagaram, plant nursery vizianagaram, garden plants vizianagaram, wholesale plants bhogapuram, mango plants vizianagaram, Sri Gopala Krishna Nursery Vizianagaram',
+    heroH1: 'Plant & Garden Nursery Supply in Vizianagaram & Bhogapuram Corridor',
+    heroSub: 'Serving home gardens, mango orchards, new residential layouts near Bhogapuram, institutional campuses, and retail nurseries across Vizianagaram, Kothavalasa, Bobbili, and S. Kota directly from Kadiyam. North Andhra Desk: +91 70136 81229.',
+    localClimateAdvice: 'Vizianagaram combines inland red loamy hills with humid coastal breezes toward Bhogapuram. Hardy avenue trees, GI mango grafts, guava orchards, and drought-tolerant flowering hedges establish rapidly with high survival rates.',
+    coordinates: { lat: 18.1067, lng: 83.3956 },
+    areasServed: [
+      'Vizianagaram Town',
+      'Bhogapuram',
+      'Kothavalasa',
+      'Bobbili',
+      'Cheepurupalli',
+      'Gajapathinagaram',
+      'S. Kota (Srungavarapukota)',
+      'Nellimarla',
+    ],
+    homeGardenHighlights: [
+      'Home & Villa Gardens: Flowering Bougainvillea, Hibiscus, Jasmine & Terrace Fruit Plants',
+      'Commercial Mango & Orchard Grafts: Banganapalli, Himayat, Taiwan Guava & Sapota',
+      'Bhogapuram & Highway Corridor Landscaping: Tabebuia, Peltophorum, Foxtail Palms & Conocarpus',
+    ],
+    regionalPhone: '+91 70136 81229',
+    regionalRawPhone: '+917013681229',
+    regionalWhatsappUrl: 'https://wa.me/917013681229?text=Hello%20Sri%20Gopala%20Krishna%20Nursery%20(Vizianagaram%20Desk),%20I%20am%20enquiring%20about%20plants%20for%20Vizianagaram.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Avenue Trees & Layout Landscaping',
+        varieties: ['Tabebuia Rosea', 'Peltophorum', 'Conocarpus', 'Foxtail Palm'],
+        whySuitable: 'Ideal for emerging residential layouts, institutional roads, and commercial developments near Bhogapuram.',
+      },
+      {
+        categoryName: 'Orchard & Farmhouse Fruit Grafts',
+        varieties: ['Banganapalli Mango', 'Himayat Mango', 'Taiwan Pink Guava', 'Hybrid Coconut'],
+        whySuitable: 'High fruiting vigor and commercial resilience in Vizianagaram red loamy soils.',
+      },
+    ],
+    localBuyerSegments: [
+      'Residential Layout & Airport Corridor Developers around Bhogapuram & Kothavalasa',
+      'Mango Orchard & Farmhouse Owners across Vizianagaram & Bobbili',
+      'Home Garden Buyers & Retail Garden Centers in Vizianagaram Town',
+    ],
+    transitTime: 'Same Day / Overnight (6–8 Hours via NH-16 / NH-26)',
+    logisticsRoute: 'Direct NH-16 express transit via Anakapalle and Tagarapuvalasa / Anandapuram straight into Vizianagaram and Bhogapuram.',
+    localFaqs: [
+      {
+        question: 'How fast is plant delivery from Kadiyam to Vizianagaram and Bhogapuram?',
+        answer: 'Vizianagaram is only 6 to 8 hours along NH-16 from Kadiyam. Overnight dispatches arrive fresh early the next morning.',
+      },
+      {
+        question: 'Who should I contact for Vizianagaram and Bhogapuram plant orders?',
+        answer: 'Call or WhatsApp our North Andhra Regional Coordinator at +91 70136 81229 or our Kadiyam HQ desk at +91 86886 45451.',
+      },
+    ],
+  },
+  {
+    city: 'Kakinada',
+    state: 'Andhra Pradesh',
+    zone: 'Godavari Coastal Hub',
+    slug: 'kakinada',
+    path: '/wholesale-plants-india/andhra-pradesh/kakinada/',
+    title: 'Plant Nursery in Kakinada | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Nearest direct Kadiyam nursery supply to Kakinada, Samalkot, Peddapuram, Pithapuram & Tuni. 500+ garden plants, hybrid coconuts, mango grafts, palms & landscaping trees delivered within 1–2 hours.',
+    keywords: 'nursery in kakinada, plant nursery kakinada, garden plants kakinada, wholesale nursery kakinada, coconut plants kakinada, Sri Gopala Krishna Nursery Kakinada',
+    heroH1: 'Plant & Garden Nursery Supply in Kakinada — Direct from Neighboring Kadiyam',
+    heroSub: 'Just 45 minutes from our Kadiyam nursery acres: immediate delivery of garden plants, coastal palms, hybrid coconuts, fruit grafts, and commercial landscaping trees across Kakinada, Sarpavaram, Samalkot, Peddapuram, and Tuni.',
+    localClimateAdvice: 'Kakinada shares our exact Godavari coastal delta climate and alluvial soil ecosystem, ensuring 100% instant transplant adaptation with zero climate shock.',
+    coordinates: { lat: 16.9891, lng: 82.2475 },
+    areasServed: [
+      'Kakinada Town',
+      'Sarpavaram',
+      'Samalkot',
+      'Peddapuram',
+      'Pithapuram',
+      'Tuni',
+      'Uppada',
+      'Kakinada SEZ',
+      'Yanam',
+    ],
+    homeGardenHighlights: [
+      'Immediate Same-Day Garden Delivery from Veeravaram Road, Kadiyam',
+      'Coastal Coconut Hybrids, Mango Grafts & Fragrant Home Garden Flowers',
+      'Bulk Port, Industrial SEZ & Residential Township Landscaping Plants',
+    ],
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Godavari Delta Coconut & Fruit Grafts',
+        varieties: ['Deccan Hybrid Coconut T×D', 'Banganapalli Mango', 'Water Apple', 'Taiwan Pink Guava'],
+        whySuitable: 'Native delta soil genetics delivering vigorous fruiting and rapid root spread.',
+      },
+      {
+        categoryName: 'Coastal Landscaping Palms & Avenue Trees',
+        varieties: ['Foxtail Palm', 'Royal Palm', 'Conocarpus', 'Bougainvillea Hybrids'],
+        whySuitable: 'Ideal for Kakinada smart city avenues, industrial SEZs, and coastal homes.',
+      },
+    ],
+    localBuyerSegments: [
+      'Home Gardeners & Villa Estates in Sarpavaram & Kakinada',
+      'Port, Petrochemical & Industrial Green Belts in Kakinada SEZ',
+      'Orchard & Coconut Farmers across Samalkot, Pithapuram & Tuni',
+    ],
+    transitTime: 'Immediate / Same Day (1–2 Hours from Kadiyam)',
+    logisticsRoute: 'Direct regional road link from Kadiyam via Dwarapudi / Samalkot Road straight into Kakinada.',
+    localFaqs: [
+      {
+        question: 'Can Kakinada residents and contractors visit Sri Gopala Krishna Nursery directly?',
+        answer: 'Yes! Our Kadiyam farm on Veeravaram Road is less than an hour from Kakinada. You can handpick plants in person or order same-day delivery via +91 86886 45451.',
       },
     ],
   },
@@ -981,6 +1222,137 @@ export const CITY_LOCATIONS: CityLocationData[] = [
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    id: 'plant-nursery-visakhapatnam-vizag-srikakulam-coastal-guide',
+    title: 'Plant Nursery Guide for Visakhapatnam (Vizag) & Srikakulam: Salt-Tolerant Garden Plants, Fruit Grafts & Bulk Supply',
+    slug: 'plant-nursery-visakhapatnam-vizag-srikakulam-coastal-guide',
+    targetKeyword: 'Nursery in Visakhapatnam Vizag and Srikakulam',
+    category: 'Regional Nursery Guide',
+    readTime: '8 min read',
+    publishedDate: '2026-12-08',
+    author: 'Sri Gopala Krishna Nursery · Visakhapatnam & North Andhra Desk',
+    excerpt: 'Everything home gardeners, orchard farmers, builders, and retail nurseries in Visakhapatnam (Vizag), Vizianagaram, and Srikakulam need to know about selecting coastal-hardy garden plants, grafted mangoes, hybrid coconuts, and landscaping trees direct from Kadiyam.',
+    toc: [
+      '1. Why Visakhapatnam & Srikakulam Buyers Source Direct from Kadiyam',
+      '2. Best Garden & Flowering Plants for Vizag & Srikakulam Homes',
+      '3. Salt-Tolerant Palms & Cyclone-Firm Avenue Trees for Coastal Andhra',
+      '4. Certified Mango, Coconut & Fruit Grafts for North Andhra Orchards',
+      '5. Same-Day & Overnight NH-16 Delivery + Visakhapatnam Desk (+91 70136 81229)',
+    ],
+    keyTakeaways: [
+      'Kadiyam’s coastal-delta humidity acclimatizes plants naturally for Visakhapatnam, Vizianagaram, and Srikakulam sea breezes and red-laterite soils.',
+      'Direct NH-16 highway connectivity delivers orders from Kadiyam to Vizag in 5–7 hours and to Srikakulam in 7–9 hours.',
+      'Dedicated North Coastal Andhra coordination is available directly via +91 70136 81229 for home gardens, orchards, and large commercial BOQs.',
+    ],
+    image: NURSERY_IMAGES.palmsSpecimens,
+    sections: [
+      {
+        heading: '1. Why Visakhapatnam & Srikakulam Buyers Source Direct from Kadiyam',
+        body: [
+          'Whether you are designing a home terrace garden in MVP Colony or Seethammadhara, building a coastal villa in Bheemili or Rushikonda, developing a residential layout in Madhurawada or Bhogapuram, or establishing a mango and coconut orchard in Srikakulam, Amadalavalasa, or Palasa, plant survival begins with root quality.',
+          'Because Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) cultivates over 500 botanical varieties in nutrient-rich Godavari delta alluvial silt just a few hours south along NH-16, plants delivered to Visakhapatnam (Vizag) and Srikakulam experience near-zero climatic transplant shock compared to saplings brought from dry inland regions.',
+        ],
+      },
+      {
+        heading: '2. Best Garden & Flowering Plants for Vizag & Srikakulam Homes',
+        body: [
+          'For home gardens, apartment balconies, and courtyard planters across Vizag, Vizianagaram, and Srikakulam, resilient tropical bloomers and shade-acclimatized indoor foliage deliver year-round greenery:',
+          '• Flowering Shrubs & Climbers: Multi-color grafted Bougainvillea, Hawaiian Hibiscus, Mogra & Arabian Jasmine, Plumeria Alba, and dwarf Ixora.\n• Indoor & Air-Purifying Garden Plants: Snake Plant (Sansevieria), ZZ Plant, colorful Aglaonemas, Peace Lily, and Fiddle Leaf Fig grown under 75% shade nets.\n• Screening & Living Borders: Golden Bamboo (Bambusa vulgaris), Ficus Panda, and Duranta Gold.',
+        ],
+      },
+      {
+        heading: '3. Salt-Tolerant Palms & Cyclone-Firm Avenue Trees for Coastal Andhra',
+        body: [
+          'Coastal exposure from RK Beach and Bheemili up through Kalingapatnam and Sompeta demands deep-rooting, wind-resilient trees that resist saline sea spray and monsoon gusts:',
+          '• Palms: Foxtail Palm (Wodyetia bifurcata), Royal Palm, Deccan Hybrid Coconut, and Silver Bismarckia.\n• Avenue & Boundary Trees: Casuarina Equisetifolia, Conocarpus Erectus, Pongamia Pinnata, Thespesia Populnea, and Tabebuia Rosea.',
+        ],
+      },
+      {
+        heading: '4. Certified Mango, Coconut & Fruit Grafts for North Andhra Orchards',
+        body: [
+          'North Coastal Andhra Pradesh is prized for fruit cultivation. From Srikakulam, Rajam, and Tekkali to Anakapalle and Sabbavaram, farmers and farmhouse owners rely on true-to-type mother-block grafts: Banganapalli & Himayat Mango, Deccan Tall × Dwarf Hybrid Coconut, Taiwan Pink Guava, Kagzi Lime, Red Water Apple, and Cricket Ball Sapota.',
+        ],
+      },
+      {
+        heading: '5. Same-Day & Overnight NH-16 Delivery + Visakhapatnam Desk (+91 70136 81229)',
+        body: [
+          'With daily express connectivity along NH-16 through Anakapalle, Visakhapatnam, Tagarapuvalasa, Ranasthalam, Etcherla, Srikakulam, and Palasa, Sri Gopala Krishna Nursery provides live batch photos and transparent farm-gate rates. Reach our Visakhapatnam & North Andhra Regional Desk directly at +91 70136 81229 or our Kadiyam HQ at +91 86886 45451.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can home gardeners and builders in Vizag and Srikakulam order directly from Kadiyam?',
+        a: 'Yes! Call or WhatsApp +91 70136 81229 (Visakhapatnam & North Andhra Desk) or +91 86886 45451 (Kadiyam HQ) to receive live nursery photos and direct delivery across Vizag, Vizianagaram, and Srikakulam.',
+      },
+      {
+        q: 'How fast do plants arrive in Visakhapatnam and Srikakulam?',
+        a: 'Via NH-16, shipments reach Visakhapatnam in 5–7 hours and Srikakulam in 7–9 hours—often dispatched in the evening so plants arrive fresh early the next morning.',
+      },
+    ],
+  },
+  {
+    id: 'home-garden-terrace-plants-india-kadiyam-nursery-guide',
+    title: 'Garden & Terrace Plants Guide: Selecting Flowering Shrubs, Fruit Grafts & Indoor Greenery from Kadiyam Nursery',
+    slug: 'home-garden-terrace-plants-india-kadiyam-nursery-guide',
+    targetKeyword: 'Garden and Terrace Plants Nursery India',
+    category: 'Garden & Plant Care',
+    readTime: '7 min read',
+    publishedDate: '2026-12-05',
+    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    excerpt: 'A practical garden planning guide covering sunlight matching, pot sizing, soil mixes, and top fruit, flower, indoor, and privacy bamboo varieties for home gardens, villas, and terrace spaces.',
+    toc: [
+      '1. Planning Your Home Garden or Villa Landscape by Sunlight Zone',
+      '2. Top Grafted Fruit Plants for Backyards & Terrace Containers',
+      '3. Year-Round Flowering Shrubs & Fragrant Garden Borders',
+      '4. Low-Maintenance Indoor & Air-Purifying Plants',
+      '5. Soil Mix, Drainage & Seasonal Care Tips from Kadiyam Growers',
+    ],
+    keyTakeaways: [
+      'Match every plant to its true sun exposure (Full Sun 6+ hrs vs Bright Indirect Indoor Light) before ordering.',
+      'Grafted dwarf fruit trees like Taiwan Pink Guava, Kagzi Lime, and Banganapalli Mango thrive in both garden beds and large grow bags.',
+      'Shade-net acclimatized indoor plants from Kadiyam adapt cleanly without sudden indoor leaf drop.',
+    ],
+    image: NURSERY_IMAGES.floweringBougainvillea,
+    sections: [
+      {
+        heading: '1. Planning Your Home Garden or Villa Landscape by Sunlight Zone',
+        body: [
+          'Great gardens start with observing sunlight rather than guessing by color. South and west-facing walls, open lawns, and exposed terraces receive 6–8 hours of intense Indian sun—ideal for Bougainvillea, Hibiscus, Plumeria, Foxtail Palms, Golden Bamboo, and fruit trees. Shaded verandas, under-tree beds, and indoor living spaces thrive with Aglaonema, Snake Plant, ZZ Plant, Peace Lily, and Philodendron.',
+        ],
+      },
+      {
+        heading: '2. Top Grafted Fruit Plants for Backyards & Terrace Containers',
+        body: [
+          'Modern home gardeners love harvesting chemical-free fruits steps from their kitchen. Grafted saplings from certified mother trees fruit within 24–36 months while keeping manageable canopies: Banganapalli & Himayat Mango, Taiwan Pink Guava, Kagzi Lime, Red Water Apple, and Deccan Hybrid Coconut (for spacious ground yards).',
+        ],
+      },
+      {
+        heading: '3. Year-Round Flowering Shrubs & Fragrant Garden Borders',
+        body: [
+          'Combine multi-color Bougainvillea hybrids, Hawaiian grafted Hibiscus, Mogra Jasmine, Night Queen, Tecoma, and dwarf Ixora to create continuous seasonal color and evening fragrance around pathways, compound walls, and sit-outs.',
+        ],
+      },
+      {
+        heading: '4. Low-Maintenance Indoor & Air-Purifying Plants',
+        body: [
+          'Raised in 75% shade-net polyhouses at our Veeravaram Road nursery in Kadiyam, our indoor foliage builds dense chlorophyll reserves before leaving the farm. Top picks for homes and offices include Sansevieria (Snake Plant), Zamioculcas (ZZ Plant), Ficus Lyrata (Fiddle Leaf Fig), Monstera Deliciosa, and Areca Palm.',
+        ],
+      },
+      {
+        heading: '5. Soil Mix, Drainage & Seasonal Care Tips from Kadiyam Growers',
+        body: [
+          'Always prioritize free drainage over heavy clay: blend garden loam with cocopeat, well-decomposed vermicompost, and coarse sand. Water deeply at soil level in the early morning or evening, and prune lightly after each major flowering flush to encourage dense branching.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which fruit plants grow well in home gardens and large terrace pots?',
+        a: 'Taiwan Pink Guava, Kagzi Lime, Grafted Mango (dwarf-trained), Pomegranate, and Water Apple perform reliably in spacious ground pits as well as 18–24 inch terrace grow containers.',
+      },
+    ],
+  },
   {
     id: 'top-wholesale-plant-suppliers-india-kadiyam-sourcing-guide',
     title: "Wholesale Plant Suppliers in India: How Kadiyam Powers the Nation's Horticulture Supply Chain",
@@ -2030,6 +2402,14 @@ export const FAQS = [
   {
     question: 'Can buyers inspect or tag specimen plants in Kadiyam before dispatch?',
     answer: 'Yes. Landscape architects, procurement managers, and farm owners are warmly welcome to visit our Kadiyam farm daily between 7:00 AM and 7:00 PM IST to inspect rows and tag specimen trees prior to loading.',
+  },
+  {
+    question: 'Do you supply garden and nursery plants to Visakhapatnam (Vizag) and Srikakulam?',
+    answer: 'Yes! Visakhapatnam (Vizag), Vizianagaram, Srikakulam, Kakinada, and Rajahmundry lie directly along our primary NH-16 Coastal Andhra corridor. Same-day and overnight deliveries reach Vizag in 5–7 hours and Srikakulam in 7–9 hours. For Vizag & Srikakulam plant enquiries, call or WhatsApp our regional coordinator directly at +91 70136 81229.',
+  },
+  {
+    question: 'Do you supply home garden and retail plants as well as wholesale landscaping orders?',
+    answer: 'Yes. Sri Gopala Krishna Nursery serves home gardeners, terrace gardens, villa and farmhouse owners looking for fruit grafts, flowering shrubs, and indoor air-purifying plants, as well as B2B landscape contractors, builders, resorts, institutions, and retail nurseries nationwide.',
   },
 ];
 

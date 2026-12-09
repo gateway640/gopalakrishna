@@ -41,7 +41,7 @@ export const JournalBlog: React.FC = () => {
                 >
                   <img
                     src={post.image}
-                    alt={post.title}
+                    alt={`${post.title} — ${post.category} guide by Kadiyam Plants Nursery`}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />

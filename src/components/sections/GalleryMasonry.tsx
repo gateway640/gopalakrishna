@@ -129,7 +129,7 @@ export const GalleryMasonry: React.FC = () => {
             >
               <img
                 src={item.image}
-                alt={item.title}
+                alt={`${item.title} — ${item.description}`}
                 loading="lazy"
                 className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
               />

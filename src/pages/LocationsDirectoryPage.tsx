@@ -2,16 +2,35 @@ import React from 'react';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { CITY_LOCATIONS, PAN_INDIA_STATES, NURSERY_CONTACT } from '../data/nurseryData';
-import { MapPin, Truck, Clock, ArrowRight, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { SITE_URL, toCanonicalUrl } from '../seo/seoConfig';
+import { MapPin, Truck, Clock, ArrowRight, ShieldCheck, ShoppingBag, Phone } from 'lucide-react';
 import { Link } from '../context/RouterContext';
 
 export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQuoteModal }) => {
+  const northAndhraSlugs = ['visakhapatnam', 'srikakulam', 'vizianagaram', 'kakinada', 'rajahmundry'];
+  const featuredCoastalHubs = CITY_LOCATIONS.filter((c) => northAndhraSlugs.includes(c.slug));
+
+  const schema = {
+    '@type': 'ItemList',
+    name: 'Plant Nursery Delivery Hubs Served Across India',
+    itemListElement: CITY_LOCATIONS.map((c, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: `Plant Nursery in ${c.city}, ${c.state}`,
+      url: toCanonicalUrl(c.path),
+    })),
+  };
+
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Wholesale Plant Supply Locations Across India | Kadiyam Nursery"
-        description="Explore direct wholesale plant delivery routes and city hubs served from Sri Gopala Krishna Nursery in Kadiyam, AP. Transit timelines, highway corridors & bulk quotes."
+        title="Plant Nursery Supply Locations: Vizag, Srikakulam & All India | Sri Gopala Krishna Nursery"
+        description="Direct garden and wholesale plant delivery from Sri Gopala Krishna Nursery in Kadiyam to Visakhapatnam (Vizag), Srikakulam, Vizianagaram, Kakinada, Rajahmundry, Vijayawada, Hyderabad, Bengaluru, Chennai & across India."
+        keywords="nursery in vizag, nursery in srikakulam, plant nursery locations Andhra Pradesh, wholesale plants India delivery hubs, Sri Gopala Krishna Nursery locations"
         canonicalPath="/locations/"
+        pageType="CollectionPage"
+        breadcrumbs={[{ label: 'Locations Directory' }]}
+        jsonLd={schema}
       />
 
       <Breadcrumbs items={[{ label: 'Locations Directory' }]} />
@@ -29,6 +48,53 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
           <p className="mt-4 text-base sm:text-lg text-stone-200 font-light leading-relaxed text-balance">
             All nursery stock is cultivated in the Godavari delta at Kadiyam, Andhra Pradesh, and dispatched in dedicated container trucks directly to project sites, landscape contractors, and farmhouses nationwide.
           </p>
+        </div>
+      </section>
+
+      {/* North & Coastal Andhra Priority Corridor Spotlight */}
+      <section className="py-12 bg-[#F7F5EE] border-b border-[#E1E5DC]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-2xl border border-[#E1E5DC] p-6 sm:p-8 shadow-xs">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#E1E5DC]">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#1E4E3B]">
+                  EXPRESS NH-16 COASTAL ANDHRA CORRIDOR
+                </span>
+                <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15] mt-1">
+                  Visakhapatnam (Vizag), Srikakulam, Vizianagaram &amp; Godavari Supply Desk
+                </h2>
+                <p className="text-xs sm:text-sm text-[#60685F] mt-1">
+                  Same-day and overnight home garden, orchard &amp; commercial landscaping delivery along NH-16 directly from Kadiyam.
+                </p>
+              </div>
+              <a
+                href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`}
+                className="btn-primary text-xs py-2.5 px-5 shrink-0"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                <span>Vizag &amp; Srikakulam Desk: {NURSERY_CONTACT.visakhapatnamPhone}</span>
+              </a>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {featuredCoastalHubs.map((city) => (
+                <Link
+                  key={city.slug}
+                  href={city.path}
+                  className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E1E5DC] hover:border-[#081B15] transition-colors group"
+                >
+                  <div className="text-sm font-bold text-[#081B15] group-hover:text-[#1E4E3B]">
+                    {city.city === 'Visakhapatnam' ? 'Visakhapatnam (Vizag)' : city.city}
+                  </div>
+                  <div className="text-[11px] text-[#60685F] mt-0.5">{city.transitTime.split('(')[0].trim()}</div>
+                  <div className="mt-2 text-xs font-semibold text-[#B86B45] inline-flex items-center gap-1">
+                    <span>Explore plants</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

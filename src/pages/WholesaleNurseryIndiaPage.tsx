@@ -3,6 +3,7 @@ import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { PLANT_CATEGORIES, BUYER_INDUSTRIES, PAN_INDIA_STATES, CITY_LOCATIONS, NURSERY_CONTACT } from '../data/nurseryData';
 import { SafeImage } from '../components/common/SafeImage';
+import { SITE_URL } from '../seo/seoConfig';
 import { 
   ShoppingBag, 
   MessageCircle, 
@@ -45,20 +46,10 @@ export const WholesaleNurseryIndiaPage: React.FC<WholesaleNurseryIndiaPageProps>
   };
 
   const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'GardenStore',
-    name: 'Kadiyam Plants Nursery — Wholesale Plant Nursery in India',
-    alternateName: 'Sri Gopala Krishna Nursery',
+    '@type': 'Service',
+    name: 'Wholesale Plant Nursery in India — Kadiyam Plants Nursery',
     serviceType: 'Commercial Plant Nursery & Wholesale Supply',
-    telephone: '+918688645451',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '257/7, Veeravaram Road',
-      addressLocality: 'Kadiyam',
-      addressRegion: 'Andhra Pradesh',
-      postalCode: '533126',
-      addressCountry: 'IN',
-    },
+    provider: { '@id': `${SITE_URL}/#organization` },
     areaServed: {
       '@type': 'Country',
       name: 'India',
@@ -93,9 +84,12 @@ export const WholesaleNurseryIndiaPage: React.FC<WholesaleNurseryIndiaPageProps>
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Wholesale Plant Nursery in India | Kadiyam Plants Nursery"
-        description="Source direct from Kadiyam Plants Nursery, a leading wholesale plant nursery in India. Bulk fruit plants, avenue trees, landscape palms, and flowering shrubs with pan-India road freight."
+        title="Wholesale Plant Nursery in India | Sri Gopala Krishna Nursery Kadiyam"
+        description="Source direct from Sri Gopala Krishna Nursery (Kadiyam Plants Nursery), a leading wholesale plant nursery in India. Bulk fruit plants, avenue trees, landscape palms, and flowering shrubs delivered to Vizag, Srikakulam, Hyderabad & pan-India."
+        keywords="Wholesale Plant Nursery in India, Kadiyam Wholesale Plant Nursery, Bulk Plant Supplier India, Wholesale Plants Vizag, Wholesale Plants Srikakulam, Sri Gopala Krishna Nursery"
         canonicalPath="/wholesale-plant-nursery-india/"
+        breadcrumbs={[{ label: 'Wholesale Plant Nursery in India' }]}
+        faqs={wholesaleFaqs.map((item) => ({ question: item.q, answer: item.a }))}
         jsonLd={schema}
       />
 
@@ -488,14 +482,14 @@ export const WholesaleNurseryIndiaPage: React.FC<WholesaleNurseryIndiaPageProps>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
-            {CITY_LOCATIONS.slice(0, 12).map((city) => (
+            {CITY_LOCATIONS.map((city) => (
               <Link
                 key={city.slug}
                 href={city.path}
                 className="p-3 bg-[#FAF8F5] rounded-xl border border-[#E5E9E2] text-left hover:border-[#081B15] transition-colors group block"
               >
                 <div className="text-xs font-bold text-[#081B15] group-hover:text-[#1E4E3B]">
-                  {city.city}
+                  {city.city === 'Visakhapatnam' ? 'Visakhapatnam (Vizag)' : city.city}
                 </div>
                 <div className="text-[10px] text-[#536259]">
                   {city.state}

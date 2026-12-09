@@ -59,9 +59,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2 space-y-3.5 text-left">
-            <h4 className="font-serif-editorial text-base font-semibold text-[#FAF8F4]">
+            <h2 className="font-serif-editorial text-base font-semibold text-[#FAF8F4]">
               Quick Links
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm text-stone-300">
               <li>
                 <Link href="/" className="hover:text-[#DFC07A] transition-colors">
@@ -75,7 +75,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
               </li>
               <li>
                 <Link href="/plant-catalogue/" className="hover:text-[#DFC07A] transition-colors">
-                  Plants
+                  Plants Catalogue
+                </Link>
+              </li>
+              <li>
+                <Link href="/plant-categories/" className="hover:text-[#DFC07A] transition-colors">
+                  Plant Categories
                 </Link>
               </li>
               <li>
@@ -103,9 +108,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
 
           {/* Column 3: Plant Categories */}
           <div className="lg:col-span-3 space-y-3.5 text-left">
-            <h4 className="font-serif-editorial text-base font-semibold text-[#FAF8F4]">
+            <h2 className="font-serif-editorial text-base font-semibold text-[#FAF8F4]">
               Plant Categories
-            </h4>
+            </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-y-2.5 gap-x-4 text-sm text-stone-300">
               <li>
                 <Link href="/wholesale-fruit-plants/" className="hover:text-[#DFC07A] transition-colors">
@@ -152,9 +157,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
 
           {/* Column 4: Wholesale Supply & Contact Details */}
           <div className="lg:col-span-3 space-y-3.5 text-left">
-            <h4 className="font-serif-editorial text-base font-semibold text-[#FAF8F4]">
-              Contact & Supply Desk
-            </h4>
+            <h2 className="font-serif-editorial text-base font-semibold text-[#FAF8F4]">
+              Contact &amp; Supply Desk
+            </h2>
             <ul className="space-y-3 text-sm text-stone-300">
               <li>
                 <div className="text-[11px] uppercase tracking-wider text-stone-400">
@@ -169,7 +174,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                 </a>
                 <div className="mt-2 pt-2 border-t border-white/10">
                   <div className="text-[10px] uppercase tracking-wider text-[#DFC07A]">
-                    Visakhapatnam Region
+                    Visakhapatnam (Vizag) &amp; Srikakulam Region
                   </div>
                   <a
                     href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`}
@@ -206,10 +211,33 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                 </a>
               </li>
 
-              <li className="pt-2 border-t border-white/10">
+              <li className="pt-2 border-t border-white/10 space-y-1.5">
+                <div className="text-[11px] uppercase tracking-wider text-stone-400">
+                  Key Regional Supply Hubs
+                </div>
+                <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                  <Link href="/wholesale-plants-india/andhra-pradesh/visakhapatnam/" className="text-[#DFC07A] hover:underline">
+                    Visakhapatnam (Vizag)
+                  </Link>
+                  <Link href="/wholesale-plants-india/andhra-pradesh/srikakulam/" className="text-[#DFC07A] hover:underline">
+                    Srikakulam
+                  </Link>
+                  <Link href="/wholesale-plants-india/andhra-pradesh/vizianagaram/" className="text-[#DFC07A] hover:underline">
+                    Vizianagaram
+                  </Link>
+                  <Link href="/wholesale-plants-india/andhra-pradesh/kakinada/" className="text-[#DFC07A] hover:underline">
+                    Kakinada
+                  </Link>
+                  <Link href="/wholesale-plants-india/andhra-pradesh/rajahmundry/" className="text-[#DFC07A] hover:underline">
+                    Rajahmundry
+                  </Link>
+                  <Link href="/wholesale-plants-india/telangana/hyderabad/" className="text-[#DFC07A] hover:underline">
+                    Hyderabad
+                  </Link>
+                </div>
                 <Link
                   href="/locations/"
-                  className="text-xs font-semibold text-[#DFC07A] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-semibold text-stone-200 hover:text-[#DFC07A] hover:underline inline-flex items-center gap-1 pt-1"
                 >
                   <span>Pan-India Supply Corridors</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

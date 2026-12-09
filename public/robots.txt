@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.wholesaleplantsindia.com/sitemap.xml
+Host: https://www.wholesaleplantsindia.com

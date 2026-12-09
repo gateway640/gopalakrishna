@@ -47,10 +47,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
       >
         <img
           src={NURSERY_IMAGES.heroPanorama}
-          alt="Sri Gopala Krishna Nursery polyhouse and cultivation avenues in Kadiyam, Andhra Pradesh"
+          alt="Sri Gopala Krishna Nursery polyhouse and garden plant cultivation avenues in Kadiyam, Andhra Pradesh"
           className="w-full h-full object-cover object-center"
           loading="eager"
           decoding="async"
+          fetchPriority="high"
         />
       </div>
 
@@ -68,7 +69,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
       <div className="relative z-10 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16 sm:pb-20 lg:py-28">
         <motion.div
           className="max-w-3xl"
-          initial={{ opacity: 0, y: 26 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
@@ -80,11 +81,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
             className="font-serif-editorial font-semibold text-[#FAF8F4] leading-[1.06] tracking-[-0.015em]"
             style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
           >
-            Where Great Landscapes Begin.
+            Where Great Gardens, Plants &amp; Landscapes Begin.
           </h1>
 
           <p className="mt-5 text-base sm:text-lg lg:text-xl text-[#FAF8F4]/90 font-normal leading-relaxed max-w-2xl">
-            India&rsquo;s Trusted Wholesale &amp; Retail Plant Nursery from Kadiyam, Andhra Pradesh. Supplying healthy, naturally grown plants across India for over 25 years.
+            Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) — Trusted Wholesale &amp; Retail Plant Nursery supplying healthy garden plants, fruit grafts, palms &amp; avenue trees to Visakhapatnam (Vizag), Srikakulam, Andhra Pradesh &amp; all of India for over 25 years.
           </p>
 
           {/* Primary & Secondary CTAs */}

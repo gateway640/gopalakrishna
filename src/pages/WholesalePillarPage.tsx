@@ -3,28 +3,16 @@ import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { PLANT_CATEGORIES, BUYER_INDUSTRIES, PAN_INDIA_STATES, NURSERY_CONTACT } from '../data/nurseryData';
 import { SafeImage } from '../components/common/SafeImage';
+import { SITE_URL } from '../seo/seoConfig';
 import { ShoppingBag, MessageCircle, Truck, ShieldCheck, CheckCircle2, ArrowRight, MapPin, PackageCheck, Layers } from 'lucide-react';
 import { Link } from '../context/RouterContext';
 
 export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQuoteModal }) => {
   const schema = {
-    '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Wholesale Plants Supply India',
     serviceType: 'Commercial Plant Nursery & Wholesale Supply',
-    provider: {
-      '@type': 'GardenStore',
-      name: 'Sri Gopala Krishna Nursery (Kadiyam Plants Nursery)',
-      telephone: '+918688645451',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '257/7, Veeravaram Road',
-        addressLocality: 'Kadiyam',
-        addressRegion: 'Andhra Pradesh',
-        postalCode: '533126',
-        addressCountry: 'IN',
-      },
-    },
+    provider: { '@id': `${SITE_URL}/#organization` },
     areaServed: {
       '@type': 'Country',
       name: 'India',
@@ -37,8 +25,10 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
     <div className="bg-[#FAF8F5]">
       <SeoHead
         title="Wholesale Plants in India | Sri Gopala Krishna Nursery Kadiyam"
-        description="Source wholesale plants in India direct from Kadiyam, Andhra Pradesh. 500+ varieties of avenue trees, palms, fruit grafts & landscape shrubs with pan-India road delivery."
+        description="Source wholesale plants in India direct from Sri Gopala Krishna Nursery in Kadiyam, AP. 500+ varieties of avenue trees, palms, fruit grafts & landscape shrubs delivered to Visakhapatnam (Vizag), Srikakulam, Hyderabad & pan-India."
+        keywords="Wholesale Plants in India, Wholesale Nursery India, Kadiyam Wholesale Plants, Bulk Landscaping Plants India, Sri Gopala Krishna Nursery"
         canonicalPath="/wholesale-plants-india/"
+        breadcrumbs={[{ label: 'Wholesale Plants India' }]}
         jsonLd={schema}
       />
 
