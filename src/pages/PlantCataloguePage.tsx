@@ -18,7 +18,10 @@ import {
   Flower2,
   Trees,
   Leaf,
-  Palmtree
+  Palmtree,
+  Sun,
+  Droplets,
+  Ruler
 } from 'lucide-react';
 import { Link, useRouter } from '../context/RouterContext';
 
@@ -302,6 +305,84 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
             </div>
           )}
 
+        </div>
+      </section>
+
+      {/* Signature Botanical Specimens & Care Specifications */}
+      <section className="py-14 bg-[#F7F5EE] border-b border-[#E5E9E2]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#1E4E3B]">
+                HOME GARDEN &amp; COMMERCIAL SPECIFICATIONS
+              </span>
+              <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15] mt-1">
+                Signature Varieties &amp; Botanical Care Guide
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2 text-xs">
+              <Link
+                href="/wholesale-plants-india/andhra-pradesh/visakhapatnam/"
+                className="px-3 py-1.5 rounded-lg bg-white border border-[#E5E9E2] font-semibold text-[#081B15] hover:border-[#081B15]"
+              >
+                Visakhapatnam (Vizag) Supply →
+              </Link>
+              <Link
+                href="/wholesale-plants-india/andhra-pradesh/srikakulam/"
+                className="px-3 py-1.5 rounded-lg bg-white border border-[#E5E9E2] font-semibold text-[#081B15] hover:border-[#081B15]"
+              >
+                Srikakulam Supply →
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {FEATURED_PLANTS.map((plant) => (
+              <div
+                key={plant.id}
+                className="bg-white rounded-2xl border border-[#E5E9E2] p-6 flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <div className="text-[11px] font-mono italic text-[#1E4E3B]">
+                    {plant.botanicalName}
+                  </div>
+                  <h3 className="font-serif-editorial text-xl font-bold text-[#081B15] mt-1">
+                    {plant.name}
+                  </h3>
+                  <p className="mt-2 text-xs text-[#536259] leading-relaxed">
+                    {plant.description}
+                  </p>
+                  <div className="mt-4 grid grid-cols-3 gap-2 p-2.5 bg-[#FAF8F5] rounded-lg border border-[#E5E9E2] text-[11px] text-center">
+                    <div>
+                      <Sun className="w-3.5 h-3.5 text-amber-600 mx-auto mb-0.5" />
+                      <span className="font-semibold text-[#081B15] block">{plant.sunlight}</span>
+                    </div>
+                    <div className="border-x border-[#E5E9E2]">
+                      <Droplets className="w-3.5 h-3.5 text-blue-600 mx-auto mb-0.5" />
+                      <span className="font-semibold text-[#081B15] block">{plant.waterNeed}</span>
+                    </div>
+                    <div>
+                      <Ruler className="w-3.5 h-3.5 text-[#1E4E3B] mx-auto mb-0.5" />
+                      <span className="font-semibold text-[#081B15] block">{plant.matureHeight}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-[#E5E9E2] flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-[#536259] truncate">
+                    {plant.containerSizes.join(' · ')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenQuoteModal(plant.name)}
+                    className="text-xs font-semibold text-[#B86B45] hover:underline shrink-0 cursor-pointer"
+                  >
+                    Get Quote →
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

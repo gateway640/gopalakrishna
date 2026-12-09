@@ -439,8 +439,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'South-Central Hub',
     slug: 'hyderabad',
     path: '/wholesale-plants-india/telangana/hyderabad/',
-    title: 'Wholesale Plants in Hyderabad | Kadiyam Plant Nursery Direct Supply',
-    metaDesc: 'Order wholesale nursery plants direct from Kadiyam to Hyderabad. Sturdy avenue trees, palms, fruit grafts, and landscape plants with fast 1-day road transit.',
+    title: 'Plant Nursery Supply in Hyderabad | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Order garden & wholesale nursery plants direct from Kadiyam to Hyderabad. Sturdy avenue trees, palms, fruit grafts, and landscape plants with fast 1-day road transit.',
+    keywords: 'nursery in hyderabad, wholesale plants hyderabad, kadiyam plant nursery hyderabad, garden plants hyderabad, avenue trees hyderabad, Sri Gopala Krishna Nursery Hyderabad',
+    coordinates: { lat: 17.385, lng: 78.4867 },
     heroH1: 'Wholesale Plants in Hyderabad — Direct from Kadiyam Nursery',
     heroSub: 'Supplying landscape contractors, villa developers, farmhouse owners, and retail nurseries across Hyderabad, Gachibowli, Kokapet, Shamshabad, and Medchal directly from our Kadiyam acres.',
     localClimateAdvice: 'Hyderabad experiences hot, dry summers and moderate monsoons with semi-arid Deccan plateau soils. Deep-rooting avenue trees (Tabebuia, Peltophorum, Mahogany) and hardy flowering shrubs (Bougainvillea, Tecoma) thrive exceptionally well once established.',
@@ -762,8 +764,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Krishna Delta Corridor',
     slug: 'vijayawada',
     path: '/wholesale-plants-india/andhra-pradesh/vijayawada/',
-    title: 'Wholesale Plants in Vijayawada | Kadiyam Nursery Direct Supply',
-    metaDesc: 'Wholesale nursery plants delivered to Vijayawada & Amaravati region. Fast same-day supply of avenue trees, fruit grafts, and landscape plants from Kadiyam.',
+    title: 'Plant Nursery Supply in Vijayawada | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Garden & wholesale nursery plants delivered to Vijayawada & Amaravati region. Fast same-day supply of avenue trees, fruit grafts, and landscape plants from Kadiyam.',
+    keywords: 'nursery in vijayawada, wholesale plants vijayawada, garden plants amaravati, Sri Gopala Krishna Nursery Vijayawada',
+    coordinates: { lat: 16.5062, lng: 80.648 },
     heroH1: 'Wholesale Plants in Vijayawada & Amaravati Capital Region',
     heroSub: 'Direct nursery plant supply for infrastructure projects, commercial developments, and private estates across Vijayawada, Guntur, and Mangalagiri.',
     localClimateAdvice: 'Vijayawada shares the fertile tropical Krishna-Godavari climate zone with high summer temperatures. Plants propagated in Kadiyam experience almost zero acclimatization shock in Vijayawada.',
@@ -795,8 +799,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Coromandel Coastal Hub',
     slug: 'chennai',
     path: '/wholesale-plants-india/tamil-nadu/chennai/',
-    title: 'Wholesale Plants in Chennai | Kadiyam Nursery Direct Bulk Supply',
-    metaDesc: 'Source wholesale plants direct from Kadiyam to Chennai. Sturdy avenue trees, palms, bougainvilleas, and landscape shrubs with 24-hour truck dispatch.',
+    title: 'Plant Nursery Supply in Chennai | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Source garden & wholesale plants direct from Kadiyam to Chennai. Sturdy avenue trees, palms, bougainvilleas, and landscape shrubs with 24-hour truck dispatch.',
+    keywords: 'wholesale plants chennai, plant nursery chennai ECR OMR, kadiyam nursery chennai, avenue trees chennai',
+    coordinates: { lat: 13.0827, lng: 80.2707 },
     heroH1: 'Wholesale Plants in Chennai — Sourced Direct from Kadiyam',
     heroSub: 'Supplying landscape architects, IT parks on OMR, luxury beachfront villas along ECR, and builders across Chennai directly from Kadiyam nursery fields.',
     localClimateAdvice: 'Chennai features a warm, humid coastal climate with intense summer sunshine and heavy northeast monsoon rains. Heat-tolerant flowering shrubs (Bougainvillea, Plumeria) and sturdy palms perform best.',
@@ -828,8 +834,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Deccan Garden City Hub',
     slug: 'bengaluru',
     path: '/wholesale-plants-india/karnataka/bengaluru/',
-    title: 'Wholesale Plants in Bengaluru | Direct Kadiyam Nursery Supply',
-    metaDesc: 'Direct wholesale plant supply from Kadiyam to Bengaluru. Exotic palms, indoor foliage, flowering avenue trees, and bio-wall plants at grower prices.',
+    title: 'Plant Nursery Supply in Bengaluru | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Direct garden & wholesale plant supply from Kadiyam to Bengaluru. Exotic palms, indoor foliage, flowering avenue trees, and bio-wall plants at grower prices.',
+    keywords: 'wholesale plants bengaluru, plant nursery bangalore, indoor plants bengaluru, kadiyam nursery bangalore',
+    coordinates: { lat: 12.9716, lng: 77.5946 },
     heroH1: 'Wholesale Plants in Bengaluru — Direct from Kadiyam Nursery',
     heroSub: 'Trusted plant supplier for landscape contractors, tech campuses, villa communities, and garden retail stores across Bengaluru, Whitefield, Electronic City, and Sarjapur.',
     localClimateAdvice: 'Bengaluru has a pleasant tropical savanna climate at 900m altitude with well-drained red loam soil. A wide spectrum of tropical foliage, flowering trees, and delicate indoor plants flourish year-round.',
@@ -861,8 +869,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Western Ghats Foothills',
     slug: 'pune',
     path: '/wholesale-plants-india/maharashtra/pune/',
-    title: 'Wholesale Plants in Pune | Kadiyam Nursery Wholesale Supply',
-    metaDesc: 'Wholesale plant supply from Kadiyam to Pune & Hinjewadi. Hardy avenue trees, resort palms, bamboo screening, and landscape shrubs delivered by truck.',
+    title: 'Plant Nursery Supply in Pune | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Garden & wholesale plant supply from Kadiyam to Pune & Hinjewadi. Hardy avenue trees, resort palms, bamboo screening, and landscape shrubs delivered by truck.',
+    keywords: 'wholesale plants pune, plant nursery pune, landscaping plants hinjewadi, kadiyam nursery pune',
+    coordinates: { lat: 18.5204, lng: 73.8567 },
     heroH1: 'Wholesale Plants in Pune — Direct from Kadiyam Nursery',
     heroSub: 'Supplying township developers, landscape architects, agro-farmhouse owners, and retail nurseries across Pune, Hinjewadi, Kharadi, and Talegaon.',
     localClimateAdvice: 'Pune features a moderate tropical wet-and-dry climate with distinct rainy and hot seasons. Sturdy root-balled trees and sun-hardened shrubs handle the seasonal transition effortlessly.',
@@ -894,8 +904,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Western Commercial Capital',
     slug: 'mumbai',
     path: '/wholesale-plants-india/maharashtra/mumbai/',
-    title: 'Wholesale Plants in Mumbai | Direct Kadiyam Bulk Supply',
-    metaDesc: 'Source wholesale plants direct from Kadiyam to Mumbai & Thane. Mature palms, indoor office plants, vertical garden foliage, and landscape shrubs.',
+    title: 'Plant Nursery Supply in Mumbai | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Source garden & wholesale plants direct from Kadiyam to Mumbai & Thane. Mature palms, indoor office plants, vertical garden foliage, and landscape shrubs.',
+    keywords: 'wholesale plants mumbai, plant nursery mumbai alibaug, resort palms mumbai, kadiyam nursery mumbai',
+    coordinates: { lat: 19.076, lng: 72.8777 },
     heroH1: 'Wholesale Plants in Mumbai — Sourced Direct from Kadiyam',
     heroSub: 'Supplying developers, luxury residential towers, corporate parks, and farmhouses across Mumbai, Thane, Navi Mumbai, and Alibaug directly from Kadiyam.',
     localClimateAdvice: 'Mumbai has a hot, humid coastal climate with heavy monsoon downpours. Species must tolerate intense rainfall without root rot and endure coastal sea humidity.',
@@ -927,8 +939,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Northern Capital Region',
     slug: 'delhi-ncr',
     path: '/wholesale-plants-india/delhi-ncr/',
-    title: 'Wholesale Plants in Delhi NCR | Bulk Supply from Kadiyam Nursery',
-    metaDesc: 'Wholesale plants supplied from Kadiyam to Delhi NCR, Gurugram, and Noida. Hardy avenue trees, palms, bougainvilleas, and farmhouse fruit grafts.',
+    title: 'Plant Nursery Supply in Delhi NCR | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Garden & wholesale plants supplied from Kadiyam to Delhi NCR, Gurugram, and Noida. Hardy avenue trees, palms, bougainvilleas, and farmhouse fruit grafts.',
+    keywords: 'wholesale plants delhi ncr, plant nursery gurugram noida, kadiyam nursery delhi, avenue trees delhi',
+    coordinates: { lat: 28.6139, lng: 77.209 },
     heroH1: 'Wholesale Plants in Delhi NCR — Direct from Kadiyam Nursery',
     heroSub: 'Serving developers, farmhouse estates, corporate campuses, and retail garden centers across Delhi, Gurugram, Noida, and Greater Noida.',
     localClimateAdvice: 'Delhi NCR has an extreme climate with scorching summers and cold winters. Plants must possess high physiological resilience, deep root architecture, and cold-hardiness once mature.',
@@ -960,8 +974,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Eastern Coastal Corridor',
     slug: 'bhubaneswar',
     path: '/wholesale-plants-india/odisha/bhubaneswar/',
-    title: 'Wholesale Plants in Bhubaneswar | Kadiyam Nursery Direct Supply',
-    metaDesc: 'Wholesale plant nursery supplying Bhubaneswar & Cuttack directly from Kadiyam. Avenue trees, palms, fruit grafts, and landscape plants via direct NH-16.',
+    title: 'Plant Nursery Supply in Bhubaneswar | Sri Gopala Krishna Nursery',
+    metaDesc: 'Garden & wholesale plant nursery supplying Bhubaneswar & Cuttack directly from Kadiyam. Avenue trees, palms, fruit grafts, and landscape plants via direct NH-16.',
+    keywords: 'nursery in bhubaneswar, wholesale plants bhubaneswar cuttack puri, kadiyam nursery odisha',
+    coordinates: { lat: 20.2961, lng: 85.8245 },
     heroH1: 'Wholesale Plants in Bhubaneswar — Direct from Kadiyam Nursery',
     heroSub: 'Supplying smart city projects, educational institutions, government campuses, and builders across Bhubaneswar, Cuttack, and Puri.',
     localClimateAdvice: 'Bhubaneswar shares an eastern coastal deltaic climate very similar to Kadiyam, meaning zero transplant shock and immediate growth response in local red and alluvial soils.',
@@ -993,8 +1009,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Eastern Gangetic Hub',
     slug: 'kolkata',
     path: '/wholesale-plants-india/west-bengal/kolkata/',
-    title: 'Wholesale Plants in Kolkata | Kadiyam Plant Nursery Direct Supply',
-    metaDesc: 'Bulk wholesale plant supply from Kadiyam to Kolkata & New Town. Tropical palms, flowering shrubs, avenue trees, and fruit plants with reliable road transport.',
+    title: 'Plant Nursery Supply in Kolkata | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Bulk garden & wholesale plant supply from Kadiyam to Kolkata & New Town. Tropical palms, flowering shrubs, avenue trees, and fruit plants with reliable road transport.',
+    keywords: 'wholesale plants kolkata, plant nursery new town kolkata, kadiyam nursery west bengal',
+    coordinates: { lat: 22.5726, lng: 88.3639 },
     heroH1: 'Wholesale Plants in Kolkata — Direct from Kadiyam Nursery',
     heroSub: 'Serving township developers in New Town Rajarhat, IT parks in Salt Lake Sector V, resorts, and commercial nurseries across Greater Kolkata.',
     localClimateAdvice: 'Kolkata has a humid subtropical monsoon climate with alluvial Gangetic delta silt. Plants from Kadiyam’s Godavari delta feel right at home with vigorous root establishment.',
@@ -1026,8 +1044,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Krishna-Godavari Agro Belt',
     slug: 'guntur',
     path: '/wholesale-plants-india/andhra-pradesh/guntur/',
-    title: 'Wholesale Plants in Guntur | Kadiyam Nursery Direct Farm Supply',
-    metaDesc: 'Direct wholesale plant supply from Kadiyam to Guntur and Amaravati capital region. Fast same-day truck delivery of avenue trees, fruit grafts, and landscape shrubs.',
+    title: 'Plant Nursery Supply in Guntur | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Direct garden & wholesale plant supply from Kadiyam to Guntur and Amaravati capital region. Fast same-day truck delivery of avenue trees, fruit grafts, and landscape shrubs.',
+    keywords: 'nursery in guntur, wholesale plants guntur amaravati, garden plants guntur, kadiyam nursery guntur',
+    coordinates: { lat: 16.3067, lng: 80.4365 },
     heroH1: 'Wholesale Plants in Guntur & Amaravati Capital Region',
     heroSub: 'Supplying educational campuses, commercial township developers, and agricultural estates across Guntur, Mangalagiri, and Tenali.',
     localClimateAdvice: 'Guntur features hot tropical summer conditions with rich black cotton and alluvial soils. Hardy deep-rooted avenue trees and acclimatized commercial fruit grafts adapt with virtually zero mortality.',
@@ -1059,8 +1079,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Godavari Cultural & Commercial Center',
     slug: 'rajahmundry',
     path: '/wholesale-plants-india/andhra-pradesh/rajahmundry/',
-    title: 'Wholesale Plants in Rajahmundry | Direct Kadiyam Nursery Desk',
-    metaDesc: 'Wholesale nursery plants in Rajahmundry. Direct local farm-gate supply of avenue trees, fruit grafts, ornamental palms, and landscape plants from neighboring Kadiyam.',
+    title: 'Plant Nursery in Rajahmundry & Kadiyam | Sri Gopala Krishna Nursery',
+    metaDesc: 'Garden & wholesale nursery plants in Rajahmundry. Direct local farm-gate supply of avenue trees, fruit grafts, ornamental palms, and landscape plants from neighboring Kadiyam.',
+    keywords: 'nursery in rajahmundry, kadiyam nursery rajahmundry, plant nursery east godavari, Sri Gopala Krishna Nursery Rajahmundry',
+    coordinates: { lat: 17.0005, lng: 81.804 },
     heroH1: 'Wholesale Plants in Rajahmundry — Direct from Kadiyam Fields',
     heroSub: 'Serving commercial developers, riverside resorts, institutions, and home landscape projects across Rajahmundry, Dowleswaram, and Diwancheruvu.',
     localClimateAdvice: 'Rajahmundry shares the exact climate, Godavari alluvial silt, and water profile of our Kadiyam nursery acres, providing 100% immediate transplant adaptation.',
@@ -1092,8 +1114,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Kongu Industrial Hub',
     slug: 'coimbatore',
     path: '/wholesale-plants-india/tamil-nadu/coimbatore/',
-    title: 'Wholesale Plants in Coimbatore | Kadiyam Nursery Wholesale Supply',
-    metaDesc: 'Bulk wholesale plant supply from Kadiyam to Coimbatore. Avenue trees, textile SEZ green belts, villa landscaping palms, and flowering shrubs with reliable truck delivery.',
+    title: 'Plant Nursery Supply in Coimbatore | Sri Gopala Krishna Nursery',
+    metaDesc: 'Bulk garden & wholesale plant supply from Kadiyam to Coimbatore. Avenue trees, textile SEZ green belts, villa landscaping palms, and flowering shrubs with reliable truck delivery.',
+    keywords: 'wholesale plants coimbatore, plant nursery coimbatore, kadiyam nursery tamil nadu',
+    coordinates: { lat: 11.0168, lng: 76.9558 },
     heroH1: 'Wholesale Plants in Coimbatore — Sourced from Kadiyam',
     heroSub: 'Supplying textile and industrial SEZ parks, residential gated villas, and institutional campuses across Coimbatore, Pollachi, and Tirupur.',
     localClimateAdvice: 'Coimbatore benefits from a pleasant semi-arid climate influenced by the Palghat Gap. Hardy flowering shrubs, tropical shade trees, and specimen palms perform exceptionally well in red loam soils.',
@@ -1125,8 +1149,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Heritage Garden Corridor',
     slug: 'mysuru',
     path: '/wholesale-plants-india/karnataka/mysuru/',
-    title: 'Wholesale Plants in Mysuru | Direct Kadiyam Plant Nursery Supply',
-    metaDesc: 'Wholesale nursery plants delivered to Mysuru and Chamundi foothills. Heritage boulevard trees, ornamental foliage, and resort palms from Kadiyam grower acres.',
+    title: 'Plant Nursery Supply in Mysuru | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Garden & wholesale nursery plants delivered to Mysuru and Chamundi foothills. Heritage boulevard trees, ornamental foliage, and resort palms from Kadiyam grower acres.',
+    keywords: 'wholesale plants mysuru, plant nursery mysore, kadiyam nursery mysuru',
+    coordinates: { lat: 12.2958, lng: 76.6394 },
     heroH1: 'Wholesale Plants in Mysuru — Direct from Kadiyam Nursery',
     heroSub: 'Supplying heritage resort properties, cultural institutions, and residential townships across Mysuru, Nanjangud, and Hunsur.',
     localClimateAdvice: 'Mysuru has a moderate tropical savanna climate at 770m altitude with well-aerated red loamy soils, ideal for flowering trees, ornamental foliage, and fruit orchards.',
@@ -1158,8 +1184,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Malabar Coastal Hub',
     slug: 'kochi',
     path: '/wholesale-plants-india/kerala/kochi/',
-    title: 'Wholesale Plants in Kochi | Kadiyam Plant Nursery Direct Supply',
-    metaDesc: 'Direct wholesale plant supply from Kadiyam to Kochi & Ernakulam. Tropical resort palms, exotic flowering shrubs, bamboo, and indoor foliage delivered by truck.',
+    title: 'Plant Nursery Supply in Kochi | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Direct garden & wholesale plant supply from Kadiyam to Kochi & Ernakulam. Tropical resort palms, exotic flowering shrubs, bamboo, and indoor foliage delivered by truck.',
+    keywords: 'wholesale plants kochi, plant nursery ernakulam kerala, resort palms kochi, kadiyam nursery kerala',
+    coordinates: { lat: 9.9312, lng: 76.2673 },
     heroH1: 'Wholesale Plants in Kochi — Sourced Direct from Kadiyam',
     heroSub: 'Supplying backwater resorts, waterfront luxury apartments, and commercial complexes across Kochi, Ernakulam, Kakkanad InfoPark, and Aluva.',
     localClimateAdvice: 'Kochi features a tropical monsoon coastal climate with heavy seasonal rains and high humidity. Coastal-hardened palms, heliconias, bamboos, and tropical foliage thrive year-round.',
@@ -1191,8 +1219,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Sabarmati Commercial Corridor',
     slug: 'ahmedabad',
     path: '/wholesale-plants-india/gujarat/ahmedabad/',
-    title: 'Wholesale Plants in Ahmedabad | Kadiyam Nursery Wholesale Supply',
-    metaDesc: 'Wholesale plants supplied from Kadiyam to Ahmedabad & Gandhinagar. Heat-resistant avenue trees, bougainvillea, palms, and farmhouse fruit grafts with dedicated road freight.',
+    title: 'Plant Nursery Supply in Ahmedabad | Sri Gopala Krishna Nursery',
+    metaDesc: 'Garden & wholesale plants supplied from Kadiyam to Ahmedabad & Gandhinagar. Heat-resistant avenue trees, bougainvillea, palms, and farmhouse fruit grafts with dedicated road freight.',
+    keywords: 'wholesale plants ahmedabad, plant nursery gandhinagar gujarat, kadiyam nursery ahmedabad',
+    coordinates: { lat: 23.0225, lng: 72.5714 },
     heroH1: 'Wholesale Plants in Ahmedabad — Direct from Kadiyam Nursery',
     heroSub: 'Serving GIFT City developers, commercial infrastructure projects, farmhouses, and retail nurseries across Ahmedabad, Gandhinagar, and Sanand.',
     localClimateAdvice: 'Ahmedabad has a hot semi-arid climate with extreme summer temperatures. Deep-rooting avenue trees, drought-tolerant bougainvilleas, and sun-hardened palms perform best.',
@@ -1945,8 +1975,30 @@ export const BLOG_POSTS: BlogPost[] = [
           'Premature plant delivery causes dehydration while plants sit on dusty construction sites. Stagger your delivery schedule: Avenue trees first, perimeter hedges second, and delicate groundcovers/lawn turf last.',
         ],
       },
+      {
+        heading: '4. Setting Up On-Site Holding Zones & Hydration',
+        body: [
+          'Establish a temporary shaded holding yard near an active water line before your first truck arrives from Kadiyam. Stand polybag shrubs upright in neat nursery beds, water root balls deeply every evening, and provide temporary 50% green shade net overhead if outdoor temperatures exceed 38°C.',
+        ],
+      },
+      {
+        heading: '5. Managing Handover and Survival Guarantees',
+        body: [
+          'Document incoming root-ball health and stem integrity during unloading, mulch planting basins with organic leaf compost to reduce moisture evaporation, and follow deep-soak irrigation schedules for the first 30 days. Our Kadiyam horticulturists advise site supervisors directly on WhatsApp throughout handover.',
+        ],
+      },
     ],
     image: NURSERY_IMAGES.resortLandscape,
+    faqs: [
+      {
+        q: 'How early should landscape contractors book plants for multi-phase townships?',
+        a: 'Share your Bill of Quantities (BOQ) 45 to 60 days ahead of site readiness so Sri Gopala Krishna Nursery can tag uniform specimen batches and coordinate phased truck dispatches.',
+      },
+      {
+        q: 'Do you supply GST tax invoices and e-way bills for corporate developers?',
+        a: 'Yes. Every commercial shipment carries official GST invoices, botanical packing lists, and active interstate e-way bills.',
+      },
+    ],
   },
   {
     id: 'how-to-choose-wholesale-plant-nursery',
@@ -1974,11 +2026,45 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: '1. Farm-Gate Grower vs Plant Reseller Broker',
         body: [
-          'Many online plant directories are brokers who mark up prices without possessing physical nursery acreage. A real grower like Kadiyam Plants Nursery manages proprietary mother blocks, root fields, and staging infrastructure in Kadiyam, Andhra Pradesh.',
+          'Many online plant directories are brokers who mark up prices without possessing physical nursery acreage. A real grower like Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) manages proprietary mother blocks, root fields, and staging infrastructure in Kadiyam, Andhra Pradesh.',
+        ],
+      },
+      {
+        heading: '2. Propagation Quality & Mother-Tree Documentation',
+        body: [
+          'True-to-type fruiting and uniform floral coloration require verified mother blocks. Always ask whether fruit saplings are wedge-grafted or air-layered from productive parent trees, and request live row photographs or video walkthroughs of the standing batch.',
+        ],
+      },
+      {
+        heading: '3. Acclimatization Infrastructure (Polyhouse & Shade Nets)',
+        body: [
+          'Outdoor avenue trees and flowering shrubs must be hardened under full sun so leaves develop thick protective cuticles, whereas indoor foliage (Aglaonema, Fiddle Leaf Fig, Peace Lily) must be conditioned in 75% shade-net polyhouses to prevent indoor leaf drop.',
+        ],
+      },
+      {
+        heading: '4. Packaging Standards for Highway Transit',
+        body: [
+          'Verify that your nursery uses moisture-retaining polymer root gels, breathable jute burlap wrapping, multi-tier bamboo cross-decking, and UV-stabilized agro shade nets over trucks—never airtight closed metal boxes.',
+        ],
+      },
+      {
+        heading: '5. Transparent Logistics & Tax Compliance',
+        body: [
+          'A dependable B2B wholesale nursery quotes clear ex-nursery pricing alongside estimated truck freight for 14-ft, 17-ft, 20-ft, or 32-ft vehicles, complete with GST billing and interstate e-way bills.',
         ],
       },
     ],
     image: NURSERY_IMAGES.legacyVertical,
+    faqs: [
+      {
+        q: 'How can buyers verify nursery stock before transferring advance payment?',
+        a: 'Request a live WhatsApp video call walkthrough (+91 9866594908) showing your tagged plants alongside a measuring staff, or visit our Veeravaram Road farm in Kadiyam in person.',
+      },
+      {
+        q: 'What is the typical price savings when buying direct from Kadiyam growers?',
+        a: 'Buying directly from Kadiyam eliminates intermediary trader margins, typically saving commercial buyers 25% to 40% on landed plant costs.',
+      },
+    ],
   },
   {
     id: 'wholesale-fruit-plants-commercial-orchards-india',
@@ -2008,8 +2094,36 @@ export const BLOG_POSTS: BlogPost[] = [
           'Commercial fruit farms cannot risk the genetic variability of seed-grown trees. Wedge grafting and air-layering from verified mother trees guarantee early commercial yields, uniform fruit size, and high disease tolerance.',
         ],
       },
+      {
+        heading: '2. High-Yield Commercial Mango Cultivars (Banganapalli, Himayat)',
+        body: [
+          'Andhra Pradesh is home to India’s most prized mango cultivars. Certified GI-tagged Banganapalli and Himayat (Imam Pasand) grafts propagated on vigorous rootstocks deliver reliable fruiting from year three and command top market value across Telangana, Coastal Andhra (including Visakhapatnam and Srikakulam), Karnataka, and Maharashtra.',
+        ],
+      },
+      {
+        heading: '3. Taiwan Pink Guava, Water Apple & Hybrid Coconut Grafts',
+        body: [
+          'High-density Taiwan Pink Guava grafts produce crisp, sweet fruit within 12–18 months, while Deccan Tall × Dwarf Hybrid Coconut saplings deliver early nut yields and wind resilience in coastal belts like Kakinada, Vizag, Srikakulam, and Kerala. Kiran Water Apple, Sapota, and Kagzi Lime further diversify orchard cash flow.',
+        ],
+      },
+      {
+        heading: '4. Planting Pit Preparation, Spacing & Micro-Irrigation',
+        body: [
+          'Dig 3×3×3 ft pits 15 days before planting to allow solar sterilization, refill with topsoil blended with 15–20 kg decomposed farmyard manure and neem cake, stake grafts firmly at the union, and commission drip emitters before summer.',
+        ],
+      },
     ],
     image: NURSERY_IMAGES.fruitGrafts,
+    faqs: [
+      {
+        q: 'How soon do grafted fruit plants from Kadiyam start bearing fruit?',
+        a: 'Dwarf and grafted guava, lemon, and water apple typically fruit within 12–24 months, while grafted Banganapalli and Himayat mango start commercial bearing in 24–36 months.',
+      },
+      {
+        q: 'Do you supply bulk orchard saplings to Vizag, Srikakulam, and Telangana farms?',
+        a: 'Yes. We supply verified orchard lots across Visakhapatnam, Srikakulam, Vizianagaram, East Godavari, Hyderabad, and pan-India with direct farm delivery.',
+      },
+    ],
   },
   {
     id: 'wholesale-avenue-trees-roads-resorts',
@@ -2038,8 +2152,30 @@ export const BLOG_POSTS: BlogPost[] = [
           'Surface-rooting trees can crack pavements, lift curb stones, and damage stormwater drains. We cultivate avenue species with deep downward taproot profiles that anchor deeply into subsoil layers.',
         ],
       },
+      {
+        heading: '2. Year-Round Floral Canopies: Tabebuia, Gulmohar, Peltophorum',
+        body: [
+          'Coordinating avenue flowering timelines turns townships and resort boulevards into landmark destinations: Tabebuia Rosea and Tabebuia Argentea bring pink and golden spring canopies, Peltophorum and Cassia Fistula deliver bright summer yellow blooms, and Lagerstroemia Speciosa provides lush monsoon color.',
+        ],
+      },
+      {
+        heading: '3. Staking, Root Pruning & Highway Delivery Specifications',
+        body: [
+          'Our avenue saplings are bamboo-staked in Kadiyam with central-leader pruning up to 8–10 feet clear trunk height, ensuring effortless pedestrian and vehicle clearance along driveways and public roads.',
+        ],
+      },
     ],
     image: NURSERY_IMAGES.avenueTrees,
+    faqs: [
+      {
+        q: 'Which avenue trees resist coastal winds in Visakhapatnam and Srikakulam?',
+        a: 'Conocarpus Erectus, Casuarina Equisetifolia, Pongamia Pinnata, Thespesia Populnea, and well-staked Tabebuia Rosea handle coastal sea breezes and heavy rains reliably.',
+      },
+      {
+        q: 'What heights are available for wholesale avenue trees?',
+        a: 'We supply avenue saplings from 6–8 ft polybag stock up to 12–18 ft field root-balled trees with uniform trunk calipers.',
+      },
+    ],
   },
   {
     id: 'wholesale-flowering-plants-selection-guide',
@@ -2069,8 +2205,36 @@ export const BLOG_POSTS: BlogPost[] = [
           'Commercial landscapes require predictable floral color throughout the year. Species like dwarf Bougainvillea, Tecoma gaudi chaudi, and Ixora Singapore bloom across 10 to 12 months in tropical Indian zones.',
         ],
       },
+      {
+        heading: '2. Resilient Heat-Hardy Species: Bougainvillea, Tecoma, Ixora',
+        body: [
+          'Sun-hardened flowering shrubs grown outdoors in Kadiyam tolerate 44°C summer heat along highway medians, compound boundaries, and sunny home gardens without wilting once established.',
+        ],
+      },
+      {
+        heading: '3. Fragrant Night Bloomers for Hospitality Pathways',
+        body: [
+          'Hospitality resorts and villa walkways benefit enormously from evening scent layering using Arabian Mogra Jasmine, Parijatam (Night-Flowering Jasmine), Raat Rani, and fragrant Plumeria Alba.',
+        ],
+      },
+      {
+        heading: '4. Packing and Staging 500 to 10,000 Potted Shrubs in Trucks',
+        body: [
+          'Flowering shrubs are packed upright in multi-tier ventilated wooden decks or rigid nursery crates so flower buds and soft stems never crush under weight during 1-to-4-day transit.',
+        ],
+      },
     ],
     image: NURSERY_IMAGES.floweringBougainvillea,
+    faqs: [
+      {
+        q: 'Which flowering plants need the least water in sunny Indian gardens?',
+        a: 'Multi-color Bougainvillea, Tecoma, Nerium Oleander, Plumeria, and desert Adenium thrive in intense sunlight with minimal irrigation.',
+      },
+      {
+        q: 'Can home gardeners and builders order mixed flowering colors in one lot?',
+        a: 'Yes! We supply coordinated mixed palettes across crimson, magenta, golden, white, and peach flowering hybrids.',
+      },
+    ],
   },
   {
     id: 'how-to-plan-transportation-wholesale-nursery-plants',
@@ -2101,8 +2265,42 @@ export const BLOG_POSTS: BlogPost[] = [
           'Optimizing truck capacity directly reduces your landed per-plant procurement cost. Dedicated full truckloads (FTL) provide lowest freight ratios and direct transit without intermediate cargo transfers.',
         ],
       },
+      {
+        heading: '2. Ventilated Shade Netting vs Enclosed Hard Vans',
+        body: [
+          'Living plants generate respiratory heat and moisture. Enclosed metal containers trap heat and cook foliage within hours; always insist on open-frame trucks shrouded in 75% breathable green agricultural shade netting.',
+        ],
+      },
+      {
+        heading: '3. Root-Ball Drenching & Moisture Polymer Membranes',
+        body: [
+          'Every field-dug root ball at Sri Gopala Krishna Nursery is deeply soaked 12 hours prior to dispatch, treated with moisture-retention polymers, and wrapped tightly in woven burlap so root zones remain moist across 96-hour highway journeys.',
+        ],
+      },
+      {
+        heading: '4. E-Way Bills, Interstate Bilty & Tax Invoices',
+        body: [
+          'Every truck dispatched from our Veeravaram Road bay in Kadiyam travels with an itemized GST invoice, nursery delivery challan, transport bilty, and active interstate e-way bill to clear highway checkposts smoothly.',
+        ],
+      },
+      {
+        heading: '5. Site Offloading Protocol & Plant Recovery',
+        body: [
+          'Always lift plants by their polybag or burlap base—never pull by the main stem. Stage unloaded stock in partial shade for 24–48 hours with gentle evening watering before transplanting into prepared soil pits.',
+        ],
+      },
     ],
     image: NURSERY_IMAGES.groundCoversTurf,
+    faqs: [
+      {
+        q: 'How many shrubs or avenue trees fit in a 17-ft or 32-ft truck?',
+        a: 'A 17-ft truck carries ~1,200–1,500 medium 12" shrubs or ~3,500–5,000 small groundcover bags; a 32-ft multi-tier truck holds 3,000–6,000 potted shrubs or 250–500 specimen trees.',
+      },
+      {
+        q: 'How fast is plant transport from Kadiyam to Hyderabad, Vizag, and Srikakulam?',
+        a: 'Deliveries arrive same-day/overnight in Visakhapatnam (5–7 hrs), Srikakulam (7–9 hrs), Vijayawada (3–4 hrs), and Hyderabad (12–16 hrs).',
+      },
+    ],
   },
   {
     id: 'wholesale-ornamental-plants-hotels-resorts',
@@ -2132,8 +2330,36 @@ export const BLOG_POSTS: BlogPost[] = [
           'In hospitality, the landscape creates the primary brand impression and emotional relaxation response for guests. Grand entry drives framed with mature palms and layered tropical foliage immediately signal luxury and serenity.',
         ],
       },
+      {
+        heading: '2. Selecting Clean, Self-Cleaning Palms for Swimming Pools',
+        body: [
+          'Swimming pool decks require palms that never drop heavy fibrous fruit or sharp spines near barefoot guests. Foxtail Palm (Wodyetia bifurcata) and Royal Palm (Roystonea regia) naturally shed whole clean fronds without littering pool filters.',
+        ],
+      },
+      {
+        heading: '3. Acoustic and Visual Bamboo Buffers for Private Villas',
+        body: [
+          'Clumping Golden Bamboo (Bambusa vulgaris Vittata) and Bambusa multiplex create lush 12–18 ft living privacy walls between luxury villas and dining decks within months while staying non-invasive to nearby plumbing.',
+        ],
+      },
+      {
+        heading: '4. Indoor Foliage for Lobbies and Air-Conditioned Atriums',
+        body: [
+          'Hotel lobbies and corporate reception zones benefit from shade-net hardened Fiddle Leaf Fig, Silver Bay Aglaonema, ZZ Plant, and modular vertical living wall ferns that thrive under air conditioning and indoor lighting.',
+        ],
+      },
     ],
     image: NURSERY_IMAGES.palmsSpecimens,
+    faqs: [
+      {
+        q: 'Can mature 15–20 ft resort palms be transplanted safely without wilting?',
+        a: 'Yes! Our Kadiyam palms are root-pruned and grown with dense Godavari alluvial burlap root-balls ready for crane offloading with over 95% survival.',
+      },
+      {
+        q: 'Do you supply resorts along Visakhapatnam (Bheemili/Rushikonda) and Goa/Coorg?',
+        a: 'Yes, we regularly supply coastal resorts in Visakhapatnam and Srikakulam as well as hospitality properties across Karnataka, Kerala, Goa, and Maharashtra.',
+      },
+    ],
   },
   {
     id: 'kadiyam-plant-nursery-bulk-order-guide',
@@ -2164,12 +2390,40 @@ export const BLOG_POSTS: BlogPost[] = [
           'Located in East Godavari, Andhra Pradesh, Kadiyam benefits from fertile alluvial silt deposited by the river, abundant groundwater, and sub-tropical humidity. This biological environment produces plants with thick fibrous feeder root systems that adapt readily to regional soils across India.',
         ],
       },
+      {
+        heading: '2. Best Sourcing Seasons (Monsoon, Post-Monsoon & Spring)',
+        body: [
+          'Because Kadiyam has perennial canal water, plants grow and ship 365 days a year. Monsoon (June–September) minimizes farm irrigation costs, post-monsoon (October–February) is peak season for resort & real estate handovers, and spring (March–May) works well for drip-irrigated commercial sites.',
+        ],
+      },
+      {
+        heading: '3. What to Include in Your First Bulk Enquiry',
+        body: [
+          'Share botanical or common plant names, preferred polybag size or tree height, approximate unit quantities, and your delivery city/pin code via WhatsApp (+91 9866594908, or +91 70136 81229 for Vizag & Srikakulam) for an itemized quotation within 2–4 hours.',
+        ],
+      },
+      {
+        heading: '4. On-Site Inspection, Tagging & Loading Audits',
+        body: [
+          'Our nursery is just 14 km from Rajahmundry Railway Station and 22 km from Rajahmundry Airport. Buyers are welcome 7 days a week (7:00 AM–7:00 PM) to walk the fields, inspect root balls, and tag specimen palms and avenue trees in person.',
+        ],
+      },
+      {
+        heading: '5. Essential Post-Delivery Unloading & Rehydration',
+        body: [
+          'Unload consignments into shaded holding trenches, mist foliage lightly, water root balls deeply, and allow 24–48 hours of acclimatization before field planting.',
+        ],
+      },
     ],
     image: NURSERY_IMAGES.indoorPolyhouse,
     faqs: [
       {
         q: 'Can we place orders combining different plant categories in one truckload?',
         a: 'Yes, we frequently load consolidated truckloads carrying specimen trees, root-balled palms, shrubs, and indoor foliage in designated multi-tier zones.'
+      },
+      {
+        q: 'Do you welcome individual home garden and farmhouse buyers as well as B2B projects?',
+        a: 'Yes! Both retail/home garden buyers and commercial contractors/developers can source directly from Sri Gopala Krishna Nursery in Kadiyam.'
       }
     ],
   },

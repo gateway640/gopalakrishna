@@ -3,7 +3,7 @@ import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { BlogPost } from '../types';
 import { SafeImage } from '../components/common/SafeImage';
-import { NURSERY_CONTACT, PLANT_CATEGORIES } from '../data/nurseryData';
+import { BLOG_POSTS, CITY_LOCATIONS, NURSERY_CONTACT, PLANT_CATEGORIES } from '../data/nurseryData';
 import { SITE_URL, toAbsoluteUrl, toCanonicalUrl } from '../seo/seoConfig';
 import { BookOpen, Clock, Calendar, CheckCircle2, ShoppingBag, MessageCircle, ArrowRight, User } from 'lucide-react';
 import { Link } from '../context/RouterContext';
@@ -115,19 +115,27 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
 
             {/* Table of Contents */}
             {post.toc && post.toc.length > 0 && (
-              <div className="p-6 bg-[#F7F5EE] rounded-xl border border-[#E1E5DC] space-y-3">
+              <nav
+                aria-label="Article Table of Contents"
+                className="p-6 bg-[#F7F5EE] rounded-xl border border-[#E1E5DC] space-y-3"
+              >
                 <div className="text-xs font-bold uppercase tracking-wider text-[#081B15] flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-[#B86B45]" />
                   <span>Table of Contents</span>
                 </div>
                 <ul className="space-y-1.5 text-xs text-[#60685F]">
                   {post.toc.map((t, i) => (
-                    <li key={i} className="hover:text-[#081B15]">
-                      {t}
+                    <li key={i}>
+                      <a
+                        href={`#section-${i}`}
+                        className="hover:text-[#081B15] hover:underline transition-colors"
+                      >
+                        {t}
+                      </a>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </nav>
             )}
 
             {/* Key Takeaways Box */}
@@ -149,7 +157,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
             {/* Body Sections */}
             <div className="space-y-8 text-sm sm:text-base text-[#60685F] leading-relaxed">
               {post.sections.map((sec, idx) => (
-                <div key={idx} className="space-y-3">
+                <div key={idx} id={`section-${idx}`} className="scroll-mt-24 space-y-3">
                   <h2 className="font-serif-editorial text-2xl font-bold text-[#081B15] pt-3">
                     {sec.heading}
                   </h2>
@@ -162,7 +170,10 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
 
             {/* Contextual FAQs if present */}
             {post.faqs && post.faqs.length > 0 && (
-              <div className="mt-10 pt-8 border-t border-[#E1E5DC] space-y-4">
+              <div
+                id={`section-${post.sections.length}`}
+                className="scroll-mt-24 mt-10 pt-8 border-t border-[#E1E5DC] space-y-4"
+              >
                 <h2 className="font-serif-editorial text-2xl font-bold text-[#081B15]">
                   Frequently Asked Questions
                 </h2>
@@ -178,6 +189,54 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
                 ))}
               </div>
             )}
+
+            {/* Related Guides & Regional Supply Hubs */}
+            <div className="mt-10 pt-8 border-t border-[#E1E5DC] space-y-6">
+              <div>
+                <h2 className="font-serif-editorial text-xl font-bold text-[#081B15] mb-3">
+                  Related Nursery &amp; Garden Guides
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {BLOG_POSTS.filter((p) => p.slug !== post.slug)
+                    .slice(0, 4)
+                    .map((related) => (
+                      <Link
+                        key={related.slug}
+                        href={`/blog/${related.slug}/`}
+                        className="p-4 rounded-xl bg-white border border-[#E1E5DC] hover:border-[#081B15] transition-colors group"
+                      >
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#4F8A2C]">
+                          {related.category}
+                        </div>
+                        <div className="font-serif-editorial text-sm font-bold text-[#081B15] group-hover:text-[#1E4E3B] mt-1 line-clamp-2">
+                          {related.title}
+                        </div>
+                      </Link>
+                    ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-[#60685F] mb-2.5">
+                  Regional Plant Supply Pages
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {CITY_LOCATIONS.filter((c) =>
+                    ['visakhapatnam', 'srikakulam', 'vizianagaram', 'rajahmundry', 'hyderabad', 'bengaluru'].includes(
+                      c.slug
+                    )
+                  ).map((city) => (
+                    <Link
+                      key={city.slug}
+                      href={city.path}
+                      className="px-3 py-1.5 rounded-lg bg-white border border-[#E1E5DC] text-xs font-medium text-[#081B15] hover:border-[#081B15] transition-colors"
+                    >
+                      Nursery in {city.city === 'Visakhapatnam' ? 'Visakhapatnam (Vizag)' : city.city} →
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
 
             {/* In-Article Conversion Banner */}
             <div className="mt-12 p-8 rounded-2xl bg-[#06140F] text-white flex flex-col sm:flex-row items-center justify-between gap-6">

@@ -92,6 +92,8 @@ export const buildOrganizationSchema = (): Record<string, any> => ({
   email: NURSERY_CONTACT.email,
   priceRange: '₹₹',
   currenciesAccepted: 'INR',
+  paymentAccepted: 'Cash, UPI, Bank Transfer, NEFT, RTGS',
+  hasMap: 'https://maps.google.com/?q=16.9158,81.8315',
   address: {
     '@type': 'PostalAddress',
     streetAddress: `${NURSERY_CONTACT.address.line1}, ${NURSERY_CONTACT.address.landmark}`,
@@ -320,6 +322,10 @@ export const buildSeoGraph = ({
     primaryImageOfPage: {
       '@type': 'ImageObject',
       url: ogImage,
+    },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', 'main p'],
     },
     inLanguage: 'en-IN',
     ...(breadcrumbSchema ? { breadcrumb: { '@id': breadcrumbSchema['@id'] } } : {}),

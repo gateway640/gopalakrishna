@@ -34,5 +34,4 @@ export const NURSERY_IMAGES = {
   gallery9: '/nursery/gallery-9.jpeg',
   gallery10: '/nursery/gallery-10.jpeg',
   gallery11: '/nursery/gallery-11.jpeg',
-  gallery12: '/nursery/gallery-12.jpeg',
 } as const;

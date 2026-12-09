@@ -7,6 +7,9 @@ import {
   BLOG_POSTS,
   BUYER_INDUSTRIES,
   CITY_LOCATIONS,
+  FEATURED_PLANTS,
+  GALLERY_ITEMS,
+  NURSERY_TEAM,
   PLANT_CATEGORIES,
 } from '../src/data/nurseryData';
 import {
@@ -43,7 +46,7 @@ const stripManagedHeadTags = (headHtml: string): string => {
   return headHtml
     .replace(/<title>[\s\S]*?<\/title>\s*/gi, '')
     .replace(/<meta[^>]+name="(?:description|keywords|robots|geo\.region|geo\.placename|geo\.position|ICBM|twitter:[^"]+)"[^>]*\/?>\s*/gi, '')
-    .replace(/<meta[^>]+property="(?:og:(?:type|url|title|description|image|image:alt|locale)|article:(?:published_time|modified_time))"[^>]*\/?>\s*/gi, '')
+    .replace(/<meta[^>]+property="(?:og:(?:type|url|title|description|image|image:alt|image:width|image:height|locale)|article:(?:published_time|modified_time))"[^>]*\/?>\s*/gi, '')
     .replace(/<link[^>]+rel="canonical"[^>]*\/?>\s*/gi, '')
     .replace(/<script[^>]+id="dynamic-jsonld-schema"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
 };
@@ -66,6 +69,12 @@ const buildManagedHeadTags = (meta: ResolvedSeoMeta, isHome: boolean): string =>
     `<meta property="og:description" content="${escapeHtmlAttr(meta.description)}" />`,
     `<meta property="og:image" content="${escapeHtmlAttr(meta.ogImage)}" />`,
     `<meta property="og:image:alt" content="${escapeHtmlAttr(meta.ogImageAlt)}" />`,
+    ...(meta.ogImage.endsWith('/nursery/hero-nursery.jpg')
+      ? [
+          `<meta property="og:image:width" content="1200" />`,
+          `<meta property="og:image:height" content="800" />`,
+        ]
+      : []),
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtmlAttr(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtmlAttr(meta.description)}" />`,
@@ -128,16 +137,36 @@ const renderRouteHtml = (template: string, routePath: string): { html: string; m
   return { html, meta: collectedMeta };
 };
 
+interface SitemapImage {
+  loc: string;
+  title: string;
+}
+
 interface SitemapEntry {
   loc: string;
   lastmod: string;
   changefreq: 'daily' | 'weekly' | 'monthly';
   priority: string;
-  image?: { loc: string; title: string };
+  images?: SitemapImage[];
 }
 
 const buildSitemapXml = (): string => {
   const today = new Date().toISOString().slice(0, 10);
+
+  const homeImages: SitemapImage[] = [
+    {
+      loc: toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH),
+      title: 'Sri Gopala Krishna Nursery — Kadiyam Plants Nursery',
+    },
+    ...GALLERY_ITEMS.map((item) => ({
+      loc: toAbsoluteUrl(item.image),
+      title: `${item.title} — ${item.category}`,
+    })),
+  ];
+
+  const uniqueHomeImages = Array.from(
+    new Map(homeImages.map((img) => [img.loc, img])).values()
+  );
 
   const entries: SitemapEntry[] = [
     {
@@ -145,10 +174,7 @@ const buildSitemapXml = (): string => {
       lastmod: today,
       changefreq: 'weekly',
       priority: '1.0',
-      image: {
-        loc: toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH),
-        title: 'Sri Gopala Krishna Nursery — Kadiyam Plants Nursery',
-      },
+      images: uniqueHomeImages,
     },
     {
       loc: `${SITE_URL}/wholesale-plant-nursery-india/`,
@@ -173,6 +199,10 @@ const buildSitemapXml = (): string => {
       lastmod: today,
       changefreq: 'weekly',
       priority: '0.92',
+      images: FEATURED_PLANTS.map((p) => ({
+        loc: toAbsoluteUrl(p.image),
+        title: `${p.name} (${p.botanicalName})`,
+      })),
     },
     {
       loc: `${SITE_URL}/plant-categories/`,
@@ -197,10 +227,16 @@ const buildSitemapXml = (): string => {
       lastmod: today,
       changefreq: 'monthly',
       priority: '0.82',
-      image: {
-        loc: toAbsoluteUrl('/team/aboutimg1.jpeg'),
-        title: 'Sri Gopala Krishna Nursery Farm Fields in Kadiyam',
-      },
+      images: [
+        {
+          loc: toAbsoluteUrl('/team/aboutimg1.jpeg'),
+          title: 'Sri Gopala Krishna Nursery Farm Fields in Kadiyam',
+        },
+        ...NURSERY_TEAM.map((m) => ({
+          loc: toAbsoluteUrl(m.image),
+          title: `${m.name} — ${m.role}`,
+        })),
+      ],
     },
     {
       loc: `${SITE_URL}/contact/`,
@@ -216,10 +252,12 @@ const buildSitemapXml = (): string => {
       lastmod: today,
       changefreq: 'weekly',
       priority: '0.86',
-      image: {
-        loc: toAbsoluteUrl(cat.image),
-        title: cat.name,
-      },
+      images: [
+        {
+          loc: toAbsoluteUrl(cat.image),
+          title: cat.name,
+        },
+      ],
     });
   }
 
@@ -250,19 +288,24 @@ const buildSitemapXml = (): string => {
       lastmod: post.publishedDate || today,
       changefreq: 'monthly',
       priority: '0.84',
-      image: {
-        loc: toAbsoluteUrl(post.image),
-        title: post.title,
-      },
+      images: [
+        {
+          loc: toAbsoluteUrl(post.image),
+          title: post.title,
+        },
+      ],
     });
   }
 
   const urlNodes = entries
     .map((entry) => {
-      const imageNode = entry.image
-        ? `\n    <image:image>\n      <image:loc>${escapeXml(entry.image.loc)}</image:loc>\n      <image:title>${escapeXml(entry.image.title)}</image:title>\n    </image:image>`
-        : '';
-      return `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>${imageNode}\n  </url>`;
+      const imageNodes = (entry.images || [])
+        .map(
+          (img) =>
+            `\n    <image:image>\n      <image:loc>${escapeXml(img.loc)}</image:loc>\n      <image:title>${escapeXml(img.title)}</image:title>\n    </image:image>`
+        )
+        .join('');
+      return `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>${imageNodes}\n  </url>`;
     })
     .join('\n');
 

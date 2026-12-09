@@ -143,6 +143,13 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     upsertMetaTag('property', 'og:description', resolvedMeta.description);
     upsertMetaTag('property', 'og:image', resolvedMeta.ogImage);
     upsertMetaTag('property', 'og:image:alt', resolvedMeta.ogImageAlt);
+    if (resolvedMeta.ogImage.endsWith('/nursery/hero-nursery.jpg')) {
+      upsertMetaTag('property', 'og:image:width', '1200');
+      upsertMetaTag('property', 'og:image:height', '800');
+    } else {
+      removeMetaTag('property', 'og:image:width');
+      removeMetaTag('property', 'og:image:height');
+    }
     upsertMetaTag('property', 'og:locale', 'en_IN');
 
     if (resolvedMeta.ogType === 'article' && resolvedMeta.publishedTime) {
