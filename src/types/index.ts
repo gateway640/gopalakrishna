@@ -48,6 +48,8 @@ export interface BlogArticleSection {
 export interface BlogPost {
   id: string;
   title: string;
+  metaTitle?: string;
+  metaDescription?: string;
   slug: string;
   category: string;
   readTime: string;

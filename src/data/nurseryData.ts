@@ -2427,6 +2427,371 @@ export const BLOG_POSTS: BlogPost[] = [
       }
     ],
   },
+  {
+    id: 'terrace-garden-drainage-container-guide-india',
+    title: 'Terrace Garden Setup in India: Containers, Drainage and Plant Care',
+    metaTitle: 'Terrace Garden Setup & Drainage Guide | Kadiyam Nursery',
+    metaDescription: 'Plan an Indian terrace garden with practical advice on sunlight, container sizes, drainage, plant selection and seasonal care.',
+    slug: 'terrace-garden-drainage-container-guide-india',
+    targetKeyword: 'terrace garden drainage and container gardening India',
+    category: 'Garden & Plant Care',
+    readTime: '7 min read',
+    publishedDate: '2026-12-10',
+    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    excerpt: 'Plan a healthier terrace garden with practical guidance on checking sunlight, choosing containers, preventing waterlogging, selecting suitable plants, and establishing a simple care routine for Indian weather.',
+    toc: [
+      '1. Check Sunlight, Wind and Available Load Before You Begin',
+      '2. Select Containers for the Plant, Not Just the Look',
+      '3. Build Reliable Drainage Without Blocking Terrace Outlets',
+      '4. Choose Plants for Your Light and Local Climate',
+      '5. Water, Feed and Maintain a Terrace Garden',
+    ],
+    keyTakeaways: [
+      'Observe sun exposure and wind across the terrace before choosing plants or containers.',
+      'Use containers with open drainage holes and a free-draining growing medium; keep roof outlets accessible.',
+      'Group plants by light and water needs, then adjust care to the season and the plant’s response.',
+    ],
+    image: NURSERY_IMAGES.floweringBougainvillea,
+    sections: [
+      {
+        heading: '1. Check Sunlight, Wind and Available Load Before You Begin',
+        body: [
+          'A successful terrace garden starts with a site check. Observe where direct sun falls in the morning and afternoon, note the hottest and windiest corners, and identify shaded areas near walls or overhead structures. These observations help match plants to their conditions instead of relying on a generic “full sun” or “shade” label.',
+          'Before adding many large pots, plan their positions and consider the weight of containers, wet growing media, and stored water. If the terrace has a waterproofing system, confirm the owner’s or building manager’s requirements and use suitable pot feet or trays without covering drainage outlets. For structural-load questions, consult a qualified building professional.',
+        ],
+      },
+      {
+        heading: '2. Select Containers for the Plant, Not Just the Look',
+        body: [
+          'Choose a container that gives the root system enough room to grow and has drainage holes at its base. Small herbs and compact ornamentals can use smaller pots; shrubs and fruit plants generally need larger, stable containers. A pot that is dramatically oversized can hold excess wet media around a small root ball, so step up gradually when repotting.',
+          'Terracotta, plastic, and grow bags each behave differently: porous pots dry faster, while plastic retains moisture longer and is lighter to move. Match the material to your watering routine, the plant, and terrace exposure. Use sturdy stands where needed to raise the pot slightly and keep runoff moving toward a safe drain.',
+        ],
+      },
+      {
+        heading: '3. Build Reliable Drainage Without Blocking Terrace Outlets',
+        body: [
+          'Use a clean, airy potting mix suited to the plant rather than compact garden soil alone. A blend that combines a moisture-holding component with coarse, free-draining material and mature organic matter can support roots while allowing excess water to escape. The right proportions vary with the ingredients, pot size, and local climate.',
+          'Do not seal pots or allow saucers to remain full of water for long periods. Keep terrace drains, scuppers, and inspection points visible and clear, and direct runoff so it does not stain walls or reach a neighbour’s space. If water repeatedly pools after rain, review the container placement and drainage pathway before adding more plants.',
+        ],
+      },
+      {
+        heading: '4. Choose Plants for Your Light and Local Climate',
+        body: [
+          'For a sunny, exposed terrace, consider heat-tolerant flowering plants such as Bougainvillea, Hibiscus, and Plumeria where local conditions suit them. In bright shade or sheltered corners, try foliage plants that tolerate indirect light. Fruit plants such as guava or citrus may be grown in appropriately sized containers, but they still need adequate sunlight, root space, and care.',
+          'Coastal wind, dry inland heat, heavy monsoon rain, and winter temperatures differ across India. Use local experience to shortlist varieties and ask the nursery about mature size, container requirements, and sunlight needs. Avoid placing delicate foliage where it receives harsh afternoon sun until it has acclimatized.',
+        ],
+      },
+      {
+        heading: '5. Water, Feed and Maintain a Terrace Garden',
+        body: [
+          'Check the growing medium before watering: the surface may look dry while the root zone is still moist. Water thoroughly when the plant needs it, allowing excess to drain away, and reduce frequency during cool or rainy periods. Small pots and windy, sunny terraces dry more quickly than large containers in sheltered locations.',
+          'Inspect leaves and stems regularly, remove damaged growth with clean tools, and feed according to the plant and product directions rather than applying extra fertilizer to compensate for poor growth. Keep a simple note of watering and seasonal changes for the first few weeks; it makes it easier to spot overwatering, heat stress, or a plant that needs a brighter or more sheltered position.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How do I prevent waterlogging in terrace garden pots?',
+        a: 'Use containers with open drainage holes, a suitable free-draining potting mix, and a clear route for runoff. Do not let saucers stay full of water, and keep roof drains unobstructed.',
+      },
+      {
+        q: 'Which plants are suitable for an Indian terrace garden?',
+        a: 'Choose plants according to the terrace’s sunlight, wind, climate, and available container space. Bougainvillea and Hibiscus can suit sunny locations, while many foliage plants prefer bright indirect light; confirm the needs of each variety locally.',
+      },
+    ],
+  },
+  {
+    id: 'indoor-plant-care-guide-indian-homes',
+    title: 'Indoor Plant Care in India: Light, Watering and Plant Selection',
+    metaTitle: 'Indoor Plant Care Guide for Indian Homes | Kadiyam',
+    metaDescription: 'Choose indoor plants for your home’s light and learn practical watering, drainage and acclimatization tips for Indian conditions.',
+    slug: 'indoor-plant-care-guide-indian-homes',
+    targetKeyword: 'indoor plant care India',
+    category: 'Indoor Plant Care',
+    readTime: '7 min read',
+    publishedDate: '2026-12-10',
+    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    excerpt: 'Learn how to choose indoor plants for real room conditions and care for them with practical advice on light, watering, drainage, acclimatization, and common signs of stress in Indian homes.',
+    toc: [
+      '1. Start with the Light Available in Each Room',
+      '2. Pick Indoor Plants That Fit Your Routine',
+      '3. Water by Checking the Root Zone',
+      '4. Acclimatize Plants and Keep Leaves Clean',
+      '5. Read Common Signs of Indoor Plant Stress',
+    ],
+    keyTakeaways: [
+      'Bright indirect light is different from a dark corner; assess the actual light near the plant.',
+      'Check the growing medium before watering and use pots that allow excess water to drain.',
+      'Move new plants gradually and respond to symptoms by checking light, moisture, and drainage first.',
+    ],
+    image: NURSERY_IMAGES.indoorSlide,
+    sections: [
+      {
+        heading: '1. Start with the Light Available in Each Room',
+        body: [
+          'Light is one of the most important factors in indoor plant health. A room can feel bright to people while receiving little usable light for a plant, especially several metres from a window. Observe the space during the day and place plants near suitable windows while avoiding sudden exposure to intense direct sun.',
+          'Snake Plant and ZZ Plant are often selected for indoor settings, but “low light tolerant” does not mean they thrive in darkness. Aglaonema, Peace Lily, and Fiddle Leaf Fig also have different light preferences. Check the variety’s requirements and rotate or reposition the plant only when the room’s conditions call for it.',
+        ],
+      },
+      {
+        heading: '2. Pick Indoor Plants That Fit Your Routine',
+        body: [
+          'Choose a plant based on the light, space, and time you can provide—not only its appearance. A compact Snake Plant or ZZ Plant may suit a busy household, while a larger foliage specimen needs more space and closer attention to watering and light. Consider pets and children when selecting plants, and check reliable plant-specific safety information before bringing one home.',
+          'Ask how the plant was grown and what light it received at the nursery. A shade-acclimatized plant may adjust more smoothly to a sheltered room than one moved abruptly from full sun, but every home differs. Record the plant name and basic care notes so that future adjustments are based on the actual variety.',
+        ],
+      },
+      {
+        heading: '3. Water by Checking the Root Zone',
+        body: [
+          'A fixed calendar can lead to overwatering because indoor pots dry at different rates depending on their size, potting mix, light, airflow, and season. Check the top layer and, where practical, the moisture slightly below the surface. Water when the plant’s needs and the medium indicate it is time, then allow excess water to leave the pot.',
+          'Use a container with drainage holes and empty any saucer or decorative cachepot after watering. Do not leave roots standing in runoff. During cooler or humid weather, plants may use water more slowly; in warm, bright rooms, the same pot may dry sooner.',
+        ],
+      },
+      {
+        heading: '4. Acclimatize Plants and Keep Leaves Clean',
+        body: [
+          'Give a newly purchased plant time to adapt to its new room. Avoid changing its location repeatedly or placing it immediately beside an air-conditioner, heater, or strong draft. Keep it in appropriate light and monitor the growing medium while it settles.',
+          'Dust can collect on broad leaves and reduce their clean appearance. Wipe leaves gently with a soft, damp cloth when appropriate for the species, and remove fallen or damaged material. Do not apply household oils or unlabelled sprays to foliage; use only products intended for plants and follow their directions.',
+        ],
+      },
+      {
+        heading: '5. Read Common Signs of Indoor Plant Stress',
+        body: [
+          'Yellowing leaves, soft stems, dry edges, or sudden leaf drop can have several causes. Before adding fertilizer or increasing watering, check the root-zone moisture, drainage, light, temperature changes, and recent movement. A symptom alone rarely identifies the cause.',
+          'Inspect the undersides of leaves and stems for visible pests, isolate a plant if you suspect an infestation, and identify the problem before treatment. Remove severely damaged leaves with clean tools when appropriate, then adjust one care factor at a time so you can see whether the plant responds.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How often should I water indoor plants in India?',
+        a: 'There is no single schedule for every indoor plant. Check the growing medium and the plant’s needs; pot size, room light, airflow, and season all affect how quickly it dries.',
+      },
+      {
+        q: 'Can indoor plants grow in a room without a window?',
+        a: 'Most plants need some usable light to grow. A room without natural light may require suitable horticultural grow lighting; ordinary room lighting is not always enough.',
+      },
+    ],
+  },
+  {
+    id: 'monsoon-planting-guide-india-nursery',
+    title: 'Monsoon Planting Guide for India: Choosing Plants and Preparing the Site',
+    metaTitle: 'Monsoon Planting Guide for Indian Gardens | Kadiyam',
+    metaDescription: 'Prepare for monsoon planting with guidance on drainage, regional plant selection, planting technique and care after heavy rain.',
+    slug: 'monsoon-planting-guide-india-nursery',
+    targetKeyword: 'monsoon planting guide India',
+    category: 'Seasonal Gardening',
+    readTime: '7 min read',
+    publishedDate: '2026-12-10',
+    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    excerpt: 'Use the rainy season thoughtfully with a practical guide to site drainage, plant selection, timing, planting technique, and follow-up care for gardens and landscapes across India.',
+    toc: [
+      '1. Why Rainy-Season Planting Still Needs Preparation',
+      '2. Check Drainage and Soil Before Planting',
+      '3. Match Plant Choices to Your Region and Site',
+      '4. Plant Carefully and Support Young Trees',
+      '5. Monitor Water, Weeds and Plant Health',
+    ],
+    keyTakeaways: [
+      'Rain can support establishment, but waterlogged soil can damage roots; check drainage before planting.',
+      'Planting windows vary by region, rainfall pattern, soil, and species—use local guidance rather than a fixed national date.',
+      'Keep the root collar at the right level, water according to soil moisture, and monitor young plants after heavy rain.',
+    ],
+    image: NURSERY_IMAGES.gallery3,
+    sections: [
+      {
+        heading: '1. Why Rainy-Season Planting Still Needs Preparation',
+        body: [
+          'Rainy weather can make planting easier by reducing heat and helping soil retain moisture, but rain alone does not guarantee establishment. Intense downpours, poor drainage, high winds, and waterlogged planting pits can stress young plants. Prepare the site and check the short-term weather before scheduling a planting day.',
+          'The useful planting window varies across India and even between nearby locations. Local monsoon onset, soil type, slope, and the plant species all matter. For large projects, coordinate delivery with site readiness and local horticultural advice rather than relying on a single month for every region.',
+        ],
+      },
+      {
+        heading: '2. Check Drainage and Soil Before Planting',
+        body: [
+          'Look for areas where water stands after rain, compacted construction soil, and low spots beside walls or paving. Improve the drainage pathway before planting in persistently wet locations. Do not dig a small pit into dense clay and fill it with a very different mix without considering where excess water will go.',
+          'Remove construction debris and loosen the planting area without damaging underground utilities. Incorporate suitable mature organic matter where appropriate, but avoid placing fresh manure or concentrated fertilizer directly against roots. For difficult soils or a major landscape, have the site assessed by a qualified local horticulture professional.',
+        ],
+      },
+      {
+        heading: '3. Match Plant Choices to Your Region and Site',
+        body: [
+          'Choose species for the site’s sunlight, soil drainage, wind exposure, and mature size. A plant suited to a humid coastal garden may not be the best fit for a dry interior location or a waterlogged plot. Native and well-adapted species can be useful options, but local suitability should still be confirmed.',
+          'For gardens and landscapes, consider a balanced mix of trees, shrubs, and groundcovers that fits the available maintenance and irrigation. Ask the nursery about the plant’s preferred conditions, expected mature dimensions, and container or root-ball condition at delivery. Avoid selecting solely by flower colour or a short-term seasonal display.',
+        ],
+      },
+      {
+        heading: '4. Plant Carefully and Support Young Trees',
+        body: [
+          'Handle plants by their container or root ball rather than pulling on the stem. Prepare a hole broad enough for the roots to settle, position the plant at the same depth it was growing, and backfill without burying the stem base. Water to settle the soil around the root zone when the ground is not already saturated.',
+          'Stake a young tree only when support is needed, using flexible ties that do not cut into the trunk. Keep mulch in a shallow layer around the root zone but away from direct contact with the stem. Inspect stakes and ties after windy weather and remove support when the plant is stable.',
+        ],
+      },
+      {
+        heading: '5. Monitor Water, Weeds and Plant Health',
+        body: [
+          'Check soil moisture rather than watering automatically during the monsoon. If rainfall has kept the root zone wet, additional irrigation can worsen stress. Clear silt or debris that blocks drainage, and redirect runoff away from newly planted areas without causing erosion elsewhere.',
+          'Remove weeds while they are small, inspect plants after storms, and replace soil that has washed away from exposed roots. Watch for persistent wilting, yellowing, or soft growth and investigate the root zone and drainage before applying treatments. A simple record of planting dates, species, and site conditions helps improve future planting decisions.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is the monsoon the best time to plant trees in India?',
+        a: 'Rainy-season planting can be suitable in many locations, but the best timing depends on the local rainfall pattern, drainage, species, and site conditions. Avoid planting into waterlogged ground.',
+      },
+      {
+        q: 'Should I water new plants during the monsoon?',
+        a: 'Check the soil around the root zone first. Water only when the plant needs it; frequent rain may already provide enough moisture, while sheltered areas can still dry out.',
+      },
+    ],
+  },
+  {
+    id: 'bamboo-privacy-screen-plants-india-guide',
+    title: 'Bamboo Privacy Screens in India: How to Choose and Plant the Right Clumps',
+    metaTitle: 'Bamboo Privacy Screen Guide for India | Kadiyam Nursery',
+    metaDescription: 'Choose bamboo for an Indian privacy screen by checking growth habit, mature spread, sunlight, spacing and ongoing care.',
+    slug: 'bamboo-privacy-screen-plants-india-guide',
+    targetKeyword: 'bamboo plants for privacy screen India',
+    category: 'Bamboo & Screening Plants',
+    readTime: '7 min read',
+    publishedDate: '2026-12-10',
+    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    excerpt: 'Compare site conditions, mature height, spread, maintenance, and planting layout before using bamboo as a living screen for gardens, resorts, or property boundaries.',
+    toc: [
+      '1. Define the Screening Job and Available Space',
+      '2. Understand Clumping Habit and Mature Spread',
+      '3. Match Bamboo to Sun, Soil and Water',
+      '4. Plan Spacing, Planting and Establishment',
+      '5. Maintain a Healthy, Neat Privacy Screen',
+    ],
+    keyTakeaways: [
+      'Select bamboo by verified species, growth habit, mature spread, and site conditions—not by a height promise alone.',
+      'Clumping types are commonly preferred for managed screens, but their mature footprint still needs adequate room.',
+      'Confirm local suitability and planting spacing with the nursery before ordering a boundary or project quantity.',
+    ],
+    image: NURSERY_IMAGES.bambooScreens,
+    sections: [
+      {
+        heading: '1. Define the Screening Job and Available Space',
+        body: [
+          'Start by deciding what the screen needs to do: soften a boundary, provide visual privacy, frame a resort garden, or create a green backdrop. Measure the planting length and note the height of nearby walls, windows, and utilities. The required plant height and density will depend on the viewing angle and how quickly the screen needs to fill in.',
+          'Check the available width as well as the planting line. A narrow strip beside a wall may not support a large bamboo clump at maturity. Keep access for maintenance and consider how leaves, irrigation, and future clump expansion may affect paths, drains, and neighbouring property.',
+        ],
+      },
+      {
+        heading: '2. Understand Clumping Habit and Mature Spread',
+        body: [
+          'Bamboo species vary in growth habit and mature size. Clumping bamboos generally expand from a more compact base than running types, which can spread through rhizomes, but a clumping variety is not automatically suitable for a tiny space. Ask for the botanical or commonly used variety name and its expected mature width and height in local conditions.',
+          'Avoid relying on a universal spacing number: the right distance depends on the species, plant size, desired screen density, and maintenance plan. For a long boundary, ask the grower to recommend spacing from the actual variety and container stock available, then plan the irrigation and access before planting.',
+        ],
+      },
+      {
+        heading: '3. Match Bamboo to Sun, Soil and Water',
+        body: [
+          'Observe how many hours of direct sun the planting area receives and whether it is exposed to hot winds, coastal salt spray, or heavy runoff. Check soil drainage and the availability of water during dry periods. Bamboo screening plants need suitable growing conditions and room for roots; prolonged waterlogging or severe drought can affect establishment.',
+          'Some bamboo varieties are valued for upright canes and dense foliage, while others are chosen for colour or ornamental form. Confirm that the selected type is suited to the region and the purpose. For sites close to drains, foundations, or property boundaries, discuss root behaviour and containment options with a local professional before planting.',
+        ],
+      },
+      {
+        heading: '4. Plan Spacing, Planting and Establishment',
+        body: [
+          'Mark the planting line and verify spacing before digging. Prepare planting holes that accommodate the root ball without burying the base of the canes, and backfill with suitable soil. Water thoroughly after planting when drainage allows, then maintain even moisture while the plants establish without leaving roots in standing water.',
+          'Mulch can help conserve moisture and limit weeds; keep it away from direct contact with the canes. In exposed sites, protect young plants from damaging wind where practical. Do not expect an instant opaque screen from small containers: healthy establishment and gradual growth are more reliable than forcing growth with excess fertilizer.',
+        ],
+      },
+      {
+        heading: '5. Maintain a Healthy, Neat Privacy Screen',
+        body: [
+          'Remove dead or damaged canes at the base with clean tools and thin congested growth when needed to maintain airflow and access. Keep the screen’s width within the planned boundary and monitor for encroachment. Adjust irrigation as plants establish and as rainfall and seasonal temperatures change.',
+          'Inspect the planting line periodically for blocked drains, damaged edging, or shoots appearing beyond the intended area. If the screen is part of a commercial project, document the selected variety, plant size, spacing, and maintenance responsibilities so the finished landscape can be managed consistently.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is clumping bamboo suitable for a privacy screen?',
+        a: 'Many clumping varieties are used for screening, but suitability depends on the variety’s mature dimensions, local climate, available width, and maintenance plan. Confirm the specific plant before purchasing.',
+      },
+      {
+        q: 'How far apart should bamboo plants be for a privacy hedge?',
+        a: 'Spacing varies with species, plant size, and how dense a screen you want. Ask the nursery for a spacing recommendation for the exact variety and site rather than applying one distance to every bamboo.',
+      },
+    ],
+  },
+  {
+    id: 'newly-planted-nursery-plants-aftercare-india',
+    title: 'How to Care for Newly Planted Nursery Plants: A Practical First-Month Guide',
+    metaTitle: 'New Plant Care After Planting | Kadiyam Nursery Guide',
+    metaDescription: 'Help new nursery plants settle with practical tips on handling, planting depth, watering, temporary protection and first-month care.',
+    slug: 'newly-planted-nursery-plants-aftercare-india',
+    targetKeyword: 'care for newly planted nursery plants India',
+    category: 'Plant Care',
+    readTime: '7 min read',
+    publishedDate: '2026-12-10',
+    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    excerpt: 'Help garden plants settle after planting with a simple guide to careful handling, watering by soil moisture, temporary shade, mulch, and early signs that need attention.',
+    toc: [
+      '1. Unload and Handle Plants Gently',
+      '2. Plant at the Correct Depth and Water In',
+      '3. Adjust Watering to Soil and Weather',
+      '4. Protect Plants from Sudden Stress',
+      '5. Monitor Establishment During the First Month',
+    ],
+    keyTakeaways: [
+      'Protect the root ball during unloading and avoid pulling plants by their stems.',
+      'Set each plant at its nursery depth and water according to root-zone moisture and drainage.',
+      'Avoid heavy pruning or strong fertilizer immediately after planting; monitor conditions and make gradual adjustments.',
+    ],
+    image: NURSERY_IMAGES.realFarmPhoto,
+    sections: [
+      {
+        heading: '1. Unload and Handle Plants Gently',
+        body: [
+          'Prepare a shaded, accessible unloading area before a plant delivery arrives. Move plants by supporting the container or root ball, not by lifting from the stem or pulling branches. Keep root balls from drying out and do not leave plants in a hot vehicle or exposed staging area longer than necessary.',
+          'Check containers for cracks, loosened media, broken branches, and visible damage while unloading. Keep the plant labels or packing list with the matching batch. If planting must wait, stand containers securely in a sheltered location and keep the growing medium appropriately moist, without allowing pots to sit in pooled water.',
+        ],
+      },
+      {
+        heading: '2. Plant at the Correct Depth and Water In',
+        body: [
+          'Dig a planting hole wide enough to accommodate the root ball and loosen the surrounding soil. Remove the container carefully, position the plant at approximately the same depth it was growing, and backfill without burying the stem base. Avoid adding concentrated fertilizer or fresh manure directly against the roots.',
+          'Water after planting to settle the soil around the root ball when the site drains well. For trees, use a stake only if wind or instability makes support necessary, and secure it with a flexible tie that does not rub or constrict the trunk. Keep mulch in a moderate layer away from the stem.',
+        ],
+      },
+      {
+        heading: '3. Adjust Watering to Soil and Weather',
+        body: [
+          'New plants need consistent moisture while roots establish, but the correct amount depends on plant type, soil, container or planting-bed drainage, rainfall, and temperature. Check moisture around the root ball rather than watering by a rigid daily schedule. Sandy soil may dry quickly; heavy or poorly drained soil may remain wet much longer.',
+          'When watering is needed, apply it slowly to the root zone so it can soak in instead of running off. During rainy weather, check whether the root area is already wet before adding more. In hot or windy conditions, inspect more frequently, especially for smaller plants and containers.',
+        ],
+      },
+      {
+        heading: '4. Protect Plants from Sudden Stress',
+        body: [
+          'A plant moved from shade to intense afternoon sun or from a sheltered nursery to a windy site may need a gradual transition. Provide temporary protection where appropriate, then reduce it as the plant adjusts. Do not enclose foliage in plastic or block airflow, as heat and trapped moisture can create additional problems.',
+          'Avoid major pruning, repeated relocation, and heavy fertilizer applications immediately after planting unless there is a specific horticultural reason. Remove only broken or clearly damaged material with clean tools. Follow product labels and plant-specific guidance for any treatment.',
+        ],
+      },
+      {
+        heading: '5. Monitor Establishment During the First Month',
+        body: [
+          'Inspect plants regularly for wilting, leaf scorch, yellowing, leaning, or soil pulling away from the root ball. These signs can have several causes, so check moisture, drainage, sun exposure, and stability before deciding what to change. Adjust one factor at a time and note whether the plant improves.',
+          'Keep weeds and grass from competing close to young plants, maintain clear drainage, and inspect ties and supports after storms. Some leaf change can occur as plants adapt, but continued decline deserves attention. Contact the nursery or a local horticulturist with the plant name, planting date, site photos, and recent watering details for more useful advice.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Should I water a newly planted tree every day?',
+        a: 'Not necessarily. Check moisture around the root ball and consider rainfall, soil type, drainage, and weather. Water when the root zone needs it, and avoid keeping it saturated.',
+      },
+      {
+        q: 'Should I fertilize plants immediately after planting?',
+        a: 'Avoid applying strong or concentrated fertilizer directly to newly disturbed roots unless a qualified local recommendation or product directions call for it. Focus first on correct planting, moisture, and establishment.',
+      },
+    ],
+  },
 ];
 
 export const FEATURED_PLANTS: PlantItem[] = [

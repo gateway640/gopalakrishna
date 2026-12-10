@@ -41,8 +41,8 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title={`${post.title} | Sri Gopala Krishna Nursery Blog`}
-        description={post.excerpt.slice(0, 155)}
+        title={post.metaTitle || `${post.title} | Sri Gopala Krishna Nursery Blog`}
+        description={post.metaDescription || post.excerpt.slice(0, 155)}
         keywords={`${post.targetKeyword}, ${post.category}, Sri Gopala Krishna Nursery, Kadiyam Plants Nursery`}
         canonicalPath={canonicalPath}
         ogType="article"
