@@ -19,12 +19,21 @@ import { LocationsDirectoryPage } from './pages/LocationsDirectoryPage';
 import { CityLocationPage } from './pages/CityLocationPage';
 import { BlogListingPage } from './pages/BlogListingPage';
 import { BlogDetailPage } from './pages/BlogDetailPage';
+import { PlantDetailPage } from './pages/PlantDetailPage';
+import { StateLocationPage } from './pages/StateLocationPage';
+import { ServicesDirectoryPage } from './pages/ServicesDirectoryPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
+import { GardenPlantsHubPage } from './pages/GardenPlantsHubPage';
+import { HtmlSitemapPage } from './pages/HtmlSitemapPage';
 import { ContactPage } from './pages/ContactPage';
 
 import {
   PLANT_CATEGORIES,
+  PLANT_SPECIES,
   BUYER_INDUSTRIES,
   CITY_LOCATIONS,
+  STATE_LOCATIONS,
+  SERVICES,
   BLOG_POSTS,
   NURSERY_CONTACT,
 } from './data/nurseryData';
@@ -61,6 +70,31 @@ function AppContent() {
       return <CategoriesDirectoryPage onOpenQuoteModal={handleOpenQuoteModal} />;
     }
 
+    if (currentPath === '/garden-plants/') {
+      return <GardenPlantsHubPage onOpenQuoteModal={handleOpenQuoteModal} />;
+    }
+
+    if (currentPath === '/services/') {
+      return <ServicesDirectoryPage onOpenQuoteModal={handleOpenQuoteModal} />;
+    }
+
+    const matchedService = SERVICES.find((s) => s.path === currentPath);
+    if (matchedService) {
+      return <ServiceDetailPage service={matchedService} onOpenQuoteModal={handleOpenQuoteModal} />;
+    }
+
+    if (currentPath.startsWith('/plants/')) {
+      const slug = currentPath.replace(/^\/plants\//, '').replace(/\/$/, '');
+      const matchedSpecies = PLANT_SPECIES.find((p) => p.slug === slug);
+      if (matchedSpecies) {
+        return <PlantDetailPage species={matchedSpecies} onOpenQuoteModal={handleOpenQuoteModal} />;
+      }
+    }
+
+    if (currentPath === '/sitemap/') {
+      return <HtmlSitemapPage />;
+    }
+
     if (currentPath === '/wholesale-plant-nursery-india/') {
       return <WholesaleNurseryIndiaPage onOpenQuoteModal={handleOpenQuoteModal} />;
     }
@@ -91,6 +125,11 @@ function AppContent() {
 
     if (currentPath === '/locations/') {
       return <LocationsDirectoryPage onOpenQuoteModal={() => handleOpenQuoteModal()} />;
+    }
+
+    const matchedState = STATE_LOCATIONS.find((s) => s.path === currentPath);
+    if (matchedState) {
+      return <StateLocationPage stateData={matchedState} onOpenQuoteModal={handleOpenQuoteModal} />;
     }
 
     const matchedCity = CITY_LOCATIONS.find((city) => city.path === currentPath);

@@ -1,7 +1,7 @@
 import React from 'react';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
-import { CITY_LOCATIONS, PAN_INDIA_STATES, NURSERY_CONTACT } from '../data/nurseryData';
+import { CITY_LOCATIONS, PAN_INDIA_STATES, NURSERY_CONTACT, STATE_LOCATIONS } from '../data/nurseryData';
 import { SITE_URL, toCanonicalUrl } from '../seo/seoConfig';
 import { MapPin, Truck, Clock, ArrowRight, ShieldCheck, ShoppingBag, Phone } from 'lucide-react';
 import { Link } from '../context/RouterContext';
@@ -94,6 +94,40 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
                 </Link>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* State Supply Corridors */}
+      <section className="py-12 bg-white border-b border-[#E1E5DC]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-8">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#1E4E3B] mb-2">
+              STATEWIDE LOGISTICS NETWORKS
+            </div>
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15]">
+              State-Level Plant Supply Guides Across India
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            {STATE_LOCATIONS.map((st) => (
+              <Link
+                key={st.slug}
+                href={st.path}
+                className="p-4 rounded-xl bg-[#FAF8F5] border border-[#E1E5DC] hover:border-[#081B15] transition-colors flex flex-col justify-between group"
+              >
+                <div>
+                  <h3 className="font-serif-editorial text-base font-bold text-[#081B15] group-hover:text-[#1E4E3B]">
+                    {st.state}
+                  </h3>
+                  <p className="text-[11px] text-[#60685F] mt-1">{st.transitTime}</p>
+                </div>
+                <div className="mt-3 text-xs font-semibold text-[#B86B45] inline-flex items-center gap-1">
+                  <span>View State Guide</span>
+                  <ArrowRight className="w-3 h-3" />
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

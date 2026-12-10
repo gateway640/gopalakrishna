@@ -106,6 +106,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
 
   const serviceLinks = [
     {
+      title: 'Garden Plants & Spacing Calculator',
+      path: '/garden-plants/',
+      desc: 'Home garden guide + acreage & compound plant estimator',
+    },
+    {
       title: 'Wholesale Plant Supply',
       path: '/wholesale-plant-nursery-india/',
       desc: 'Farm-gate bulk rates & pan-India truckloads',
@@ -116,14 +121,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
       desc: 'BOQ plant curation for architects & contractors',
     },
     {
+      title: 'Home, Villa & Terrace Gardens',
+      path: '/home-terrace-garden-plants/',
+      desc: 'Fruit grafts, puja flowers & shade indoor houseplants',
+    },
+    {
       title: 'Hotels & Resort Landscapes',
       path: '/plant-supply-for-resorts/',
       desc: 'Mature palms, bamboo screens & fragrant borders',
-    },
-    {
-      title: 'Builders & Townships',
-      path: '/plant-supply-for-builders/',
-      desc: 'Direct boulevard & residential park greenery',
     },
     {
       title: 'Visakhapatnam (Vizag) Nursery',
@@ -136,7 +141,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
       desc: 'Fruit grafts, home garden & NH-16 delivery',
     },
     {
-      title: 'All Delivery Locations',
+      title: 'All Delivery Locations & States',
       path: '/locations/',
       desc: 'Dedicated highway corridors across 28+ states',
     },
@@ -332,11 +337,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                       Horticultural Services
                     </span>
                     <Link
-                      href="/#services"
+                      href="/services/"
                       onClick={closeAll}
                       className="text-xs font-medium text-[#122B22] hover:text-[#D95D24]"
                     >
-                      Overview →
+                      All Services →
                     </Link>
                   </div>
                   <div className="space-y-1">

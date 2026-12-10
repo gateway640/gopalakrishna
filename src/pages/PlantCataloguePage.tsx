@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
-import { PLANT_CATEGORIES, FEATURED_PLANTS, NURSERY_CONTACT } from '../data/nurseryData';
+import { PLANT_CATEGORIES, FEATURED_PLANTS, PLANT_SPECIES, NURSERY_CONTACT } from '../data/nurseryData';
 import { SafeImage } from '../components/common/SafeImage';
 import { toCanonicalUrl } from '../seo/seoConfig';
 import { 
@@ -304,7 +304,6 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
               </button>
             </div>
           )}
-
         </div>
       </section>
 
@@ -332,6 +331,12 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
                 className="px-3 py-1.5 rounded-lg bg-white border border-[#E5E9E2] font-semibold text-[#081B15] hover:border-[#081B15]"
               >
                 Srikakulam Supply →
+              </Link>
+              <Link
+                href="/garden-plants/"
+                className="px-3 py-1.5 rounded-lg bg-[#122B22] text-[#DFC07A] font-semibold hover:bg-[#1E4E3B]"
+              >
+                Plant Spacing Calculator →
               </Link>
             </div>
           </div>
@@ -382,6 +387,43 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
                 </div>
               </div>
             ))}
+          </div>
+          <div className="mt-12 pt-10 border-t border-[#E5E9E2]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-3">
+              <div>
+                <h3 className="font-serif-editorial text-2xl font-bold text-[#081B15]">
+                  Complete Species Directory ({PLANT_SPECIES.length} Individual Plant Guides)
+                </h3>
+                <p className="text-xs sm:text-sm text-[#536259] mt-1">
+                  Open dedicated planting spacing, sunlight, soil mix, and Coastal Andhra adaptability profiles for every popular plant variety.
+                </p>
+              </div>
+              <Link href="/sitemap/" className="text-xs font-semibold text-[#D95D24] hover:underline shrink-0">
+                View Full Sitemap Index →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {PLANT_SPECIES.map((sp) => (
+                <Link
+                  key={sp.slug}
+                  href={`/plants/${sp.slug}/`}
+                  className="p-4 rounded-xl bg-white border border-[#E5E9E2] hover:border-[#081B15] transition-colors flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="text-[10.5px] font-mono italic text-[#1E4E3B]">
+                      {sp.botanicalName}
+                    </div>
+                    <h4 className="font-serif-editorial text-base font-bold text-[#081B15] group-hover:text-[#D95D24] mt-1">
+                      {sp.name}
+                    </h4>
+                  </div>
+                  <div className="mt-3 text-xs font-semibold text-[#B86B45] inline-flex items-center gap-1">
+                    <span>Specs &amp; Spacing</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/plant-catalogue/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.94</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/fruit-plants.png</image:loc>
+      <image:title>Mango Plants (Banganapalli &amp; Himayat) (Mangifera indica cv. Banganapalli)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/palm-plants.png</image:loc>
+      <image:title>Coconut Plants (Deccan Hybrid T×D) (Cocos nucifera (Tall × Dwarf Hybrid))</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/trees-plants.png</image:loc>
+      <image:title>Foxtail &amp; Royal Avenue Palms (Wodyetia bifurcata &amp; Roystonea regia)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/flowering-plants.png</image:loc>
+      <image:title>Flower Plants &amp; Bougainvillea (Bougainvillea spectabilis &amp; Hibiscus)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/indoor-plants.png</image:loc>
+      <image:title>Indoor Plants (Fiddle Leaf &amp; Air-Purifiers) (Ficus lyrata, Sansevieria &amp; Aglaonema)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/avenue-trees.png</image:loc>
+      <image:title>Outdoor Plants &amp; Avenue Trees (Tabebuia rosea, Golden Bamboo &amp; Topiary)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/plant-categories/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-fruit-plants/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/fruit-plants.png</image:loc>
+      <image:title>Fruit Plants &amp; Commercial Grafts</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-flowering-plants/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/flowering-plants.png</image:loc>
+      <image:title>Flowering Plants &amp; Shrubs</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-avenue-trees/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/avenue-trees.png</image:loc>
+      <image:title>Avenue Trees &amp; Shade Trees</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-ornamental-plants/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/ornamental-plants.png</image:loc>
+      <image:title>Ornamental Plants &amp; Foliage</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-palm-plants/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/palm-plants.png</image:loc>
+      <image:title>Palms &amp; Cycads</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-bamboo-plants/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/bamboo-plants.png</image:loc>
+      <image:title>Bamboo Plants &amp; Privacy Screening</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-indoor-plants/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/indoor-plants.png</image:loc>
+      <image:title>Indoor Plants &amp; Air-Purifiers</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-outdoor-plants/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/landscaping.png</image:loc>
+      <image:title>Outdoor Plants &amp; Hardy Shrubs</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-bonsai-topiary/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/bonsai-topiary.jpg</image:loc>
+      <image:title>Bonsai and Topiary Specimens</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-ground-covers/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/ground-covers.png</image:loc>
+      <image:title>Ground Covers and Shrubs</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-landscaping-plants/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/hero-nursery.jpg</image:loc>
+      <image:title>Landscaping Plants &amp; BOQ Varieties</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-medicinal-plants/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/medicinal-plants.png</image:loc>
+      <image:title>Medicinal &amp; Ayurvedic Plants</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-cacti-succulents/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/aquatic-plants.jpg</image:loc>
+      <image:title>Aquatic Plants, Cacti &amp; Succulents</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/wholesale-agroforestry-plants/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/team/aboutimg1.jpeg</image:loc>
+      <image:title>Agroforestry &amp; Timber Plants</image:title>
+    </image:image>
+  </url>
+</urlset>

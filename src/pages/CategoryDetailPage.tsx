@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { PlantCategory } from '../types';
-import { CITY_LOCATIONS, FEATURED_PLANTS } from '../data/nurseryData';
+import { CITY_LOCATIONS, FEATURED_PLANTS, PLANT_SPECIES } from '../data/nurseryData';
 import { SafeImage } from '../components/common/SafeImage';
 import { SITE_URL, toCanonicalUrl } from '../seo/seoConfig';
 import {
@@ -32,6 +32,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
       p.category === category.id ||
       category.name.toLowerCase().includes(p.category.replace('-', ' '))
   );
+  const categorySpecies = PLANT_SPECIES.filter((s) => s.categorySlug === category.slug);
 
   const seoTitle = `${category.name} Nursery & Wholesale | Sri Gopala Krishna Nursery`;
   const seoDesc = `Buy healthy ${category.name.toLowerCase()} direct from Sri Gopala Krishna Nursery in Kadiyam, Andhra Pradesh. Popular varieties include ${category.popularVarieties
@@ -227,6 +228,39 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
               </motion.div>
             ))}
           </div>
+
+          {categorySpecies.length > 0 && (
+            <div className="mt-12 pt-10 border-t border-[#E1E5DC]">
+              <h2 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#081B15] mb-6">
+                In-Depth Species Guides in {category.name}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {categorySpecies.map((sp) => (
+                  <Link
+                    key={sp.slug}
+                    href={`/plants/${sp.slug}/`}
+                    className="p-5 bg-white rounded-xl border border-[#E1E5DC] hover:border-[#081B15] transition-colors flex flex-col justify-between group"
+                  >
+                    <div>
+                      <div className="text-[11px] font-mono italic text-[#1E4E3B]">
+                        {sp.botanicalName}
+                      </div>
+                      <h3 className="font-serif-editorial text-base font-bold text-[#081B15] group-hover:text-[#1E4E3B] mt-1">
+                        {sp.name}
+                      </h3>
+                      <p className="text-xs text-[#60685F] mt-1.5 line-clamp-2">
+                        {sp.summary}
+                      </p>
+                    </div>
+                    <div className="mt-4 pt-2 border-t border-[#E1E5DC] text-xs font-semibold text-[#B86B45] inline-flex items-center gap-1">
+                      <span>View Botanical Specs &amp; Care</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           {matchingPlants.length > 0 && (
             <div className="mt-12 pt-10 border-t border-[#E1E5DC]">

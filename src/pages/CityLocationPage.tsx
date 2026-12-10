@@ -2,7 +2,7 @@ import React from 'react';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { CityLocationData } from '../types';
-import { CITY_LOCATIONS, NURSERY_CONTACT, PLANT_CATEGORIES } from '../data/nurseryData';
+import { CITY_LOCATIONS, NURSERY_CONTACT, PLANT_CATEGORIES, STATE_LOCATIONS } from '../data/nurseryData';
 import { SITE_URL } from '../seo/seoConfig';
 import {
   ShoppingBag,
@@ -47,6 +47,11 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({
           )))
   ).slice(0, 6);
 
+  const matchedState = STATE_LOCATIONS.find(
+    (s) => s.state.toLowerCase().includes(cityData.state.toLowerCase()) ||
+      (s.slug === 'delhi-ncr' && cityData.slug === 'new-delhi')
+  );
+
   const schema = {
     '@type': 'Service',
     name: `Plant & Garden Nursery Supply in ${cityData.city}`,
@@ -83,7 +88,7 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({
         canonicalPath={cityData.path}
         breadcrumbs={[
           { label: 'Locations', href: '/locations/' },
-          { label: cityData.state },
+          { label: cityData.state, href: matchedState?.path },
           { label: cityData.city },
         ]}
         faqs={cityData.localFaqs}
@@ -95,7 +100,7 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({
       <Breadcrumbs
         items={[
           { label: 'Locations', href: '/locations/' },
-          { label: cityData.state },
+          { label: cityData.state, href: matchedState?.path },
           { label: cityData.city },
         ]}
       />

@@ -12,6 +12,9 @@ import {
 } from '../types';
 import { NURSERY_IMAGES } from './nurseryImages';
 
+export { PLANT_SPECIES } from './plantSpeciesData';
+export { STATE_LOCATIONS } from './stateLocationsData';
+
 export const NURSERY_CONTACT = {
   businessName: 'Sri Gopala Krishna Nursery',
   tradeName: 'Kadiyam Plants Nursery',
@@ -427,6 +430,109 @@ export const BUYER_INDUSTRIES: IndustryBuyerData[] = [
       {
         question: 'How do you prevent pest transmission to corporate indoor facilities?',
         answer: 'All indoor plants undergo preventive biological washing and inspection before dispatch from our Kadiyam shade-net facilities.',
+      },
+    ],
+  },
+  {
+    id: 'home-terrace-garden-plants',
+    title: 'Home, Terrace & Villa Garden Plants',
+    slug: 'home-terrace-garden-plants',
+    path: '/home-terrace-garden-plants/',
+    heroTitle: 'Garden Plants for Homes, Villas & Terrace Gardens',
+    heroSubtitle: 'Handpicked fruit grafts, flowering puja shrubs, air-purifying indoor foliage, and lawn borders delivered direct from Kadiyam to homeowners in Visakhapatnam (Vizag), Srikakulam, and across Andhra Pradesh.',
+    overview: 'Homeowners creating kitchen orchards, balcony flower gardens, or villa lawns often struggle with weak root systems when buying marked-up roadside pots. Sourcing directly from Sri Gopala Krishna Nursery in Kadiyam gives families resilient grafted mangoes, seedless lemons, dwarf coconuts, hibiscus, jasmine, and acclimatized indoor houseplants prepared for effortless residential survival.',
+    keyProcurementRequirements: [
+      'Compact dwarf fruit varieties (Amrapali Mango, Gangabondam Coconut, Taiwan Guava) suited to tight yards & grow drums',
+      'Continuous puja & balcony flowers (Red Mandaram hibiscus, Gundu Malle, Bougainvillea)',
+      'Shade-acclimatized living room air purifiers (Areca Palm, ZZ Plant, Snake Plant, Peace Lily)',
+      'Clear planting, pot soil mix, and beginner watering guidance in English and Telugu',
+    ],
+    recommendedCategories: ['Fruit Plants & Commercial Grafts', 'Flowering & Fragrant Shrubs', 'Indoor & Air-Purifying Plants', 'Landscaping & Hedge Plants'],
+    caseStudyExample: {
+      scenario: 'Individual Villa & Coastal Terrace Garden Orders — Visakhapatnam (Madhurawada) & Srikakulam Town',
+      speciesSupplied: ['10 Dwarf & Backyard Fruit Grafts', '30 Jasmine, Hibiscus & Rose Borders', '25 Shade-Net Indoor Foliage Pots'],
+      logisticsHandling: 'Consolidated NH-16 van dispatch from Kadiyam directly to residential gate.',
+      result: 'Thriving home kitchen orchard & fragrant puja garden established within first monsoon season.',
+    },
+    procurementChecklist: [
+      'Note daily direct sunlight hours in balcony, terrace, or yard corner',
+      'Share container pot diameters or open soil bed dimensions via WhatsApp',
+      'Ask our Visakhapatnam/Kadiyam desk (+91 70136 81229) for combined NH-16 residential slots',
+    ],
+    faqs: [
+      {
+        question: 'Can residential homeowners order garden plants directly without ordering full trucks?',
+        answer: 'Yes! Residential villa owners, apartment associations, and home gardeners across Kadiyam, Rajahmundry, Kakinada, Visakhapatnam (Vizag), and Srikakulam can book consolidated nursery lots.',
+      },
+      {
+        question: 'Which fruit plants grow best in home terrace grow-bags or drums?',
+        answer: 'Grafted Amrapali Mango, Taiwan Pink Guava, Kagzi Seedless Lemon, Baramasi Jackfruit, and Anjeer fruit cleanly inside 20–24 inch terrace containers.',
+      },
+    ],
+  },
+  {
+    id: 'institutions-hospitals-greenbelt-plants',
+    title: 'Universities, Hospitals & CPCB Factory Greenbelts',
+    slug: 'institutions-hospitals-greenbelt-plants',
+    path: '/institutions-hospitals-greenbelt-plants/',
+    heroTitle: 'Plant Supply for Universities, Hospitals & Industrial CPCB Greenbelts',
+    heroSubtitle: 'Noise-dampening buffer canopies, medicinal campus parks, and dust-capturing avenue trees engineered for healthcare campuses, SEZs, schools, and factories.',
+    overview: 'Educational campuses, pharma plants, and multi-specialty hospitals require non-thorny, pollen-safe, hardy evergreen flora paired with CPCB 33% greenbelt compliance species. We supply tall 6–12 ft cured Neem, Pongamia, Ashok, Tabebuia, and calming therapeutic courtyard shrubs with full GST invoices and quantity verification.',
+    keyProcurementRequirements: [
+      'CPCB-approved native industrial dust and noise buffer species (Azadirachta, Pongamia, Ficus, Terminalia)',
+      'Low-maintenance campus courtyard hedges and shade seating groves',
+      'Clean non-thorny, child-safe plants near schools and hospital walkways',
+      'Standardized billing, batch photo logs, and scheduled truck offloads',
+    ],
+    recommendedCategories: ['Avenue & Shade Trees', 'Medicinal & Ayurvedic Plants', 'Landscaping & Hedge Plants', 'Indoor & Air-Purifying Plants'],
+    caseStudyExample: {
+      scenario: 'Coastal Industrial SEZ & Medical Campus Greening — Visakhapatnam Pharma City & Anakapalli',
+      speciesSupplied: ['2,400 Neem & Pongamia 8ft Saplings', '3,500 Terminalia, Bougainvillea & Hedge Rows', '450 Indoor Atrium Plants'],
+      logisticsHandling: 'Multi-phase 24ft covered truck dispatch scheduled for campus planting crews.',
+      result: 'On-time audit compliance with over 96% establishment during summer transition.',
+    },
+    procurementChecklist: [
+      'Share total greenbelt acreage or linear boundary meter count',
+      'Specify minimum pit height specs (4 ft vs 8 ft CPCB requirement)',
+      'Confirm water-tanker irrigation availability for early months',
+    ],
+    faqs: [
+      {
+        question: 'Do you provide CPCB greenbelt compliance tree species with GST billing?',
+        answer: 'Yes, we supply dense native species including Neem, Pongamia, Peltophorum, Terminalia, and Mahogany with official GST invoices and e-way bills nationwide.',
+      },
+    ],
+  },
+  {
+    id: 'highway-smart-city-plantation-plants',
+    title: 'Highways (NHAI), Smart Cities & Civic Parks',
+    slug: 'highway-smart-city-plantation-plants',
+    path: '/highway-smart-city-plantation-plants/',
+    heroTitle: 'Bulk Plants for Highways (NHAI), Smart Cities & Civic Parks',
+    heroSubtitle: 'High-volume drought-hardy median flowering shrubs, tall avenue shade rows, and urban park grasses produced in lakh-scale polybag runs in Kadiyam.',
+    overview: 'Infrastructure EPC contractors executing NHAI highway stretches, Smart City streetscapes, and urban forestry parks require colossal inventory depth, stem-height uniformity, and high drought endurance. Our open coastal field beds supply thousands of highway Bougainvillea, Nerium Oleander, Tecoma, Peltophorum, and Neem plants weekly.',
+    keyProcurementRequirements: [
+      'Massive single-run inventory of 10,000–1,00,000+ uniform median shrubs & trees',
+      'Anti-glare dense highway divider shrubs (Bougainvillea, Kaner/Nerium, Tecoma)',
+      'High survival tolerance against vehicle exhaust, erratic tanker watering & intense heat',
+      'Rapid fleet mobilization along Golden Quadrilateral NH-16 & NH-44 corridors',
+    ],
+    recommendedCategories: ['Avenue & Shade Trees', 'Flowering & Fragrant Shrubs', 'Ground Covers & Lawn Turf', 'Landscaping & Hedge Plants'],
+    caseStudyExample: {
+      scenario: 'NH-16 Highway Corridor & Smart Park Upgrade — North Andhra Pradesh & Odisha Border',
+      speciesSupplied: ['45,000 Median Bougainvillea & Nerium', '6,500 Neem, Peltophorum & Tabebuia Trees'],
+      logisticsHandling: 'Continuous fleet of 32ft highway trucks with staggered loading schedules.',
+      result: 'Dense anti-glare flowering dividers established safely across coastal highway zones.',
+    },
+    procurementChecklist: [
+      'Confirm tender item specifications (polybag size, height in cm/feet, species count)',
+      'Verify delivery unloading point intervals per kilometer along corridor',
+      'Book reserve monsoon/post-monsoon batch holding in advance',
+    ],
+    faqs: [
+      {
+        question: 'Which flowering shrubs survive best on Indian highway central medians?',
+        answer: 'Bougainvillea hybrids, Dwarf Nerium (Kaner), Tecoma Gaudichaudi, and Cascabela tolerate harsh road reflection heat, exhaust fumes, and intermittent tanker watering best.',
       },
     ],
   },
@@ -934,12 +1040,12 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     ],
   },
   {
-    city: 'Delhi NCR',
+    city: 'New Delhi',
     state: 'Delhi NCR',
     zone: 'Northern Capital Region',
-    slug: 'delhi-ncr',
-    path: '/wholesale-plants-india/delhi-ncr/',
-    title: 'Plant Nursery Supply in Delhi NCR | Sri Gopala Krishna Nursery Kadiyam',
+    slug: 'new-delhi',
+    path: '/wholesale-plants-india/delhi-ncr/new-delhi/',
+    title: 'Plant Nursery Supply in New Delhi & Gurugram | Sri Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Garden & wholesale plants supplied from Kadiyam to Delhi NCR, Gurugram, and Noida. Hardy avenue trees, palms, bougainvilleas, and farmhouse fruit grafts.',
     keywords: 'wholesale plants delhi ncr, plant nursery gurugram noida, kadiyam nursery delhi, avenue trees delhi',
     coordinates: { lat: 28.6139, lng: 77.209 },
@@ -1245,6 +1351,187 @@ export const CITY_LOCATIONS: CityLocationData[] = [
       {
         question: 'Are Kadiyam plants acclimatized for Gujarat summer heat?',
         answer: 'Yes, our plants are cultivated outdoors under full sub-tropical sun and build thick cuticle foliage that resists dry heat.'
+      }
+    ]
+  },
+  {
+    city: 'Tirupati',
+    state: 'Andhra Pradesh',
+    zone: 'Rayalaseema & Spiritual Hospitality Hub',
+    slug: 'tirupati',
+    path: '/wholesale-plants-india/andhra-pradesh/tirupati/',
+    title: 'Plant Nursery Supply in Tirupati | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Direct nursery & wholesale plants in Tirupati & Renigunta from Kadiyam. Temple puja flowers, avenues, mango grafts, Red Sandalwood, palms & home garden plants.',
+    keywords: 'nursery in tirupati, wholesale plants tirupati, temple flowering plants tirupati, mango grafts chittoor, sri gopala krishna nursery tirupati',
+    coordinates: { lat: 13.6288, lng: 79.4192 },
+    heroH1: 'Wholesale & Garden Plants in Tirupati — Direct from Kadiyam Nursery',
+    heroSub: 'Supplying temple landscaping trusts, Renigunta industrial corridors, resorts, Mango/citrus farms, and home gardens across Tirupati & Chittoor districts.',
+    localClimateAdvice: 'Tirupati experiences warm dry summer months backed by northeast monsoon showers. Fragrant puja jasmines, Plumeria Champa, Mango grafts, Neem, and drought-resilient avenue trees thrive exceptionally well.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Fragrant Temple & Puja Flora',
+        varieties: ['Gundu Malle Jasmine', 'Parijat (Night Jasmine)', 'Plumeria Champa', 'Red Hibiscus'],
+        whySuitable: 'Continuous devotional blossoms suited to Tirupati foothill microclimates.'
+      },
+      {
+        categoryName: 'Hospitality Palms & Orchard Saplings',
+        varieties: ['Foxtail Palm', 'Banganapalli Mango', 'Balaji Lemon', 'Red Sandalwood Saplings'],
+        whySuitable: 'Adapted naturally to Rayalaseema gravelly red soils and sunshine.'
+      }
+    ],
+    localBuyerSegments: ['Pilgrimage Hotels & Resorts near Alipiri & Renigunta', 'TUDA Townships & Educational Campuses', 'Chittoor District Mango Farmers', 'Residential Gardens in Tirupati'],
+    areasServed: ['Tirupati Urban', 'Renigunta', 'Chandragiri', 'Alipiri', 'Tiruchanur', 'Sri City SEZ', 'Srikalahasti'],
+    homeGardenHighlights: [
+      'Devotional Puja Gardens (Parijat, Tulsi, Mandaram, Jasmine & Vilvam)',
+      'Backyard Fruit Trees (Banganapalli & Totapuri Mango, Acid Lime)',
+      'Low-Water Courtyard Flowering Palms & Bougainvilleas',
+    ],
+    transitTime: '12 – 15 Hours via NH-16 Southern Expressway',
+    logisticsRoute: 'Direct overnight container freight along Kadiyam → Nellore → Naidupeta → Tirupati corridor.',
+    localFaqs: [
+      {
+        question: 'Do you supply fragrant temple flowering trees and sacred shrubs for Tirupati institutions?',
+        answer: 'Yes! We maintain large cultivated blocks of Parijatam, Champa (Plumeria), Bilva, Rudraksha, Nerium, Malle Jasmine, and Red Hibiscus tailored for temple campuses.'
+      }
+    ]
+  },
+  {
+    city: 'Nellore',
+    state: 'Andhra Pradesh',
+    zone: 'South Coastal AP Agricultural & NH-16 Hub',
+    slug: 'nellore',
+    path: '/wholesale-plants-india/andhra-pradesh/nellore/',
+    title: 'Plant Nursery Supply in Nellore | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Direct coastal plant nursery delivery from Kadiyam to Nellore, Krishnapatnam & Sri City SEZ. Acid lime citrus grafts, palms, avenue trees & home garden plants.',
+    keywords: 'nursery in nellore, plant nursery kadiyam to nellore, lemon plants nellore, industrial greenbelt krishnapatnam',
+    coordinates: { lat: 14.4426, lng: 79.9865 },
+    heroH1: 'Wholesale & Garden Plants in Nellore — Direct from Kadiyam Nursery',
+    heroSub: 'Fast NH-16 plant delivery for Krishnapatnam port industries, Gudur citrus farms, residential villas, and highway contractors across SPSR Nellore.',
+    localClimateAdvice: 'Nellore combines warm coastal humidity with citrus-friendly sandy-loam pockets, ideal for Balaji Lime, Coconut Hybrids, Casuarina windbreaks, and heat-tolerant avenue flora.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Coastal Industrial Trees & Hedges',
+        varieties: ['Conocarpus', 'Casuarina Equisetifolia', 'Azadirachta (Neem)', 'Foxtail Palm'],
+        whySuitable: 'Withstands humid coastal winds and industrial port heat.'
+      },
+      {
+        categoryName: 'Citrus, Coconut & Home Flowers',
+        varieties: ['Balaji Seedless Lemon', 'Hybrid Coconut', 'Bougainvillea', 'Mogra Jasmine'],
+        whySuitable: 'High fruit bearing in sandy loam and vivid sunny home blooms.'
+      }
+    ],
+    localBuyerSegments: ['Krishnapatnam Port & Industrial SEZs', 'Sri City / Tada Landscape Contractors', 'Citrus & Coconut Orchard Growers', 'Home Gardeners in Magunta Layout & Dargamitta'],
+    areasServed: ['Nellore City', 'Gudur', 'Kavali', 'Krishnapatnam', 'Tada / Sri City', 'Atmakur'],
+    homeGardenHighlights: [
+      'Home Balaji Lemon & Guava Fruit Kits',
+      'Heat-Hardy Compound Bougainvillea & Jasmine Shrubs',
+    ],
+    transitTime: '8 – 11 Hours via direct NH-16 highway freight',
+    logisticsRoute: 'Continuous straight-line NH-16 Golden Quadrilateral route via Ongole to Nellore.',
+    localFaqs: [
+      {
+        question: 'Can Krishnapatnam and Sri City factories book CPCB greenbelt tree batches from Kadiyam?',
+        answer: 'Yes, we regularly supply multi-thousand CPCB avenue, Neem, Pongamia, and windbreak saplings directly along NH-16 with GST billing.'
+      }
+    ]
+  },
+  {
+    city: 'Berhampur',
+    state: 'Odisha',
+    zone: 'South Odisha & Gopalpur Coastal Corridor',
+    slug: 'berhampur',
+    path: '/wholesale-plants-india/odisha/berhampur/',
+    title: 'Plant Nursery in Berhampur & Gopalpur (NH-16 Past Srikakulam) | Sri Gopala Krishna Nursery',
+    metaDesc: 'Overnight nursery & wholesale plant dispatch from Kadiyam past Srikakulam to Berhampur (Brahmapur) & Gopalpur-on-Sea. Coastal palms, mango grafts, coconuts & garden plants.',
+    keywords: 'nursery in berhampur, plant nursery brahmapur odisha, wholesale plants gopalpur, kadiyam nursery berhampur srikakulam corridor',
+    coordinates: { lat: 19.315, lng: 84.7941 },
+    heroH1: 'Wholesale & Garden Plants in Berhampur — Direct from Kadiyam Nursery',
+    heroSub: 'Serving Berhampur (Brahmapur), Chhatrapur, Gopalpur resorts, Paralakhemundi border, and retail nurseries immediately north of Srikakulam along NH-16.',
+    localClimateAdvice: 'Berhampur and Ganjam mirror North Coastal Srikakulam agro-climatic zones—requiring cyclone-resilient coconut palms, sturdy mango/kagzi orchards, Casuarina windbreaks, and tropical resort ornamentals.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Coastal Orchard & Plantation Trees',
+        varieties: ['East Coast Tall Coconut', 'Banganapalli & Amrapali Mango', 'Cashew & Kewda Companions', 'Taiwan Pink Guava'],
+        whySuitable: 'Ideal for Ganjam coastal sandy loam and monsoon-fed farms.'
+      },
+      {
+        categoryName: 'Resort Palms & Retail Nursery Lots',
+        varieties: ['Foxtail Palm', 'Areca Palm', 'Bougainvillea Grafts', 'Golden Bamboo'],
+        whySuitable: 'Popular across Gopalpur beachfront hotels and Berhampur garden shops.'
+      }
+    ],
+    localBuyerSegments: ['Gopalpur Coastal Resorts & Hotels', 'Berhampur Retail Nursery Dealerships', 'Ganjam Commercial Orchardists', 'Civic & Institutional Developments'],
+    areasServed: ['Berhampur (Brahmapur)', 'Gopalpur-on-Sea', 'Chhatrapur', 'Bhanjanagar', 'Paralakhemundi', 'Asika'],
+    homeGardenHighlights: [
+      'Wind-Resilient Dwarf Coconut, Mango & Lime Grafts',
+      'Cyclone-Hardy Hibiscus, Jasmine & Bougainvillea Front Yards',
+    ],
+    transitTime: '11 – 14 Hours overnight along NH-16 (beyond Srikakulam)',
+    logisticsRoute: 'Smooth continuous NH-16 route from Kadiyam via Visakhapatnam, Srikakulam, and Ichchapuram directly into Berhampur.',
+    localFaqs: [
+      {
+        question: 'Do trucks from Kadiyam via Vizag and Srikakulam continue directly to Berhampur retail nurseries?',
+        answer: 'Yes! Our North Andhra NH-16 freight corridor passes directly through Visakhapatnam and Srikakulam into Ichchapuram and Berhampur regularly.'
+      }
+    ]
+  },
+  {
+    city: 'Warangal',
+    state: 'Telangana',
+    zone: 'North Telangana Heritage & Smart City Hub',
+    slug: 'warangal',
+    path: '/wholesale-plants-india/telangana/warangal/',
+    title: 'Plant Nursery Supply in Warangal & Hanamkonda | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Overnight wholesale nursery plant supply from Kadiyam to Warangal, Hanamkonda & Kazipet. Avenue trees, smart city parks, mango/guava orchards & villa gardens.',
+    keywords: 'nursery in warangal, wholesale plants hanamkonda, kadiyam nursery warangal, avenue trees kazipet',
+    coordinates: { lat: 17.9689, lng: 79.5941 },
+    heroH1: 'Wholesale Plants in Warangal & Hanamkonda — Direct from Kadiyam',
+    heroSub: 'Delivering uniform smart-city avenue saplings, orchard grafts, and garden shrubs across Warangal, Hanamkonda, Kazipet, and Khammam routes.',
+    localClimateAdvice: 'Warangal’s interior summer warmth favors deep-rooted Peltophorum, Neem, Tabebuia, Drought-hardy Bougainvillea, Mango, and Sapota varieties.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Smart City Avenue & Park Flora',
+        varieties: ['Tabebuia Rosea', 'Conocarpus', 'Ficus Panda Topiary', 'Foxtail Palm'],
+        whySuitable: 'High heat resilience for urban avenues and NIT/university campuses.'
+      }
+    ],
+    localBuyerSegments: ['Smart City Contractors & KUDA Projects', 'University Campuses (NIT Warangal / KU)', 'Fruit Orchard Farmers', 'Retail Nurseries in Hanamkonda'],
+    transitTime: '8 – 11 Hours via Khammam–Mahabubabad or Suryapet Route',
+    logisticsRoute: 'Direct overnight truckloads crossing Khammam/Thorrur highways directly to Warangal.',
+    localFaqs: [
+      {
+        question: 'Can Khammam and Warangal retail nurseries book shared half-truck deliveries?',
+        answer: 'Yes! Because Khammam and Warangal share our direct inland corridor from Kadiyam, part-truckload consolidations arrive quickly.'
+      }
+    ]
+  },
+  {
+    city: 'Nagpur',
+    state: 'Maharashtra',
+    zone: 'Central India Orange & MIHAN Logistics Hub',
+    slug: 'nagpur',
+    path: '/wholesale-plants-india/maharashtra/nagpur/',
+    title: 'Wholesale Plants Supplier in Nagpur & Central India | Sri Gopala Krishna Nursery',
+    metaDesc: 'Wholesale Kadiyam landscaping plants, citrus/mango orchards, Miyawaki forestry saplings & MIHAN SEZ avenue trees dispatched to Nagpur, Wardha & Amravati.',
+    keywords: 'wholesale plants nagpur, plant nursery mihan nagpur, kadiyam plants nagpur vidarbha, avenue trees central india',
+    coordinates: { lat: 21.1458, lng: 79.0882 },
+    heroH1: 'Wholesale Plants in Nagpur & Central India — Direct from Kadiyam',
+    heroSub: 'Supplying MIHAN SEZ developers, Samruddhi highway contractors, residential townships, and orange-belt farmhouses across Vidarbha.',
+    localClimateAdvice: 'Nagpur experiences intense dry Central Indian heat—requiring deep root systems, Neem, Peltophorum, Pongamia, Bougainvillea, and pre-hardened palms.',
+    topSpeciesRecommended: [
+      {
+        categoryName: 'Central India Heat-Hardy Avenue Trees',
+        varieties: ['Azadirachta Neem', 'Pongamia', 'Alstonia', 'Tabebuia Argentea'],
+        whySuitable: 'Thrives across high summer temperatures in Vidarbha black/red soils.'
+      }
+    ],
+    localBuyerSegments: ['MIHAN & Hingna Industrial Greenbelts', 'Highway & Civic Greening Contractors', 'Township Builders along Wardha Road', 'Commercial Fruit Farmers'],
+    transitTime: '1.5 – 2 Days via NH-44 North–South Freight Expressway',
+    logisticsRoute: 'Fast NH-44 express highway dispatch crossing Telangana and Adilabad directly into Nagpur.',
+    localFaqs: [
+      {
+        question: 'Do you dispatch direct FTL trucks from Kadiyam to Nagpur MIHAN along NH-44?',
+        answer: 'Yes! Nagpur sits directly on our North-bound NH-44 corridor, keeping transit short and plants vigorous.'
       }
     ]
   },
@@ -2792,6 +3079,302 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    id: 'plants-per-acre-boq-spacing-calculator-guide-india',
+    title: 'How to Calculate Plant Quantities Per Acre, Highway Kilometer & Villa Garden (BOQ Guide)',
+    slug: 'plants-per-acre-boq-spacing-calculator-guide-india',
+    targetKeyword: 'how to calculate plants per acre and landscape BOQ quantities India',
+    category: 'Landscape Planning & BOQ',
+    readTime: '8 min read',
+    publishedDate: '2026-12-09',
+    author: 'Sri Gopala Krishna Nursery · Horticultural Planning Desk',
+    excerpt: 'Accurate spacing formulas and ready reference charts for landscape architects, farmers, and homeowners estimating avenue trees, hedges, groundcovers, mango orchards, and high-density guava blocks.',
+    toc: [
+      '1. The Standard Square vs. Triangular Spacing Formula',
+      '2. Fruit Orchard Density: Mango, Guava, Coconut & Pomegranate per Acre',
+      '3. Boundary Hedges, Privacy Bamboo & Compound Screens per 100 Running Feet',
+      '4. Groundcovers, Lawn Turf & Shrub Beds per 100 Square Feet',
+      '5. Adding a Smart Contingency Buffer for Mortality & Field Selection',
+    ],
+    keyTakeaways: [
+      'One acre equals 43,560 sq.ft; divide 43,560 by (row spacing × plant spacing in feet) to get exact stem count.',
+      'Boundary privacy hedges (Golden Bamboo, Areca, Eugenia) typically run 1.5 ft to 3 ft centers depending on bag girth.',
+      'Always factor a 5% site replacement reserve alongside uniform spare saplings on large commercial highways and township projects.',
+    ],
+    sections: [
+      {
+        heading: '1. The Standard Square vs. Triangular Spacing Formula',
+        body: [
+          'For every commercial orchard, CPCB greenbelt, and builder BOQ, one acre measures 43,560 square feet. Under a standard square grid, simply divide 43,560 by the product of Row Spacing × Plant Spacing (in feet). For example, 10×10 ft spacing yields 435 trees per acre, whereas 20×20 ft spacing yields 108 trees per acre.',
+          'When planting undulating hillsides or dense screen belts using staggered triangular geometry, multiply the square-grid total by 1.15 to account for tighter diagonal nesting—improving canopy cover faster.',
+        ],
+      },
+      {
+        heading: '2. Fruit Orchard Density: Mango, Guava, Coconut & Pomegranate per Acre',
+        body: [
+          'Traditional Banganapalli Mango at 30×30 ft calls for 48 grafts per acre, while modern high-density Amrapali Mango (10×10 ft) scales to 435 grafts. Similarly, commercial Taiwan Pink Guava farms adopt 10×10 ft or 12×8 ft (360–435 plants/acre), while East Coast Tall and Hybrid Coconuts sit best at 24×24 ft or 25×25 ft (68–75 seedlings/acre).',
+          'Before booking truckload dispatches from Kadiyam, align pit dimensions and drip emitter intervals with your exact orchard spacing map so seedlings enter soil promptly upon arrival.',
+        ],
+      },
+      {
+        heading: '3. Boundary Hedges, Privacy Bamboo & Compound Screens per 100 Running Feet',
+        body: [
+          'Homeowners in Visakhapatnam, Srikakulam, and Hyderabad often measure perimeter walls in running feet. Clipped hedges like Ficus, Eugenia, and Duranta pack neatly at 1.5 ft centers (~66–70 plants per 100 running feet) for instant seamless lines.',
+          'Tactile taller screens like Golden Bamboo, Multiplex Bamboo, and outdoor Areca clumps require wider 2.5 to 3 ft centers (~33–40 multi-stem bags per 100 running feet) to accommodate expanding culm clusters cleanly.',
+        ],
+      },
+      {
+        heading: '4. Groundcovers, Lawn Turf & Shrub Beds per 100 Square Feet',
+        body: [
+          'Dense flowering border beds of Ixora Dwarf, Pentas, Alternanthera, and Wedelia spaced at 12×12 inches require 100 plants per 100 sq.ft, while sparser 18×18 inch shrub beds need roughly 45 plants per 100 sq.ft. Rolled Mexican grass or Korean Selection No.1 lawn carpets cover approximately 1:1 square feet plus 8–10% edge trimming allowance.',
+        ],
+      },
+      {
+        heading: '5. Adding a Smart Contingency Buffer for Mortality & Field Selection',
+        body: [
+          'Experienced project managers routinely order 5% extra uniform polybag stock staged inside an on-site shade buffer corner during handover weeks. That small contingency prevents mismatched late top-ups months later when seasons shift.',
+        ],
+      },
+    ],
+    image: NURSERY_IMAGES.avenueTrees,
+    faqs: [
+      {
+        q: 'Can Sri Gopala Krishna Nursery verify my BOQ spreadsheet or home garden measurements before ordering?',
+        a: 'Yes! Share your running feet, square feet, or acreage on WhatsApp (+91 98665 94908 / Vizag Desk +91 70136 81229) and we verify exact stem quantities free of charge.',
+      },
+    ],
+  },
+  {
+    id: 'coastal-wind-salt-tolerant-trees-vizag-srikakulam-kakinada',
+    title: 'Best Salt-Tolerant & Cyclone-Resilient Plants for Visakhapatnam, Srikakulam & Kakinada',
+    slug: 'coastal-wind-salt-tolerant-trees-vizag-srikakulam-kakinada',
+    targetKeyword: 'salt tolerant wind resistant plants Visakhapatnam Srikakulam Kakinada',
+    category: 'Regional Nursery Guide',
+    readTime: '7 min read',
+    publishedDate: '2026-12-08',
+    author: 'Sri Gopala Krishna Nursery · Visakhapatnam & North Andhra Desk',
+    excerpt: 'Which palms, avenue trees, fruit grafts, and flowering shrubs shrug off salty Bay of Bengal sea winds and cyclonic squalls across Rushikonda, Bheemili, Kakinada, and Srikakulam.',
+    toc: [
+      '1. Why Coastal Salinity & Cyclone Shear Require Proven Delta Genetics',
+      '2. Top Salt-Tolerant Palms & Coastal Windbreak Trees',
+      '3. Tough Coastal Fruit Plants for Home & Farm Plots',
+      '4. Best Sea-Breeze Flowering Shrubs for Apartments & Resorts',
+      '5. Deep Staking & Wind-Hardening Protocols Before Monsoon',
+    ],
+    keyTakeaways: [
+      'Flexible-frond palms (Coconut, Foxtail, Bismarckia) and tough foliage trees (Sapota, Casuarina, Pongamia, Plumeria) bend rather than snapping during Bay of Bengal squalls.',
+      'Bougainvillea, Plumeria Champa, and Ixora bloom effortlessly even blocks away from Rushikonda and Srikakulam beaches.',
+    ],
+    sections: [
+      {
+        heading: '1. Why Coastal Salinity & Cyclone Shear Require Proven Delta Genetics',
+        body: [
+          'Along the Bay of Bengal crescent spanning Kakinada, Anakapalli, Visakhapatnam (Vizag), Vizianagaram, and Srikakulam, landscape plants face salty aerosol spray, sudden pre-monsoon squalls, and intense coastal sunlight. Tender highland hill-station ornamentals quickly scorch at the leaf margins if planted unprotected.',
+          'Because Sri Gopala Krishna Nursery grows across open fields in the coastal East Godavari delta belt at Kadiyam, our palms, fruit grafts, and flowering shrubs possess naturally toughened waxy leaf cuticles tailored for coastal survival.',
+        ],
+      },
+      {
+        heading: '2. Top Salt-Tolerant Palms & Coastal Windbreak Trees',
+        body: [
+          'For open coastal beaches, resorts, and villa boundaries: Casuarina equisetifolia acts as a living frontline wind filter; East Coast Tall and Deccan Hybrid Coconut provide towering stability; while Foxtail Palms, Bismarckia Silver Palms, Pongamia (Kanuga), and Terminalia mantaly add architectural beauty that sheds wind gusts smoothly.',
+        ],
+      },
+      {
+        heading: '3. Tough Coastal Fruit Plants for Home & Farm Plots',
+        body: [
+          'Coastal Andhra backyards and upland farms thrive with Kalipatti/Pala Sapota (virtually salt-immune evergreen fruit), Banganapalli & Suvarnarekha Mango, Taiwan Pink Guava, Jamun, and Gangabondam Dwarf Coconut.',
+        ],
+      },
+      {
+        heading: '4. Best Sea-Breeze Flowering Shrubs for Apartments & Resorts',
+        body: [
+          'Across Beach Road balconies, Bheemili cliff villas, and Srikakulam courtyards, Bougainvillea (magenta, white, torch glow), Plumeria obtusa (Frangipani), Desi Red Mandaram Hibiscus, Oleander, and coastal Spider Lily remain vivid almost year-round.',
+        ],
+      },
+      {
+        heading: '5. Deep Staking & Wind-Hardening Protocols Before Monsoon',
+        body: [
+          'Anchor tall 8–14 ft newly planted palms and trees with triangular padded bamboo or timber stakes during their first two seasons so fine feeder roots lock firmly into coastal red or sandy soil before cyclones arrive.',
+        ],
+      },
+    ],
+    image: NURSERY_IMAGES.palmsSpecimens,
+    faqs: [
+      {
+        q: 'Which fruit tree thrives closest to sea spray in Visakhapatnam and Srikakulam?',
+        a: 'East Coast Tall & Dwarf Coconuts followed by Kalipatti Sapota and Guava show the strongest tolerance against coastal sea breeze salinity.',
+      },
+    ],
+  },
+  {
+    id: 'retail-nursery-vs-direct-kadiyam-grower-sourcing',
+    title: 'Retail Nursery vs Direct Kadiyam Grower Supply: How Home Gardeners, Builders & Resellers Choose',
+    slug: 'retail-nursery-vs-direct-kadiyam-grower-sourcing',
+    targetKeyword: 'wholesale nursery vs retail nursery sourcing direct from Kadiyam',
+    category: 'Procurement Guide',
+    readTime: '6 min read',
+    publishedDate: '2026-12-07',
+    author: 'Sri Gopala Krishna Nursery · Wholesale & Trade Desk',
+    excerpt: 'Understand the root health, variety freshness, multi-tier packaging, and cost advantages of sourcing directly from Kadiyam growers compared to third-party highway resellers.',
+    toc: [
+      '1. Why Most Roadside Nurseries Trace Stock Back to Kadiyam',
+      '2. Root-Bound Pots vs. Fresh Field-Grown Nursery Stock',
+      '3. Access to 500+ True-to-Type Grafts & Mature Specimen Trees',
+      '4. How Retail Nurseries Partner with Sri Gopala Krishna Nursery',
+    ],
+    keyTakeaways: [
+      'Roadside retail stalls often hold stock for months inside small bags causing circling roots; direct farm sourcing delivers active fresh flush.',
+      'Both home estate families combining multi-plant lists and local nursery retailers benefit from true-to-type mother-block provenance.',
+    ],
+    sections: [
+      {
+        heading: '1. Why Most Roadside Nurseries Trace Stock Back to Kadiyam',
+        body: [
+          'Kadiyam in East Godavari is the horticultural powerhouse supplying thousands of retail garden shops from Visakhapatnam and Srikakulam to Hyderabad, Bengaluru, and Odisha. Each time a plant changes hands across regional depots, root drying, transit bruising, and tiered markups accumulate.',
+        ],
+      },
+      {
+        heading: '2. Root-Bound Pots vs. Fresh Field-Grown Nursery Stock',
+        body: [
+          'Saplings kept sitting on concrete retail slabs for 6–12 months frequently develop coiled root balls that stall once planted in the ground. Direct dispatch from our fertile Godavari silt beds gives buyers vigorously rooted plants lifted right on peak vigor.',
+        ],
+      },
+      {
+        heading: '3. Access to 500+ True-to-Type Grafts & Mature Specimen Trees',
+        body: [
+          'Instead of settling for whatever 20 items sit at a small roadside corner stand, direct sourcing opens full selection across 500+ fruit cultivars, rare multi-color grafted Bougainvilleas, curated 12–18 ft Foxtail Palms, architectural Ficus topiaries, and indoor houseplants.',
+        ],
+      },
+      {
+        heading: '4. How Retail Nurseries Partner with Sri Gopala Krishna Nursery',
+        body: [
+          'We proudly act as the backend grower for established garden centers across Andhra Pradesh, Telangana, Odisha, Karnataka, and Maharashtra—shipping neatly labeled, retail-ready potted stock that sells fast with minimal shelf loss.',
+        ],
+      },
+    ],
+    image: NURSERY_IMAGES.wholesaleTruckLoading,
+    faqs: [
+      {
+        q: 'Can retail plant shop owners visit Sri Gopala Krishna Nursery in Kadiyam to tag stock monthly?',
+        a: 'Yes! Resellers frequently visit our Veeravaram Road nursery blocks or join live WhatsApp video walk-throughs to select fast-moving seasonal mixed loads.',
+      },
+    ],
+  },
+  {
+    id: 'how-to-inspect-grafted-fruit-saplings-quality-checklist',
+    title: 'How to Inspect Grafted Fruit Plants & Wholesale Avenue Saplings Before Buying',
+    slug: 'how-to-inspect-grafted-fruit-saplings-quality-checklist',
+    targetKeyword: 'how to check quality of grafted fruit plants and nursery saplings',
+    category: 'Quality Standards',
+    readTime: '7 min read',
+    publishedDate: '2026-12-06',
+    author: 'Sri Gopala Krishna Nursery · Technical Quality Team',
+    excerpt: 'A practical 6-point botanical inspection checklist covering graft union strength, polybag root coil signs, trunk taper, pest screening, and acclimatization before releasing dispatch payment.',
+    toc: [
+      '1. Inspecting the Graft Union Height & Callus Healing',
+      '2. Checking Stem Taper, Collar Thickness & Straight Leader',
+      '3. Spot-Checking Root Health Without Pulling Out the Sapling',
+      '4. Foliage Screening: Sun Hardening vs. Heavy Shade Stretch',
+      '5. Verifying Moisture & Burlap Integrity Upon Truck Arrival',
+    ],
+    keyTakeaways: [
+      'A healthy mango or sapota graft union sits 6–10 inches above soil level with clean flushed bark—never swollen, cracked, or strangled by leftover polythene tape.',
+      'Root balls should hold intact when gently cupped, without dense circling taproots protruding lazily out bottom drain holes.',
+    ],
+    sections: [
+      {
+        heading: '1. Inspecting the Graft Union Height & Callus Healing',
+        body: [
+          'When sourcing commercial Mango, Guava, or Sapota plants, look directly at the union point where the variety scion meets the hardy rootstock. Ensure old grafting strip polythene has been unwrapped cleanly so growing bark does not choke, and reject grafts placed right at soil dirt line where splash rot can enter.',
+        ],
+      },
+      {
+        heading: '2. Checking Stem Taper, Collar Thickness & Straight Leader',
+        body: [
+          'For Avenue trees like Tabebuia, Peltophorum, and Neem, judge strength not purely by floppy total height tied tightly to bamboo sticks, but by stem thickness (caliper) near the collar. Trees with stout tapering trunks stand proudly outdoors once stakes loosen.',
+        ],
+      },
+      {
+        heading: '3. Spot-Checking Root Health Without Pulling Out the Sapling',
+        body: [
+          'Check polybag sidewalls and base holes: crisp white-tan active feeder roots indicate young lively growth, whereas blackened mushy soil or thick coiled knots poking far below bags signal older root-bound batches.',
+        ],
+      },
+      {
+        heading: '4. Foliage Screening: Sun Hardening vs. Heavy Shade Stretch',
+        body: [
+          'Match nursery growing conditions to your destination: outdoor fruit and avenue trees should exhibit compact sun-toughened internodes grown under open sky, whereas living-room indoor plants (Fiddle Leaf Fig, Peace Lily, Aglaonema) must come conditioned under 75% shade polyhouses.',
+        ],
+      },
+      {
+        heading: '5. Verifying Moisture & Burlap Integrity Upon Truck Arrival',
+        body: [
+          'Upon delivery arrival, randomly inspect center-stack crates as well as tailgate rows. Healthy batches unpack cool to touch with crisp leaf turgor and undamaged intact soil balls.',
+        ],
+      },
+    ],
+    image: NURSERY_IMAGES.fruitGrafts,
+    faqs: [
+      {
+        q: 'Does Sri Gopala Krishna Nursery share live field inspection photos or video before loading trucks?',
+        a: 'Always! Our dispatch team sends time-stamped field batch images showing trunk height, polybag diameter, and leaf vigor prior to final loading.',
+      },
+    ],
+  },
+  {
+    id: 'balcony-terrace-fruit-flowering-garden-plants-andhra-pradesh',
+    title: 'Best Fruit & Flowering Plants for Terrace Gardens & Home Pots in Andhra Pradesh',
+    slug: 'balcony-terrace-fruit-flowering-garden-plants-andhra-pradesh',
+    targetKeyword: 'best terrace garden fruit and flowering plants Andhra Pradesh Vizag',
+    category: 'Home Garden Guide',
+    readTime: '6 min read',
+    publishedDate: '2026-12-05',
+    author: 'Sri Gopala Krishna Nursery · Home & Terrace Advisory',
+    excerpt: 'Transform sunny coastal rooftops and apartment balconies in Visakhapatnam, Srikakulam, Kakinada, and Vijayawada using dwarf grafted fruits, potting mixes, and daily puja flowers.',
+    toc: [
+      '1. Top Dwarf Container Fruit Plants That Bear Early on Rooftops',
+      '2. Non-Stop Balcony & Puja Flowers for Andhra Sunlight',
+      '3. Lightweight Terracing Soil Formula (Soil, Cocopeat & Vermicompost)',
+      '4. Waterproof Elevation & Drip Watering Tips',
+    ],
+    keyTakeaways: [
+      'Lightweight potting media blending fertile red loam, buffered cocopeat, and vermicompost keeps concrete roofs light while maximizing container root oxygenation.',
+      'Amrapali Mango, Taiwan Pink Guava, Kagzi Seedless Lemon, and Dragon Fruit thrive vibrantly on sunlit coastal terraces.',
+    ],
+    sections: [
+      {
+        heading: '1. Top Dwarf Container Fruit Plants That Bear Early on Rooftops',
+        body: [
+          'Apartment and villa homeowners across Visakhapatnam, Srikakulam, Vijayawada, and Rajahmundry no longer need half-acre plots for fresh home fruit. Compact dwarf grafts—such as Amrapali Mango, Taiwan Pink Guava, Thailand Seedless Lemon, Baramasi Sweet Lime, Anjeer (Fig), and Barbados Cherry—produce sweet harvests inside 18–24 inch breathable grow bags or HDPE drums.',
+        ],
+      },
+      {
+        heading: '2. Non-Stop Balcony & Puja Flowers for Andhra Sunlight',
+        body: [
+          'Pair edible containers with fragrant puja staples: Gundu Malle Jasmine, Desi Red & Hybrid Hibiscus, Cascading Dwarf Bougainvillea, Rajnigandha Tuberoses, and Crossandra (Kanakambaram) in 12-inch sunlit containers.',
+        ],
+      },
+      {
+        heading: '3. Lightweight Terracing Soil Formula (Soil, Cocopeat & Vermicompost)',
+        body: [
+          'Pure heavy garden clay compacts quickly inside rooftop tubs and stresses roof slabs. Blend 40% loose red loam, 30% washed low-EC cocopeat, 20% enriched vermicompost, and 10% neem cake + cinder/sand for crisp drainage through peak coastal rains.',
+        ],
+      },
+      {
+        heading: '4. Waterproof Elevation & Drip Watering Tips',
+        body: [
+          'Always rest terrace planters on elevated PVC pot stands or bricks so cooling air circulates underneath, protecting roof waterproofing and keeping mosquito pooling zero.',
+        ],
+      },
+    ],
+    image: NURSERY_IMAGES.flowerSlide,
+    faqs: [
+      {
+        q: 'Where can homeowners in Vizag or Srikakulam get starter rooftop fruit and flower bundles?',
+        a: 'Call or WhatsApp our regional desk at +91 70136 81229 or +91 98665 94908 to combine curated terrace fruit, jasmine, and hibiscus batches cleanly onto regional deliveries.',
+      },
+    ],
+  },
 ];
 
 export const FEATURED_PLANTS: PlantItem[] = [
@@ -2902,56 +3485,176 @@ export const FEATURED_PLANTS: PlantItem[] = [
 export const SERVICES: ServiceItem[] = [
   {
     id: 'landscaping-solutions',
-    title: 'Landscaping',
-    subtitle: 'Complete botanical sourcing for resorts, townships & public spaces',
-    description: 'We partner with landscape architects, civil contractors, and developers to fulfill entire Bill of Quantities (BOQs)—from specimen palms and boulevard shade trees to layered ground covers.',
+    slug: 'landscaping-solutions',
+    path: '/services/landscaping-solutions/',
+    title: 'Landscaping Plant Sourcing & BOQ Supply',
+    subtitle: 'Complete botanical sourcing for resorts, townships, villas & public spaces',
+    description:
+      'We partner with landscape architects, civil contractors, and developers to fulfill entire Bill of Quantities (BOQs)—from specimen palms and boulevard shade trees to layered ground covers.',
+    metaTitle: 'Landscaping Plant Supply & BOQ Sourcing Services | Sri Gopala Krishna Nursery Kadiyam',
+    metaDesc:
+      'Full-spectrum landscaping plant curation and bulk BOQ fulfillment directly from Sri Gopala Krishna Nursery, Kadiyam. Serving resorts, gated communities & public parks in Vizag, AP & Pan-India.',
+    keywords:
+      'landscaping plant supplier India, landscape BOQ sourcing Kadiyam, resort landscaping plants Vizag, villa garden landscaping Srikakulam',
+    overview:
+      'Modern commercial developments, boutique coastal resorts, residential townships, and urban villas depend on synchronized multi-species sourcing. Instead of chasing dozens of fragmented small suppliers, landscape architects submit complete softscape Bill of Quantities directly to Sri Gopala Krishna Nursery for unified Kadiyam field harvesting, root curing, and phase-wise truckload scheduling.',
     features: [
       'Site-specific plant curation matched to regional sun and soil profiles',
       'Mature 10–25 ft root-balled palms and uniform avenue trees',
       'Phased delivery staging synchronized with civil landscape schedules',
       'Batch inspection and tagging directly at our Kadiyam fields',
     ],
+    processSteps: [
+      {
+        step: 'BOQ Verification & Substitution Advisory',
+        detail: 'Submit species height, bag diameter, and local climate requirements; our horticulturists match exact field batches and recommend tougher regional alternatives where needed.',
+      },
+      {
+        step: 'Root-Ball Pruning & Batch Tagging',
+        detail: 'Field-grown specimens undergo staggered root-pruning weeks ahead of lifting, then receive live WhatsApp photo & height confirmation before loading.',
+      },
+      {
+        step: 'Phase-Wise Synchronized Dispatch',
+        detail: 'Avenue trees, shrubs, palms, and turf arrive on site in exact civil work sequence via dedicated ventilated trucks.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can you fulfill mixed multi-species landscaping BOQs in a single highway container truck?',
+        answer: 'Yes! Using tiered wooden frames inside 20ft to 32ft trucks, heavy root-balled palms load safely along the floor deck while delicate shrubs and groundcovers travel smoothly on cushioned upper tiers.',
+      },
+    ],
     image: NURSERY_IMAGES.resortLandscape,
     ctaText: 'Discuss Landscape Supply',
   },
   {
     id: 'wholesale-plant-supply',
-    title: 'Wholesale Plant Supply',
-    subtitle: 'Direct farm-gate bulk orders delivered across India',
-    description: 'Order directly from our Godavari fertile acres at transparent grower pricing. Our experienced loading crews hydrate roots, burlap-wrap root balls, and stack multi-tier trucks safely.',
+    slug: 'wholesale-plant-supply',
+    path: '/services/wholesale-plant-supply/',
+    title: 'Wholesale Plant Supply & Pan-India Freight',
+    subtitle: 'Direct farm-gate bulk orders delivered across 28+ Indian states',
+    description:
+      'Order directly from our Godavari fertile acres at transparent grower pricing. Our experienced loading crews hydrate roots, burlap-wrap root balls, and stack multi-tier trucks safely.',
+    metaTitle: 'Wholesale Plant Supply & Interstate Logistics | Kadiyam Plants Nursery',
+    metaDesc:
+      'Direct grower-rate wholesale plant supply from Kadiyam across 28+ states. Full & part truckload highway logistics with moisture polymer protection, GST invoices & e-way bills.',
+    keywords:
+      'wholesale plant supply Kadiyam, bulk plant transport India, FTL PTL nursery logistics, wholesale nursery supplier Andhra Pradesh',
+    overview:
+      'With 25+ years of Kadiyam nursery infrastructure near NH-16 Golden Quadrilateral and Rajahmundry transport terminals, Sri Gopala Krishna Nursery ships thousands of healthy plants weekly to retail nurseries, infrastructure builders, and orchardists nationwide.',
     features: [
       'Competitive grower-direct wholesale tiers across 500+ species',
       'Moisture polymer root wrapping and protective wooden separators',
       'Full truckload (FTL) & part truckload (PTL) highway corridors',
       'Official GST tax invoices and interstate e-way documentation',
     ],
+    processSteps: [
+      {
+        step: 'Pre-Dispatch Hydration & Pest Wash',
+        detail: 'Selected stock receives clean root saturation and organic neem pest screening prior to bay staging.',
+      },
+      {
+        step: 'Moisture-Sealed Multi-Tier Loading',
+        detail: 'Root balls are burlap-secured and interleaved neatly across ventilated multi-deck truck racks without stem crushing.',
+      },
+      {
+        step: 'Continuous Route Tracking & Receiving Guidance',
+        detail: 'Buyers receive driver tracking numbers, GST tax invoices, e-way bills, and unloading receiving instructions.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What truck sizes do you arrange for bulk plant deliveries nationwide?',
+        answer: 'We mobilize local Bolero/Eicher vans across Coastal Andhra (Vizag, Srikakulam, Kakinada) and dedicated 14ft, 20ft, 24ft, and 32ft highway containers Pan-India.',
+      },
+    ],
     image: NURSERY_IMAGES.wholesaleTruckLoading,
     ctaText: 'Request Wholesale Quote',
   },
   {
     id: 'vertical-gardening',
-    title: 'Vertical Gardening',
+    slug: 'vertical-gardening',
+    path: '/services/vertical-gardening/',
+    title: 'Vertical Gardening & Bio-Wall Plants',
     subtitle: 'Fibrous-rooted living wall species acclimatized for green facades',
-    description: 'Purpose-grown Syngonium, Philodendron, Ferns, and Chlorophytum batches bred in breathable coco-rich plugs for modular geo-textile green walls and architectural bio-facades.',
+    description:
+      'Purpose-grown Syngonium, Philodendron, Ferns, and Chlorophytum batches bred in breathable coco-rich plugs for modular geo-textile green walls and architectural bio-facades.',
+    metaTitle: 'Vertical Garden Plants Wholesale & Bio-Wall Plugs | Sri Gopala Krishna Nursery',
+    metaDesc:
+      'Coco-plug acclimatized Syngonium, Philodendron, Ferns, Schefflera & Golden Pothos for vertical green walls in corporate lobbies, hotels & apartments nationwide.',
+    keywords:
+      'vertical garden plants wholesale India, bio wall plants Kadiyam, green facade plant supplier Vizag Hyderabad Bengaluru',
+    overview:
+      'Modular felt pockets and interlocking vertical garden planters fail quickly if packed with heavy field clay stock. Our polyhouse units raise vigorous vertical wall plant runs inside porous cocopeat-rich root plugs engineered for high vertical oxygen retention, uniform foliar texture, and rapid root knitting.',
     features: [
       'Compact root plugs sized cleanly for vertical felt pockets',
       'Sun-matched and shade-matched living wall plant palettes',
       'Dense evergreen color patterns for interior & exterior facades',
       'Technical planting & drip-schedule advice for contractors',
     ],
+    processSteps: [
+      {
+        step: 'Light Exposure Profiling',
+        detail: 'Separate shady lobby green wall runs (Peace Lily, Fern, Philodendron, Aglaonema) from bright exterior compound walls (Alternanthera, Rhoeo, Portulaca, Duranta).',
+      },
+      {
+        step: 'Soilless Cocopeat Root Conditioning',
+        detail: 'Cultivated inside lightweight breathable media so pockets never sag or choke drip lines.',
+      },
+      {
+        step: 'Crate-Protected Dispatch',
+        detail: 'Dispatched inside rigid breathable trays to reach Bengaluru, Mumbai, Hyderabad, and Visakhapatnam walls intact.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How many plants are normally needed per square foot of vertical living green wall?',
+        answer: 'Standard pocket spacing requires 3 to 4 compact 4-inch polybag/plug plants per square foot depending on pocket density and foliage coverage speed.',
+      },
+    ],
     image: NURSERY_IMAGES.verticalGreenwall,
     ctaText: 'Enquire About Green Walls',
   },
   {
     id: 'plant-supply-maintenance',
-    title: 'Plant Supply & Maintenance',
-    subtitle: 'Acclimatization, soil conditioning & ongoing plant care guidance',
-    description: 'Beyond dispatching healthy stock, our master nurserymen advise commercial campuses, estates, and retail nurseries on receiving hydration, soil preparation, and seasonal nutrition.',
+    slug: 'plant-supply-maintenance',
+    path: '/services/plant-supply-maintenance/',
+    title: 'Plant Acclimatization, Orchard & Garden Care Advisory',
+    subtitle: 'Soil conditioning, planting protocols & ongoing horticultural support',
+    description:
+      'Beyond dispatching healthy stock, our master nurserymen advise commercial campuses, estates, homeowners, and retail nurseries on receiving hydration, soil preparation, and seasonal nutrition.',
+    metaTitle: 'Nursery Plant Care, Soil Prep & Orchard Maintenance Guidance | Kadiyam Plants Nursery',
+    metaDesc:
+      'Expert Kadiyam horticultural support for post-transit recovery, coastal Vizag & Srikakulam soil prep, orchard pruning, and low-mortality landscape establishment.',
+    keywords:
+      'nursery plant aftercare India, garden soil preparation Kadiyam, mango orchard maintenance advisory AP, transplant shock recovery',
+    overview:
+      'A healthy nursery batch is step one; proper soil drainage, pit aeration, root-ball unpacking, and early watering rhythm guarantee over 95% long-term vitality. Every commercial builder, estate gardener, and homeowner ordering from Sri Gopala Krishna Nursery receives direct guidance from our Kadiyam horticultural team.',
     features: [
       'Receiving & shade-rest protocols after long-distance transit',
       'Soil pit preparation guidelines and organic manure schedules',
       'Pruning cycles and integrated organic pest protection advice',
       'Direct WhatsApp support with our senior Kadiyam horticulturists',
+    ],
+    processSteps: [
+      {
+        step: 'Pre-Arrival Site Readiness Guide',
+        detail: 'Pit dimensions, neem-cake mixing ratios, and shaded staging zone plans sent ahead of truck dispatch.',
+      },
+      {
+        step: 'Safe Installation & Staking Checklist',
+        detail: 'Clear height-to-collar planting depth rules, wind-staking instructions for coastal areas, and drainage checks.',
+      },
+      {
+        step: 'Direct Photo Troubleshooting on WhatsApp',
+        detail: 'Post-planting leaf curl, monsoon drainage, or seasonal feeding questions answered promptly by our nursery agronomists.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do homeowners in Vizag and Srikakulam get advice on watering and potting soil?',
+        answer: 'Yes! Whether you book commercial site batches or residential garden kits, our team advises freely on sunlight match, loose potting mix ratios, and seasonal pruning.',
+      },
     ],
     image: NURSERY_IMAGES.nurseryCare,
     ctaText: 'Consult Our Horticulturists',

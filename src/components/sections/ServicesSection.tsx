@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SERVICES } from '../../data/nurseryData';
+import { Link } from '../../context/RouterContext';
 
 interface ServicesSectionProps {
   onOpenQuoteModal: (serviceName?: string) => void;
@@ -67,7 +68,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenQuoteMod
                 </div>
               </div>
 
-              <div className="px-6 sm:px-8 pb-7">
+              <div className="px-6 sm:px-8 pb-7 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => onOpenQuoteModal(service.title)}
@@ -76,6 +77,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenQuoteMod
                   <span>{service.ctaText}</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
+                <Link
+                  href={service.path}
+                  className="text-xs font-semibold text-[#4F8A2C] hover:underline"
+                >
+                  Service Specs →
+                </Link>
               </div>
             </article>
           ))}

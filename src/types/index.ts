@@ -32,12 +32,65 @@ export interface PlantCategory {
 
 export interface ServiceItem {
   id: string;
+  slug: string;
+  path: string;
   title: string;
   subtitle: string;
   description: string;
+  metaTitle?: string;
+  metaDesc?: string;
+  keywords?: string;
+  overview?: string;
   features: string[];
+  processSteps?: { step: string; detail: string }[];
+  faqs?: { question: string; answer: string }[];
   image: string;
   ctaText: string;
+}
+
+export interface PlantSpeciesDetail {
+  id: string;
+  slug: string;
+  name: string;
+  botanicalName: string;
+  localNames: string;
+  categorySlug: string;
+  categoryLabel: string;
+  image: string;
+  headline: string;
+  summary: string;
+  horticulturalOverview: string;
+  sunlight: string;
+  waterNeed: string;
+  soilType: string;
+  matureHeight: string;
+  recommendedSpacing: string;
+  plantsPerAcreOrUnit: string;
+  containerSizes: string[];
+  idealFor: string[];
+  coastalAndhraSuitability: string;
+  plantationCareSteps: string[];
+  keywords: string;
+  faqs: { question: string; answer: string }[];
+}
+
+export interface StateLocationData {
+  slug: string;
+  state: string;
+  zone: string;
+  path: string;
+  title: string;
+  metaDesc: string;
+  keywords: string;
+  heroH1: string;
+  heroSub: string;
+  transitTime: string;
+  highwayCorridors: string;
+  regionalClimateNotes: string;
+  keyDistrictsServed: string[];
+  recommendedCategories: { name: string; slug: string; whyFits: string }[];
+  homeGardenAndRetailNotes: string;
+  faqs: { question: string; answer: string }[];
 }
 
 export interface BlogArticleSection {

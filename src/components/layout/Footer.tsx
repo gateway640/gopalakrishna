@@ -84,7 +84,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-[#DFC07A] transition-colors">
+                <Link href="/garden-plants/" className="hover:text-[#DFC07A] transition-colors">
+                  Garden Plants &amp; Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/" className="hover:text-[#DFC07A] transition-colors">
                   Services
                 </Link>
               </li>
@@ -263,8 +268,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
             <Link href="/contact/" className="hover:text-white transition-colors">
               Nursery Policy & Inquiries
             </Link>
+            <Link href="/sitemap/" className="hover:text-white transition-colors">
+              HTML Directory
+            </Link>
             <a href="/sitemap.xml" className="hover:text-white transition-colors" target="_blank" rel="noopener">
-              Sitemap
+              XML Sitemap
             </a>
             <button
               type="button"

@@ -14,14 +14,14 @@ const PURPOSE_PLANTS = [
     id: 'mango',
     title: 'Mango Plants',
     subtitle: 'GI-tagged Banganapalli, Himayat & commercial grafts fruited in 2–3 seasons.',
-    href: '/wholesale-fruit-plants/',
+    href: '/plants/banganapalli-mango/',
     image: NURSERY_IMAGES.mangoSlide,
   },
   {
     id: 'coconut',
     title: 'Coconut Plants',
     subtitle: 'Early-bearing Tall × Dwarf Deccan hybrids for plantations and estates.',
-    href: '/wholesale-fruit-plants/',
+    href: '/plants/deccan-hybrid-coconut/',
     image: NURSERY_IMAGES.coconutSlide,
   },
   {

@@ -11,6 +11,9 @@ import {
   GALLERY_ITEMS,
   NURSERY_TEAM,
   PLANT_CATEGORIES,
+  PLANT_SPECIES,
+  SERVICES,
+  STATE_LOCATIONS,
 } from '../src/data/nurseryData';
 import {
   DEFAULT_OG_IMAGE_PATH,
@@ -150,7 +153,23 @@ interface SitemapEntry {
   images?: SitemapImage[];
 }
 
-const buildSitemapXml = (): string => {
+const serializeUrlset = (entries: SitemapEntry[]): string => {
+  const urlNodes = entries
+    .map((entry) => {
+      const imageNodes = (entry.images || [])
+        .map(
+          (img) =>
+            `\n    <image:image>\n      <image:loc>${escapeXml(img.loc)}</image:loc>\n      <image:title>${escapeXml(img.title)}</image:title>\n    </image:image>`
+        )
+        .join('');
+      return `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>${imageNodes}\n  </url>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urlNodes}\n</urlset>\n`;
+};
+
+const buildSitemaps = (): Record<string, string> => {
   const today = new Date().toISOString().slice(0, 10);
 
   const homeImages: SitemapImage[] = [
@@ -168,13 +187,19 @@ const buildSitemapXml = (): string => {
     new Map(homeImages.map((img) => [img.loc, img])).values()
   );
 
-  const entries: SitemapEntry[] = [
+  const mainEntries: SitemapEntry[] = [
     {
       loc: `${SITE_URL}/`,
       lastmod: today,
       changefreq: 'weekly',
       priority: '1.0',
       images: uniqueHomeImages,
+    },
+    {
+      loc: `${SITE_URL}/garden-plants/`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.96',
     },
     {
       loc: `${SITE_URL}/wholesale-plant-nursery-india/`,
@@ -195,33 +220,24 @@ const buildSitemapXml = (): string => {
       priority: '0.92',
     },
     {
-      loc: `${SITE_URL}/plant-catalogue/`,
-      lastmod: today,
-      changefreq: 'weekly',
-      priority: '0.92',
-      images: FEATURED_PLANTS.map((p) => ({
-        loc: toAbsoluteUrl(p.image),
-        title: `${p.name} (${p.botanicalName})`,
-      })),
-    },
-    {
-      loc: `${SITE_URL}/plant-categories/`,
-      lastmod: today,
-      changefreq: 'weekly',
-      priority: '0.88',
-    },
-    {
-      loc: `${SITE_URL}/locations/`,
+      loc: `${SITE_URL}/services/`,
       lastmod: today,
       changefreq: 'weekly',
       priority: '0.90',
     },
-    {
-      loc: `${SITE_URL}/blog/`,
+    ...SERVICES.map((s) => ({
+      loc: `${SITE_URL}${s.path}`,
       lastmod: today,
-      changefreq: 'weekly',
-      priority: '0.85',
-    },
+      changefreq: 'monthly' as const,
+      priority: '0.88',
+      images: [{ loc: toAbsoluteUrl(s.image), title: s.title }],
+    })),
+    ...BUYER_INDUSTRIES.map((ind) => ({
+      loc: `${SITE_URL}${ind.path}`,
+      lastmod: today,
+      changefreq: 'monthly' as const,
+      priority: '0.86',
+    })),
     {
       loc: `${SITE_URL}/about/`,
       lastmod: today,
@@ -244,72 +260,121 @@ const buildSitemapXml = (): string => {
       changefreq: 'monthly',
       priority: '0.82',
     },
+    {
+      loc: `${SITE_URL}/sitemap/`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.75',
+    },
   ];
 
-  for (const cat of PLANT_CATEGORIES) {
-    entries.push({
+  const categoryEntries: SitemapEntry[] = [
+    {
+      loc: `${SITE_URL}/plant-catalogue/`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.94',
+      images: FEATURED_PLANTS.map((p) => ({
+        loc: toAbsoluteUrl(p.image),
+        title: `${p.name} (${p.botanicalName})`,
+      })),
+    },
+    {
+      loc: `${SITE_URL}/plant-categories/`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.90',
+    },
+    ...PLANT_CATEGORIES.map((cat) => ({
       loc: `${SITE_URL}/${cat.slug}/`,
+      lastmod: today,
+      changefreq: 'weekly' as const,
+      priority: '0.88',
+      images: [{ loc: toAbsoluteUrl(cat.image), title: cat.name }],
+    })),
+  ];
+
+  const plantEntries: SitemapEntry[] = PLANT_SPECIES.map((sp) => ({
+    loc: `${SITE_URL}/plants/${sp.slug}/`,
+    lastmod: today,
+    changefreq: 'weekly' as const,
+    priority: '0.88',
+    images: [{ loc: toAbsoluteUrl(sp.image), title: `${sp.name} (${sp.botanicalName})` }],
+  }));
+
+  const locationEntries: SitemapEntry[] = [
+    {
+      loc: `${SITE_URL}/locations/`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.92',
+    },
+    ...STATE_LOCATIONS.map((st) => ({
+      loc: `${SITE_URL}${st.path}`,
+      lastmod: today,
+      changefreq: 'weekly' as const,
+      priority: st.slug === 'andhra-pradesh' ? '0.95' : '0.90',
+    })),
+    ...CITY_LOCATIONS.map((city) => {
+      const isPriorityRegional = [
+        'visakhapatnam',
+        'srikakulam',
+        'vizianagaram',
+        'kakinada',
+        'rajahmundry',
+        'tirupati',
+        'hyderabad',
+      ].includes(city.slug);
+      return {
+        loc: `${SITE_URL}${city.path}`,
+        lastmod: today,
+        changefreq: 'weekly' as const,
+        priority: isPriorityRegional ? '0.93' : '0.85',
+      };
+    }),
+  ];
+
+  const blogEntries: SitemapEntry[] = [
+    {
+      loc: `${SITE_URL}/blog/`,
       lastmod: today,
       changefreq: 'weekly',
       priority: '0.86',
-      images: [
-        {
-          loc: toAbsoluteUrl(cat.image),
-          title: cat.name,
-        },
-      ],
-    });
-  }
-
-  for (const ind of BUYER_INDUSTRIES) {
-    entries.push({
-      loc: `${SITE_URL}${ind.path}`,
-      lastmod: today,
-      changefreq: 'monthly',
-      priority: '0.85',
-    });
-  }
-
-  for (const city of CITY_LOCATIONS) {
-    const isPriorityRegional = ['visakhapatnam', 'srikakulam', 'vizianagaram', 'kakinada', 'rajahmundry', 'hyderabad'].includes(
-      city.slug
-    );
-    entries.push({
-      loc: `${SITE_URL}${city.path}`,
-      lastmod: today,
-      changefreq: 'weekly',
-      priority: isPriorityRegional ? '0.92' : '0.85',
-    });
-  }
-
-  for (const post of BLOG_POSTS) {
-    entries.push({
+    },
+    ...BLOG_POSTS.map((post) => ({
       loc: `${SITE_URL}/blog/${post.slug}/`,
       lastmod: post.publishedDate || today,
-      changefreq: 'monthly',
+      changefreq: 'monthly' as const,
       priority: '0.84',
-      images: [
-        {
-          loc: toAbsoluteUrl(post.image),
-          title: post.title,
-        },
-      ],
-    });
-  }
+      images: [{ loc: toAbsoluteUrl(post.image), title: post.title }],
+    })),
+  ];
 
-  const urlNodes = entries
-    .map((entry) => {
-      const imageNodes = (entry.images || [])
-        .map(
-          (img) =>
-            `\n    <image:image>\n      <image:loc>${escapeXml(img.loc)}</image:loc>\n      <image:title>${escapeXml(img.title)}</image:title>\n    </image:image>`
-        )
-        .join('');
-      return `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>${imageNodes}\n  </url>`;
-    })
+  const subSitemaps = [
+    'sitemap-main.xml',
+    'sitemap-categories.xml',
+    'sitemap-plants.xml',
+    'sitemap-locations.xml',
+    'sitemap-blogs.xml',
+  ];
+
+  const indexNodes = subSitemaps
+    .map(
+      (file) =>
+        `  <sitemap>\n    <loc>${SITE_URL}/${file}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`
+    )
     .join('\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urlNodes}\n</urlset>\n`;
+  const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexNodes}\n</sitemapindex>\n`;
+
+  return {
+    'sitemap.xml': sitemapIndexXml,
+    'sitemap-main.xml': serializeUrlset(mainEntries),
+    'sitemap-categories.xml': serializeUrlset(categoryEntries),
+    'sitemap-plants.xml': serializeUrlset(plantEntries),
+    'sitemap-locations.xml': serializeUrlset(locationEntries),
+    'sitemap-blogs.xml': serializeUrlset(blogEntries),
+  };
 };
 
 const run = () => {
@@ -325,13 +390,19 @@ const run = () => {
     '/contact/',
     '/plant-catalogue/',
     '/plant-categories/',
+    '/garden-plants/',
     '/wholesale-plant-nursery-india/',
     '/wholesale-plants-india/',
     '/wholesale-plant-supplier-india/',
+    '/services/',
     '/locations/',
     '/blog/',
+    '/sitemap/',
+    ...SERVICES.map((s) => s.path),
     ...PLANT_CATEGORIES.map((c) => `/${c.slug}/`),
+    ...PLANT_SPECIES.map((p) => `/plants/${p.slug}/`),
     ...BUYER_INDUSTRIES.map((i) => i.path),
+    ...STATE_LOCATIONS.map((s) => s.path),
     ...CITY_LOCATIONS.map((c) => c.path),
     ...BLOG_POSTS.map((p) => `/blog/${p.slug}/`),
   ];
@@ -353,12 +424,16 @@ const run = () => {
   const { html: html404 } = renderRouteHtml(template, '/404-not-found/');
   fs.writeFileSync(path.join(DIST_DIR, '404.html'), html404, 'utf-8');
 
-  // Generate fresh canonical sitemap.xml to both dist/ and public/
-  const sitemapXml = buildSitemapXml();
-  fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
-  fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
+  // Generate fresh canonical sitemap index & sub-sitemaps to both dist/ and public/
+  const sitemaps = buildSitemaps();
+  for (const [filename, content] of Object.entries(sitemaps)) {
+    fs.writeFileSync(path.join(DIST_DIR, filename), content, 'utf-8');
+    fs.writeFileSync(path.join(PUBLIC_DIR, filename), content, 'utf-8');
+  }
 
-  console.log(`Pre-rendered ${uniqueRoutes.length} canonical routes + 404.html and generated sitemap.xml.`);
+  console.log(
+    `Pre-rendered ${uniqueRoutes.length} canonical routes + 404.html and generated sitemap index + 5 sub-sitemaps.`
+  );
 };
 
 run();
