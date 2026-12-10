@@ -10,8 +10,10 @@ import {
   FEATURED_PLANTS,
   GALLERY_ITEMS,
   NURSERY_TEAM,
+  PILLAR_TOPICS,
   PLANT_CATEGORIES,
   PLANT_SPECIES,
+  REGIONAL_MATRIX_ROUTES,
   SERVICES,
   STATE_LOCATIONS,
 } from '../src/data/nurseryData';
@@ -201,6 +203,12 @@ const buildSitemaps = (): Record<string, string> => {
       changefreq: 'weekly',
       priority: '0.96',
     },
+    ...PILLAR_TOPICS.map((t) => ({
+      loc: `${SITE_URL}${t.path}`,
+      lastmod: today,
+      changefreq: 'weekly' as const,
+      priority: '0.95',
+    })),
     {
       loc: `${SITE_URL}/wholesale-plant-nursery-india/`,
       lastmod: today,
@@ -334,6 +342,18 @@ const buildSitemaps = (): Record<string, string> => {
     }),
   ];
 
+  const regionalEntries: SitemapEntry[] = REGIONAL_MATRIX_ROUTES.map((item) => {
+    const isTopCoastal = ['visakhapatnam', 'srikakulam', 'vizianagaram', 'kakinada', 'hyderabad'].includes(
+      item.citySlug
+    );
+    return {
+      loc: `${SITE_URL}${item.path}`,
+      lastmod: today,
+      changefreq: 'monthly' as const,
+      priority: isTopCoastal ? '0.88' : '0.82',
+    };
+  });
+
   const blogEntries: SitemapEntry[] = [
     {
       loc: `${SITE_URL}/blog/`,
@@ -355,6 +375,7 @@ const buildSitemaps = (): Record<string, string> => {
     'sitemap-categories.xml',
     'sitemap-plants.xml',
     'sitemap-locations.xml',
+    'sitemap-regional.xml',
     'sitemap-blogs.xml',
   ];
 
@@ -373,6 +394,7 @@ const buildSitemaps = (): Record<string, string> => {
     'sitemap-categories.xml': serializeUrlset(categoryEntries),
     'sitemap-plants.xml': serializeUrlset(plantEntries),
     'sitemap-locations.xml': serializeUrlset(locationEntries),
+    'sitemap-regional.xml': serializeUrlset(regionalEntries),
     'sitemap-blogs.xml': serializeUrlset(blogEntries),
   };
 };
@@ -398,12 +420,14 @@ const run = () => {
     '/locations/',
     '/blog/',
     '/sitemap/',
+    ...PILLAR_TOPICS.map((t) => t.path),
     ...SERVICES.map((s) => s.path),
     ...PLANT_CATEGORIES.map((c) => `/${c.slug}/`),
     ...PLANT_SPECIES.map((p) => `/plants/${p.slug}/`),
     ...BUYER_INDUSTRIES.map((i) => i.path),
     ...STATE_LOCATIONS.map((s) => s.path),
     ...CITY_LOCATIONS.map((c) => c.path),
+    ...REGIONAL_MATRIX_ROUTES.map((r) => r.path),
     ...BLOG_POSTS.map((p) => `/blog/${p.slug}/`),
   ];
 
@@ -432,7 +456,7 @@ const run = () => {
   }
 
   console.log(
-    `Pre-rendered ${uniqueRoutes.length} canonical routes + 404.html and generated sitemap index + 5 sub-sitemaps.`
+    `Pre-rendered ${uniqueRoutes.length} canonical routes + 404.html and generated sitemap index + ${Object.keys(sitemaps).length - 1} sub-sitemaps.`
   );
 };
 

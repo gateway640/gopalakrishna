@@ -24,6 +24,8 @@ import { StateLocationPage } from './pages/StateLocationPage';
 import { ServicesDirectoryPage } from './pages/ServicesDirectoryPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { GardenPlantsHubPage } from './pages/GardenPlantsHubPage';
+import { PillarTopicPage } from './pages/PillarTopicPage';
+import { RegionalSupplyPage } from './pages/RegionalSupplyPage';
 import { HtmlSitemapPage } from './pages/HtmlSitemapPage';
 import { ContactPage } from './pages/ContactPage';
 
@@ -35,6 +37,8 @@ import {
   STATE_LOCATIONS,
   SERVICES,
   BLOG_POSTS,
+  PILLAR_TOPICS,
+  REGIONAL_MATRIX_ROUTES,
   NURSERY_CONTACT,
 } from './data/nurseryData';
 import { ArrowLeft, MessageCircle } from 'lucide-react';
@@ -72,6 +76,26 @@ function AppContent() {
 
     if (currentPath === '/garden-plants/') {
       return <GardenPlantsHubPage onOpenQuoteModal={handleOpenQuoteModal} />;
+    }
+
+    const matchedPillarTopic = PILLAR_TOPICS.find((t) => t.path === currentPath);
+    if (matchedPillarTopic) {
+      return <PillarTopicPage topic={matchedPillarTopic} onOpenQuoteModal={handleOpenQuoteModal} />;
+    }
+
+    const matchedRegional = REGIONAL_MATRIX_ROUTES.find((r) => r.path === currentPath);
+    if (matchedRegional) {
+      const matchedRegionalCity = CITY_LOCATIONS.find((c) => c.slug === matchedRegional.citySlug);
+      if (matchedRegionalCity) {
+        return (
+          <RegionalSupplyPage
+            category={matchedRegional.category}
+            cityData={matchedRegionalCity}
+            routePath={matchedRegional.path}
+            onOpenQuoteModal={handleOpenQuoteModal}
+          />
+        );
+      }
     }
 
     if (currentPath === '/services/') {

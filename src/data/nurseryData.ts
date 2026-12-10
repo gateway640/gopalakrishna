@@ -11,9 +11,17 @@ import {
   TeamMember,
 } from '../types';
 import { NURSERY_IMAGES } from './nurseryImages';
+import { PLANT_SPECIES as BASE_PLANT_SPECIES } from './plantSpeciesData';
+import { PLANT_SPECIES_EXTRA } from './plantSpeciesExtra';
+import { STATE_LOCATIONS as BASE_STATE_LOCATIONS } from './stateLocationsData';
+import { STATE_LOCATIONS_EXTRA } from './stateLocationsExtra';
+import { CITY_LOCATIONS_EXTRA } from './cityCorridorsExtra';
+import { BLOG_POSTS_EXTRA } from './blogPostsExtra';
 
-export { PLANT_SPECIES } from './plantSpeciesData';
-export { STATE_LOCATIONS } from './stateLocationsData';
+export const PLANT_SPECIES = [...BASE_PLANT_SPECIES, ...PLANT_SPECIES_EXTRA];
+export const STATE_LOCATIONS = [...BASE_STATE_LOCATIONS, ...STATE_LOCATIONS_EXTRA];
+export { PILLAR_TOPICS } from './hubPagesData';
+export { REGIONAL_MATRIX_ROUTES, REGIONAL_MATRIX_CATEGORIES } from './regionalMatrixData';
 
 export const NURSERY_CONTACT = {
   businessName: 'Sri Gopala Krishna Nursery',
@@ -1535,7 +1543,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
       }
     ]
   },
-
+  ...CITY_LOCATIONS_EXTRA,
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -3375,6 +3383,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  ...BLOG_POSTS_EXTRA,
 ];
 
 export const FEATURED_PLANTS: PlantItem[] = [

@@ -89,6 +89,21 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                 </Link>
               </li>
               <li>
+                <Link href="/indoor-outdoor-plants/" className="hover:text-[#DFC07A] transition-colors">
+                  Indoor &amp; Outdoor Guide
+                </Link>
+              </li>
+              <li>
+                <Link href="/kadiyam-nursery-plants/" className="hover:text-[#DFC07A] transition-colors">
+                  Kadiyam Nursery Guide
+                </Link>
+              </li>
+              <li>
+                <Link href="/plant-nursery-near-me-india/" className="hover:text-[#DFC07A] transition-colors">
+                  Nursery Near Me India
+                </Link>
+              </li>
+              <li>
                 <Link href="/services/" className="hover:text-[#DFC07A] transition-colors">
                   Services
                 </Link>
@@ -259,6 +274,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-5">
+            <Link href="/sri-gopala-krishna-nursery/" className="hover:text-white transition-colors">
+              Sri Gopala Krishna Nursery
+            </Link>
             <Link href="/wholesale-plant-nursery-india/" className="hover:text-white transition-colors">
               Wholesale Nursery
             </Link>

@@ -6,8 +6,10 @@ import {
   BLOG_POSTS,
   BUYER_INDUSTRIES,
   CITY_LOCATIONS,
+  PILLAR_TOPICS,
   PLANT_CATEGORIES,
   PLANT_SPECIES,
+  REGIONAL_MATRIX_ROUTES,
   SERVICES,
   STATE_LOCATIONS,
 } from '../data/nurseryData';
@@ -17,6 +19,10 @@ import { ArrowRight, Map } from 'lucide-react';
 export const HtmlSitemapPage: React.FC = () => {
   const corePages = [
     { title: 'Home — Sri Gopala Krishna Nursery (Kadiyam Plants Nursery)', path: '/' },
+    { title: 'Sri Gopala Krishna Nursery — Official Grower Entity Hub', path: '/sri-gopala-krishna-nursery/' },
+    { title: 'Kadiyam Nursery Plants Guide & Bag Specifications', path: '/kadiyam-nursery-plants/' },
+    { title: 'Plant Nursery Near Me India — Direct Dispatch Guide', path: '/plant-nursery-near-me-india/' },
+    { title: 'Indoor & Outdoor Garden Plants Selection Guide', path: '/indoor-outdoor-plants/' },
     { title: 'About Our Kadiyam Nursery & Horticultural Team', path: '/about/' },
     { title: 'Complete Plants Catalogue & Filterable Varieties', path: '/plant-catalogue/' },
     { title: 'All 14 Plant Categories Directory', path: '/plant-categories/' },
@@ -42,6 +48,7 @@ export const HtmlSitemapPage: React.FC = () => {
       CITY_LOCATIONS.length +
       BUYER_INDUSTRIES.length +
       SERVICES.length +
+      REGIONAL_MATRIX_ROUTES.length +
       BLOG_POSTS.length,
   };
 
@@ -198,6 +205,32 @@ export const HtmlSitemapPage: React.FC = () => {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        {/* Regional City × Category Collection Matrix */}
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E3DFD4]">
+            <h2 className="font-serif-editorial text-xl font-bold text-[#122B22] pb-3 border-b border-[#E3DFD4] mb-5">
+              Regional Category &amp; City Supply Index ({REGIONAL_MATRIX_ROUTES.length}) · {PILLAR_TOPICS.length} Concept Guides
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+              {REGIONAL_MATRIX_ROUTES.map((item) => {
+                const cityName = CITY_LOCATIONS.find((c) => c.slug === item.citySlug)?.city || item.citySlug;
+                return (
+                  <Link
+                    key={item.slug}
+                    href={item.path}
+                    className="text-[#1C241E] hover:text-[#D95D24] inline-flex items-center gap-1.5 py-1"
+                  >
+                    <ArrowRight className="w-3 h-3 text-[#B86B45] shrink-0" />
+                    <span>
+                      {item.category.titlePrefix} in {cityName}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

@@ -7,12 +7,12 @@ Sri Gopala Krishna Nursery (also known as Kadiyam Plants Nursery and Sri Gopalak
 ## Regional Focus: Visakhapatnam (Vizag), Srikakulam, Vizianagaram & Coastal Andhra
 - Direct NH-16 express supply from Kadiyam to Visakhapatnam / Vizag (5–7 hours), Vizianagaram (6–8 hours), Srikakulam (7–9 hours), Berhampur (11–14 hours), Kakinada (1–2 hours), and Rajahmundry (30–45 minutes).
 - Dedicated Visakhapatnam (Vizag), Vizianagaram & Srikakulam Regional Coordinator Phone / WhatsApp: +91 70136 81229.
-- Varieties tailored for coastal sea breezes, home gardens, balconies, terraces, orchards, and commercial landscapes: Banganapalli & Himayat Mango, Deccan Hybrid & Dwarf Coconut, Taiwan Pink Guava, Kagzi Lemon, Kalipatti Sapota, Bhagwa Pomegranate, Foxtail & Royal Palms, Bismarckia Silver Palm, Casuarina, Terminalia, Bougainvillea, Hibiscus, Jasmine, Plumeria Champa, Golden Bamboo, Snake Plant, ZZ Plant & Fiddle Leaf Fig.
+- Varieties tailored for coastal sea breezes, home gardens, balconies, terraces, orchards, and commercial landscapes: Banganapalli & Himayat Mango, Deccan Hybrid & Dwarf Coconut, Taiwan Pink Guava, Kagzi Lemon, Kalipatti Sapota, Bhagwa Pomegranate, Foxtail & Royal Palms, Bismarckia Silver Palm, Casuarina, Terminalia, Bougainvillea, Hibiscus, Jasmine, Plumeria Champa, Golden Bamboo, Snake Plant, ZZ Plant, Fiddle Leaf Fig, Korean Lawn Grass & Curry Leaf.
 
-## Core Capabilities
+## Core Scale & Sitemap Architecture
 - 500+ botanical varieties grown in fertile Godavari River delta alluvial silt with strong fibrous root systems.
-- Home & Terrace Garden Plants + Interactive Plant Spacing Calculator (/garden-plants/) + Commercial Landscape BOQ Supply across 14 plant categories and 22+ detailed botanical specimen guides.
-- Pan-India ventilated multi-tier truck freight with burlap & moisture-retaining root-ball protection across Andhra Pradesh, Telangana, Karnataka, Tamil Nadu, Odisha, Maharashtra, Kerala, Gujarat, West Bengal & Delhi NCR.
+- 42 Individual Botanical Specimen Guides (/plants/{slug}/), 14 Plant Categories, 18 Indian State Hubs (/wholesale-plants-india/{state}/), 53 City & District Hubs (/wholesale-plants-india/{state}/{city}/), 84 City×Category Matrix Supply Pages (/wholesale/{category}-{city}/), 4 Services, 8 Commercial Buyer Sectors, and 40 Detailed Guides.
+- XML Sitemap Index: https://www.wholesaleplantsindia.com/sitemap.xml (splitting cleanly into sitemap-main.xml, sitemap-categories.xml, sitemap-plants.xml, sitemap-locations.xml, sitemap-regional.xml, and sitemap-blogs.xml).
 
 ## Verified Location & Contact Information
 - Business: Sri Gopala Krishna Nursery (Kadiyam Plants Nursery)
@@ -23,35 +23,20 @@ Sri Gopala Krishna Nursery (also known as Kadiyam Plants Nursery and Sri Gopalak
 - Visakhapatnam (Vizag) & Srikakulam Regional Desk: +91 70136 81229
 - Official Email: srigopalakrishnanursery@gmail.com
 - Hours: Monday – Sunday: 7:00 AM – 7:00 PM IST
-- XML Sitemap Index: https://www.wholesaleplantsindia.com/sitemap.xml
 
-## Key Hub & Directory URLs
+## Key Hub & Authority URLs
 - Homepage: https://www.wholesaleplantsindia.com/
+- Official Grower Brand Entity Profile: https://www.wholesaleplantsindia.com/sri-gopala-krishna-nursery/
+- Kadiyam Nursery Plants Guide: https://www.wholesaleplantsindia.com/kadiyam-nursery-plants/
+- Plant Nursery Near Me Direct Dispatch Guide: https://www.wholesaleplantsindia.com/plant-nursery-near-me-india/
+- Indoor & Outdoor Light-Zone Guide: https://www.wholesaleplantsindia.com/indoor-outdoor-plants/
 - Garden Plants, Home Nursery Guide & Spacing Calculator: https://www.wholesaleplantsindia.com/garden-plants/
-- Complete Plant Catalogue: https://www.wholesaleplantsindia.com/plant-catalogue/
+- Complete Plant Catalogue (42 Species + 14 Categories): https://www.wholesaleplantsindia.com/plant-catalogue/
 - All 14 Plant Categories: https://www.wholesaleplantsindia.com/plant-categories/
 - Nursery Services Overview: https://www.wholesaleplantsindia.com/services/
 - Wholesale Plant Nursery India: https://www.wholesaleplantsindia.com/wholesale-plant-nursery-india/
-- Wholesale Plants India Hub: https://www.wholesaleplantsindia.com/wholesale-plants-india/
-- All State & City Delivery Corridors: https://www.wholesaleplantsindia.com/locations/
-- Horticultural Guides & Blog: https://www.wholesaleplantsindia.com/blog/
+- All 18 State & 53 City Delivery Corridors: https://www.wholesaleplantsindia.com/locations/
+- 40 Horticultural Guides & Blog: https://www.wholesaleplantsindia.com/blog/
 - Complete HTML Sitemap Directory: https://www.wholesaleplantsindia.com/sitemap/
 - About Sri Gopala Krishna Nursery: https://www.wholesaleplantsindia.com/about/
 - Contact & Directions: https://www.wholesaleplantsindia.com/contact/
-
-## Priority Andhra Pradesh & Regional Supply Pages
-- Andhra Pradesh Hub: https://www.wholesaleplantsindia.com/wholesale-plants-india/andhra-pradesh/
-- Visakhapatnam (Vizag) Plant Nursery Supply: https://www.wholesaleplantsindia.com/wholesale-plants-india/andhra-pradesh/visakhapatnam/
-- Srikakulam Plant Nursery Supply: https://www.wholesaleplantsindia.com/wholesale-plants-india/andhra-pradesh/srikakulam/
-- Vizianagaram Plant Nursery Supply: https://www.wholesaleplantsindia.com/wholesale-plants-india/andhra-pradesh/vizianagaram/
-- Kakinada Plant Nursery Supply: https://www.wholesaleplantsindia.com/wholesale-plants-india/andhra-pradesh/kakinada/
-- Rajahmundry Plant Nursery Supply: https://www.wholesaleplantsindia.com/wholesale-plants-india/andhra-pradesh/rajahmundry/
-- Tirupati Plant Nursery Supply: https://www.wholesaleplantsindia.com/wholesale-plants-india/andhra-pradesh/tirupati/
-- Telangana & Hyderabad: https://www.wholesaleplantsindia.com/wholesale-plants-india/telangana/
-- Odisha (Berhampur & Bhubaneswar): https://www.wholesaleplantsindia.com/wholesale-plants-india/odisha/
-
-## Individual Botanical Specimen Guides
-- Mango Grafts (/plants/banganapalli-mango/), Hybrid Coconuts (/plants/deccan-hybrid-coconut/), Guava (/plants/taiwan-pink-guava/), Kagzi Lemon (/plants/kagzi-lemon/), Sapota (/plants/kalipatti-sapota/), Pomegranate (/plants/bhagwa-pomegranate/)
-- Foxtail Palm (/plants/foxtail-palm/), Royal Palm (/plants/royal-palm/), Bismarckia Palm (/plants/bismarckia-palm/), Areca Palm (/plants/areca-palm/)
-- Bougainvillea (/plants/bougainvillea-hybrids/), Hibiscus (/plants/hibiscus-hybrids/), Jasmine (/plants/mogra-jasmine/), Plumeria Champa (/plants/plumeria-champa/)
-- Tabebuia Rosea (/plants/tabebuia-rosea/), Peltophorum & Neem (/plants/peltophorum-gulmohar/), Casuarina & Coastal Hedges (/plants/conocarpus-casuarina/), Golden Bamboo (/plants/golden-bamboo/), Fiddle Leaf Fig (/plants/fiddle-leaf-fig/), Snake & ZZ Plants (/plants/snake-zz-air-purifiers/), Ficus Topiary (/plants/ficus-panda-topiary/), Teak & Red Sandalwood (/plants/burma-teak-mahogany/)

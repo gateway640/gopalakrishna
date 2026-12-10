@@ -2,7 +2,7 @@ import React from 'react';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { CityLocationData } from '../types';
-import { CITY_LOCATIONS, NURSERY_CONTACT, PLANT_CATEGORIES, STATE_LOCATIONS } from '../data/nurseryData';
+import { CITY_LOCATIONS, NURSERY_CONTACT, PLANT_CATEGORIES, STATE_LOCATIONS, REGIONAL_MATRIX_CATEGORIES, REGIONAL_MATRIX_ROUTES } from '../data/nurseryData';
 import { SITE_URL } from '../seo/seoConfig';
 import {
   ShoppingBag,
@@ -347,6 +347,25 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({
 
           {nearbyHubs.length > 0 && (
             <div className="mt-8 pt-6 border-t border-[#E1E5DC]">
+              {REGIONAL_MATRIX_ROUTES.some((r) => r.citySlug === cityData.slug) && (
+                <div className="mb-6 pb-6 border-b border-[#E1E5DC]">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#1E4E3B] mb-3">
+                    Dedicated {cityData.city} Plant Delivery Collections:
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {REGIONAL_MATRIX_CATEGORIES.map((mat) => (
+                      <Link
+                        key={mat.matrixSlug}
+                        href={`/wholesale/${mat.matrixSlug}-${cityData.slug}/`}
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#E2ECE5]/60 text-[#081B15] border border-[#1E4E3B]/20 hover:border-[#081B15] transition-colors"
+                      >
+                        {mat.titlePrefix} in {cityData.city} →
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div className="text-xs font-bold uppercase tracking-wider text-[#60685F] mb-3">
                 Nearby Coastal &amp; Regional Supply Pages:
               </div>

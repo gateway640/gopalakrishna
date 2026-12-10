@@ -8,5 +8,6 @@ Sitemap: https://www.wholesaleplantsindia.com/sitemap-main.xml
 Sitemap: https://www.wholesaleplantsindia.com/sitemap-categories.xml
 Sitemap: https://www.wholesaleplantsindia.com/sitemap-plants.xml
 Sitemap: https://www.wholesaleplantsindia.com/sitemap-locations.xml
+Sitemap: https://www.wholesaleplantsindia.com/sitemap-regional.xml
 Sitemap: https://www.wholesaleplantsindia.com/sitemap-blogs.xml
 Host: https://www.wholesaleplantsindia.com

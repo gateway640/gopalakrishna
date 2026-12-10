@@ -24,6 +24,9 @@ export default defineConfig(() => {
             if (id.includes('node_modules/lucide-react/')) {
               return 'icons-vendor';
             }
+            if (id.includes('blogPosts') || id.includes('plantSpecies') || id.includes('stateLocations') || id.includes('cityCorridors')) {
+              return 'catalog-data';
+            }
             return undefined;
           },
         },
