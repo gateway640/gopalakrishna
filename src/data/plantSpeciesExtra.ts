@@ -478,7 +478,7 @@ export const PLANT_SPECIES_EXTRA: PlantSpeciesDetail[] = [
     summary:
       'Plush soft Korean Selection No.1, shaded Pearl Grass, and rugged Bermuda turf rolls lifted fresh from Kadiyam turf beds on dispatch morning.',
     horticulturalOverview:
-      'Dead dry grass slabs kill lawn projects swiftly. Sri Gopala Krishna Nursery cuts living weed-screened Korean, Mexican Carpet, and Pearl lawn squares cleanly at dawn on loading day so green mats root within days of laying.',
+      'Dead dry grass slabs kill lawn projects swiftly. Gopala Krishna Nursery cuts living weed-screened Korean, Mexican Carpet, and Pearl lawn squares cleanly at dawn on loading day so green mats root within days of laying.',
     sunlight: 'Korean / Bermuda: Full Sun | Pearl Grass: Partial Shade',
     waterNeed: 'Regular light sprinkling during first 14 rooting days',
     soilType: 'Levelled fine river-sand + sieved red soil + compost top layer',

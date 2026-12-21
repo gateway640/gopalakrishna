@@ -13,6 +13,16 @@
       "source": "/wholesale-palm-trees/",
       "destination": "/wholesale-palm-plants/",
       "permanent": true
+    },
+    {
+      "source": "/sri-gopala-krishna-nursery",
+      "destination": "/gopala-krishna-nursery/",
+      "permanent": true
+    },
+    {
+      "source": "/sri-gopala-krishna-nursery/",
+      "destination": "/gopala-krishna-nursery/",
+      "permanent": true
     }
   ],
   "rewrites": [

@@ -42,7 +42,7 @@ export const RegionalSupplyPage: React.FC<RegionalSupplyPageProps> = ({
   const activeWhatsappUrl =
     cityData.regionalWhatsappUrl ||
     `https://wa.me/919866594908?text=${encodeURIComponent(
-      `Hello Sri Gopala Krishna Nursery, I am enquiring about ${category.titlePrefix} for delivery in ${cityData.city}.`
+      `Hello Gopala Krishna Nursery, I am enquiring about ${category.titlePrefix} for delivery in ${cityData.city}.`
     )}`;
 
   const matchedSpecies = PLANT_SPECIES.filter((sp) =>
@@ -57,10 +57,10 @@ export const RegionalSupplyPage: React.FC<RegionalSupplyPageProps> = ({
     ) && c.slug !== cityData.slug
   );
 
-  const seoTitle = `${category.titlePrefix} in ${cityLabel} | Sri Gopala Krishna Nursery Kadiyam`;
+  const seoTitle = `${category.titlePrefix} in ${cityLabel} | Gopala Krishna Nursery Kadiyam`;
   const seoDesc = `Order fresh Kadiyam ${category.titlePrefix.toLowerCase()} in ${cityLabel}, ${cityData.state}: ${category.varieties
     .slice(0, 4)
-    .join(', ')}. ${cityData.transitTime} from Sri Gopala Krishna Nursery.`;
+    .join(', ')}. ${cityData.transitTime} from Gopala Krishna Nursery.`;
 
   const faqs = [
     {

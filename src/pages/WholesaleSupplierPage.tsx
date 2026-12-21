@@ -19,7 +19,7 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
 
   const supplierFaqs = [
     {
-      question: 'Why choose Sri Gopala Krishna Nursery as your wholesale plant supplier in India?',
+      question: 'Why choose Gopala Krishna Nursery as your wholesale plant supplier in India?',
       answer: 'With 25+ years of propagation in Kadiyam’s Godavari delta silt, we supply direct farm-gate stock across 500+ varieties with zero broker markups, verified stem calipers, and pan-India road freight.',
     },
     {
@@ -31,9 +31,9 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Wholesale Plant Supplier India | Sri Gopala Krishna Nursery Kadiyam"
+        title="Wholesale Plant Supplier India | Gopala Krishna Nursery Kadiyam"
         description="India's verified wholesale plant supplier based in Kadiyam. Direct farm-gate supply of 500+ plant varieties to landscapers, builders, nurseries & resorts across Vizag, Srikakulam & pan-India."
-        keywords="Wholesale Plant Supplier India, Bulk Plant Suppliers Kadiyam, B2B Plant Nursery Supplier, Sri Gopala Krishna Nursery"
+        keywords="Wholesale Plant Supplier India, Bulk Plant Suppliers Kadiyam, B2B Plant Nursery Supplier, Gopala Krishna Nursery"
         canonicalPath="/wholesale-plant-supplier-india/"
         breadcrumbs={[
           { label: 'Wholesale Plants India', href: '/wholesale-plants-india/' },

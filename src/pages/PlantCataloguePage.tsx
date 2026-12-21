@@ -99,9 +99,9 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
   return (
     <div className="bg-[#FAF8F4]">
       <SeoHead
-        title="Plant & Garden Catalogue | Sri Gopala Krishna Nursery Kadiyam"
-        description="Explore 500+ garden and wholesale nursery plants from Sri Gopala Krishna Nursery, Kadiyam: fruit plants, flowering shrubs, avenue trees, indoor plants, palms & landscaping greenery delivered across Vizag, Srikakulam & India."
-        keywords="plant catalogue Kadiyam, garden plants list, wholesale plant nursery catalogue, fruit plants, flowering plants, indoor plants, avenue trees, Sri Gopala Krishna Nursery"
+        title="Plant & Garden Catalogue | Gopala Krishna Nursery Kadiyam"
+        description="Explore 500+ garden and wholesale nursery plants from Gopala Krishna Nursery, Kadiyam: fruit plants, flowering shrubs, avenue trees, indoor plants, palms & landscaping greenery delivered across Vizag, Srikakulam & India."
+        keywords="plant catalogue Kadiyam, garden plants list, wholesale plant nursery catalogue, fruit plants, flowering plants, indoor plants, avenue trees, Gopala Krishna Nursery"
         canonicalPath="/plant-catalogue/"
         pageType="CollectionPage"
         breadcrumbs={[{ label: 'Plant Catalogue' }]}
@@ -215,7 +215,7 @@ export const PlantCataloguePage: React.FC<PlantCataloguePageProps> = ({ onOpenQu
                   <div className="aspect-[16/10] overflow-hidden relative bg-stone-100">
                     <SafeImage
                       src={cat.image}
-                      alt={`${cat.name} — ${cat.shortDesc} at Sri Gopala Krishna Nursery`}
+                      alt={`${cat.name} — ${cat.shortDesc} at Gopala Krishna Nursery`}
                       aspectRatio="aspect-[16/10]"
                       categoryTag={cat.name}
                     />

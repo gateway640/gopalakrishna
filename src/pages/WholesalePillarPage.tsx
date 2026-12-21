@@ -24,9 +24,9 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Wholesale Plants in India | Sri Gopala Krishna Nursery Kadiyam"
-        description="Source wholesale plants in India direct from Sri Gopala Krishna Nursery in Kadiyam, AP. 500+ varieties of avenue trees, palms, fruit grafts & landscape shrubs delivered to Visakhapatnam (Vizag), Srikakulam, Hyderabad & pan-India."
-        keywords="Wholesale Plants in India, Wholesale Nursery India, Kadiyam Wholesale Plants, Bulk Landscaping Plants India, Sri Gopala Krishna Nursery"
+        title="Wholesale Plants in India | Gopala Krishna Nursery Kadiyam"
+        description="Source wholesale plants in India direct from Gopala Krishna Nursery in Kadiyam, AP. 500+ varieties of avenue trees, palms, fruit grafts & landscape shrubs delivered to Visakhapatnam (Vizag), Srikakulam, Hyderabad & pan-India."
+        keywords="Wholesale Plants in India, Wholesale Nursery India, Kadiyam Wholesale Plants, Bulk Landscaping Plants India, Gopala Krishna Nursery"
         canonicalPath="/wholesale-plants-india/"
         breadcrumbs={[{ label: 'Wholesale Plants India' }]}
         jsonLd={schema}
@@ -44,7 +44,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
             Wholesale Plants in India for Commercial Landscapes & Projects
           </h1>
           <p className="mt-5 text-base sm:text-lg text-stone-200 font-light leading-relaxed text-balance">
-            Sri Gopala Krishna Nursery cultivates and coordinates bulk plant dispatches from Kadiyam, Andhra Pradesh — supplying landscape contractors, builders, farm owners, and retail nurseries nationwide.
+            Gopala Krishna Nursery cultivates and coordinates bulk plant dispatches from Kadiyam, Andhra Pradesh — supplying landscape contractors, builders, farm owners, and retail nurseries nationwide.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -83,7 +83,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
                 Plants grown in this delta build dense fibrous root systems rather than constricted root-bound balls. When transplanted to project sites in Hyderabad, Bengaluru, Chennai, Pune, or Mumbai, they establish rapid lateral anchoring and adapt readily to diverse urban and semi-arid conditions.
               </p>
               <p>
-                At Sri Gopala Krishna Nursery, we manage end-to-end commercial procurement: verifying batch uniformities, preparing plants with root-moisture retention treatments, and loading dedicated container trucks with interstate transport documentation.
+                At Gopala Krishna Nursery, we manage end-to-end commercial procurement: verifying batch uniformities, preparing plants with root-moisture retention treatments, and loading dedicated container trucks with interstate transport documentation.
               </p>
             </div>
 
@@ -247,7 +247,7 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
             Ready to Request a Wholesale Plant Quote?
           </h2>
           <p className="mt-3 text-sm text-stone-200">
-            Contact Sri Gopala Krishna Nursery to discuss quantities, current batch specifications, and transit scheduling for your project.
+            Contact Gopala Krishna Nursery to discuss quantities, current batch specifications, and transit scheduling for your project.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <button onClick={onOpenQuoteModal} className="btn-primary bg-[#B86B45] hover:bg-[#9E5734] border border-[#d6855b]/40 text-white">

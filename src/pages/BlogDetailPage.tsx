@@ -28,7 +28,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
     keywords: post.targetKeyword,
     author: {
       '@type': 'Organization',
-      name: post.author || 'Sri Gopala Krishna Nursery Editorial Desk',
+      name: post.author || 'Gopala Krishna Nursery Editorial Desk',
       url: SITE_URL,
     },
     publisher: { '@id': `${SITE_URL}/#organization` },
@@ -41,9 +41,9 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title={post.metaTitle || `${post.title} | Sri Gopala Krishna Nursery Blog`}
+        title={post.metaTitle || `${post.title} | Gopala Krishna Nursery Blog`}
         description={post.metaDescription || post.excerpt.slice(0, 155)}
-        keywords={`${post.targetKeyword}, ${post.category}, Sri Gopala Krishna Nursery, Kadiyam Plants Nursery`}
+        keywords={`${post.targetKeyword}, ${post.category}, Gopala Krishna Nursery, Kadiyam Plants Nursery`}
         canonicalPath={canonicalPath}
         ogType="article"
         ogImage={post.image}
@@ -258,7 +258,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
                   <span>Request Quote</span>
                 </button>
                 <a
-                  href={`https://wa.me/919866594908?text=Hello%20Sri%20Gopala%20Krishna%20Nursery,%20I%20am%20reading%20"${encodeURIComponent(post.title)}"%20and%20would%20like%20to%20discuss%20plant%20supply.`}
+                  href={`https://wa.me/919866594908?text=Hello%20Gopala%20Krishna%20Nursery,%20I%20am%20reading%20"${encodeURIComponent(post.title)}"%20and%20would%20like%20to%20discuss%20plant%20supply.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-whatsapp text-xs py-2.5 px-4"
@@ -278,7 +278,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ post, onOpenQuot
                 Wholesale Sourcing Desk
               </h2>
               <p className="text-xs text-[#60685F] leading-relaxed">
-                Sri Gopala Krishna Nursery supplies garden &amp; project-scale botanical stock direct from Kadiyam, Andhra Pradesh to Visakhapatnam (Vizag), Srikakulam, and all Indian states.
+                Gopala Krishna Nursery supplies garden &amp; project-scale botanical stock direct from Kadiyam, Andhra Pradesh to Visakhapatnam (Vizag), Srikakulam, and all Indian states.
               </p>
 
               <div className="space-y-2 text-xs text-[#242923] pt-2 border-t border-[#E1E5DC]">

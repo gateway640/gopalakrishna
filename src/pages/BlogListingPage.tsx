@@ -24,7 +24,7 @@ export const BlogListingPage: React.FC = () => {
 
   const blogSchema = {
     '@type': 'ItemList',
-    name: 'Sri Gopala Krishna Nursery — Horticulture & Plant Guides',
+    name: 'Gopala Krishna Nursery — Horticulture & Plant Guides',
     numberOfItems: BLOG_POSTS.length,
     itemListElement: BLOG_POSTS.map((post, idx) => ({
       '@type': 'ListItem',
@@ -37,7 +37,7 @@ export const BlogListingPage: React.FC = () => {
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Plant Nursery & Garden Procurement Blog | Sri Gopala Krishna Nursery"
+        title="Plant Nursery & Garden Procurement Blog | Gopala Krishna Nursery"
         description="Expert horticultural guides from Kadiyam growers on choosing garden plants, Visakhapatnam & Srikakulam coastal species, orchard fruit grafts, avenue trees & wholesale plant logistics."
         keywords="Kadiyam nursery blog, garden plants guide, Visakhapatnam coastal plants guide, Srikakulam nursery guide, wholesale plant procurement India"
         canonicalPath="/blog/"
@@ -109,7 +109,7 @@ export const BlogListingPage: React.FC = () => {
                   <div className="aspect-[16/10] overflow-hidden">
                     <SafeImage
                       src={post.image}
-                      alt={`${post.title} — ${post.category} by Sri Gopala Krishna Nursery`}
+                      alt={`${post.title} — ${post.category} by Gopala Krishna Nursery`}
                       aspectRatio="aspect-[16/10]"
                       categoryTag={post.category}
                       className="group-hover:scale-105 transition-transform duration-500"

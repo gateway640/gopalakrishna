@@ -156,7 +156,7 @@ export const PlantCategories: React.FC = () => {
               >
                 <img
                   src={tile.image}
-                  alt={`${tile.title} — ${tile.subtitle} at Sri Gopala Krishna Nursery Kadiyam`}
+                  alt={`${tile.title} — ${tile.subtitle} at Gopala Krishna Nursery Kadiyam`}
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -203,7 +203,7 @@ export const PlantCategories: React.FC = () => {
               >
                 <img
                   src={tile.image}
-                  alt={`${tile.title} — ${tile.subtitle} at Sri Gopala Krishna Nursery Kadiyam`}
+                  alt={`${tile.title} — ${tile.subtitle} at Gopala Krishna Nursery Kadiyam`}
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />

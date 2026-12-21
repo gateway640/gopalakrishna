@@ -25,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
             </Link>
 
             <p className="text-sm text-stone-300 leading-relaxed max-w-sm">
-              Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) is an established grower in Kadiyam, Andhra Pradesh, supplying healthy fruit grafts, palms, flowering shrubs, and avenue trees across India for over 25 years.
+              Gopala Krishna Nursery (Kadiyam Plants Nursery) is an established grower in Kadiyam, Andhra Pradesh, supplying healthy fruit grafts, palms, flowering shrubs, and avenue trees across India for over 25 years.
             </p>
 
             <div className="space-y-2.5 text-xs text-stone-300">
@@ -210,16 +210,21 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                 <div className="text-[11px] uppercase tracking-wider text-stone-400">
                   Email Nursery Desk
                 </div>
-                <a
-                  href={`mailto:${NURSERY_CONTACT.email}`}
-                  className="inline-flex items-center gap-2 text-[#FAF8F4] hover:text-[#DFC07A] mt-0.5 break-all"
-                >
-                  <Mail className="w-3.5 h-3.5 text-[#DFC07A] shrink-0" />
-                  <span>{NURSERY_CONTACT.email}</span>
-                </a>
+                <div className="space-y-1 mt-0.5">
+                  {NURSERY_CONTACT.emails.map((emailAddr) => (
+                    <a
+                      key={emailAddr}
+                      href={`mailto:${emailAddr}`}
+                      className="flex items-center gap-2 text-[#FAF8F4] hover:text-[#DFC07A] break-all"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-[#DFC07A] shrink-0" />
+                      <span>{emailAddr}</span>
+                    </a>
+                  ))}
+                </div>
               </li>
 
-              <li className="pt-1">
+              <li className="pt-1 space-y-2">
                 <a
                   href={NURSERY_CONTACT.whatsappUrl}
                   target="_blank"
@@ -227,8 +232,33 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1B5E20] hover:bg-[#237529] text-white text-xs font-semibold transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp Enquiry</span>
+                  <span>WhatsApp ({NURSERY_CONTACT.whatsappPhone})</span>
                 </a>
+
+                {(NURSERY_CONTACT.social.facebook || NURSERY_CONTACT.social.instagram) && (
+                  <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
+                    {NURSERY_CONTACT.social.facebook && (
+                      <a
+                        href={NURSERY_CONTACT.social.facebook}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#DFC07A] hover:text-white hover:underline"
+                      >
+                        Facebook
+                      </a>
+                    )}
+                    {NURSERY_CONTACT.social.instagram && (
+                      <a
+                        href={NURSERY_CONTACT.social.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#DFC07A] hover:text-white hover:underline"
+                      >
+                        Instagram
+                      </a>
+                    )}
+                  </div>
+                )}
               </li>
 
               <li className="pt-2 border-t border-white/10 space-y-1.5">
@@ -270,12 +300,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
         {/* Bottom Copyright Bar */}
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
           <div className="text-center sm:text-left">
-            © {new Date().getFullYear()} Sri Gopala Krishna Nursery (Kadiyam Plants Nursery). All Rights Reserved.
+            © {new Date().getFullYear()} Gopala Krishna Nursery (Kadiyam Plants Nursery). All Rights Reserved.
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-5">
-            <Link href="/sri-gopala-krishna-nursery/" className="hover:text-white transition-colors">
-              Sri Gopala Krishna Nursery
+            <Link href="/gopala-krishna-nursery/" className="hover:text-white transition-colors">
+              Gopala Krishna Nursery
             </Link>
             <Link href="/wholesale-plant-nursery-india/" className="hover:text-white transition-colors">
               Wholesale Nursery

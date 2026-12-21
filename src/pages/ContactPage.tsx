@@ -21,13 +21,13 @@ export const ContactPage: React.FC = () => {
   const schema = {
     '@type': 'LocalBusiness',
     name: NURSERY_CONTACT.businessName,
-    alternateName: [NURSERY_CONTACT.tradeName, 'Sri Gopalakrishna Nursery'],
+    alternateName: [NURSERY_CONTACT.tradeName, 'Gopalakrishna Nursery'],
     telephone: [
       NURSERY_CONTACT.primaryPhone,
       NURSERY_CONTACT.whatsappRawPhone,
       NURSERY_CONTACT.visakhapatnamRawPhone,
     ],
-    email: NURSERY_CONTACT.email,
+    email: NURSERY_CONTACT.emails,
     address: {
       '@type': 'PostalAddress',
       streetAddress: `${NURSERY_CONTACT.address.line1}, ${NURSERY_CONTACT.address.landmark}`,
@@ -55,9 +55,9 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Contact Sri Gopala Krishna Nursery | Kadiyam, Vizag & Srikakulam Desk"
-        description="Contact Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) for garden and wholesale plant orders. Call Kadiyam HQ +91 86886 45451, WhatsApp +91 98665 94908, or Visakhapatnam (Vizag) & Srikakulam Desk +91 70136 81229."
-        keywords="Contact Sri Gopala Krishna Nursery, Kadiyam Nursery phone number, Visakhapatnam nursery contact, Srikakulam nursery contact, Kadiyam Plants Nursery address"
+        title="Contact Gopala Krishna Nursery | Kadiyam, Vizag & Srikakulam Desk"
+        description="Contact Gopala Krishna Nursery (Kadiyam Plants Nursery) for garden and wholesale plant orders. Call Kadiyam HQ +91 86886 45451, WhatsApp +91 98665 94908, or Visakhapatnam (Vizag) & Srikakulam Desk +91 70136 81229."
+        keywords="Contact Gopala Krishna Nursery, Kadiyam Nursery phone number, Visakhapatnam nursery contact, Srikakulam nursery contact, Kadiyam Plants Nursery address"
         canonicalPath="/contact/"
         pageType="ContactPage"
         breadcrumbs={[{ label: 'Contact Us' }]}
@@ -74,7 +74,7 @@ export const ContactPage: React.FC = () => {
             <span>KADIYAM, EAST GODAVARI, AP</span>
           </div>
           <h1 className="font-serif-editorial text-3xl sm:text-5xl font-bold text-[#F7F5EE] leading-tight text-balance">
-            Contact Sri Gopala Krishna Nursery
+            Contact Gopala Krishna Nursery
           </h1>
           <p className="mt-4 text-base sm:text-lg text-stone-200 font-light leading-relaxed text-balance">
             Reach our wholesale desk for plant availability, bulk quotations, delivery schedules, and nursery visit appointments.
@@ -145,7 +145,17 @@ export const ContactPage: React.FC = () => {
                       <MessageCircle className="w-4 h-4 text-emerald-500" />
                       <span>WhatsApp BOQ</span>
                     </div>
-                    <p className="text-xs text-[#60685F] mt-2 font-light">
+                    <div className="font-mono text-xs font-bold text-[#081B15] mt-2">
+                      <a
+                        href={NURSERY_CONTACT.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline"
+                      >
+                        {NURSERY_CONTACT.whatsappPhone}
+                      </a>
+                    </div>
+                    <p className="text-xs text-[#60685F] mt-1 font-light">
                       Send your species list or photos for immediate review.
                     </p>
                   </div>
@@ -167,13 +177,21 @@ export const ContactPage: React.FC = () => {
                     <Mail className="w-4 h-4 text-[#1E4E3B]" />
                   </div>
                   <div>
-                    <div className="text-[11px] text-[#60685F] font-medium">Official Inquiry Email</div>
-                    <a href={`mailto:${NURSERY_CONTACT.email}`} className="text-xs font-semibold text-[#081B15] hover:underline">
-                      {NURSERY_CONTACT.email}
-                    </a>
+                    <div className="text-[11px] text-[#60685F] font-medium">Official Inquiry Emails</div>
+                    <div className="space-y-0.5">
+                      {NURSERY_CONTACT.emails.map((emailAddr) => (
+                        <a
+                          key={emailAddr}
+                          href={`mailto:${emailAddr}`}
+                          className="block text-xs font-semibold text-[#081B15] hover:underline break-all"
+                        >
+                          {emailAddr}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
-                <a href={`mailto:${NURSERY_CONTACT.email}`} className="btn-secondary text-xs py-1.5 px-3">
+                <a href={`mailto:${NURSERY_CONTACT.email}`} className="btn-secondary text-xs py-1.5 px-3 shrink-0">
                   Email Us
                 </a>
               </div>
@@ -291,7 +309,7 @@ export const ContactPage: React.FC = () => {
               {/* Google Maps Embed Frame */}
               <div className="rounded-2xl overflow-hidden border border-[#E1E5DC] shadow-sm min-h-[300px] bg-stone-100">
                 <iframe
-                  title="Sri Gopala Krishna Nursery Location in Kadiyam"
+                  title="Gopala Krishna Nursery Location in Kadiyam"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3816.208170275811!2d81.82931131481977!3d16.915800088365287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a379fc047029671%3A0x6b63c7886a147b2c!2sKadiyam%2C%20Andhra%20Pradesh%20533126!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
                   width="100%"
                   height="320"

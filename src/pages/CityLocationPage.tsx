@@ -31,7 +31,7 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({
   const activeWhatsappPhone = cityData.regionalPhone || '+91 98665 94908';
   const activeWhatsappUrl =
     cityData.regionalWhatsappUrl ||
-    `https://wa.me/919866594908?text=Hello%20Sri%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20garden%20and%20wholesale%20plants%20delivery%20to%20${encodeURIComponent(cityData.city)}.`;
+    `https://wa.me/919866594908?text=Hello%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20garden%20and%20wholesale%20plants%20delivery%20to%20${encodeURIComponent(cityData.city)}.`;
 
   const geoPosition = cityData.coordinates
     ? `${cityData.coordinates.lat};${cityData.coordinates.lng}`
@@ -83,7 +83,7 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({
         description={cityData.metaDesc}
         keywords={
           cityData.keywords ||
-          `Plant Nursery in ${cityData.city}, Garden Plants ${cityData.city}, Wholesale Plants ${cityData.city}, Sri Gopala Krishna Nursery ${cityData.city}, Kadiyam Plants Nursery`
+          `Plant Nursery in ${cityData.city}, Garden Plants ${cityData.city}, Wholesale Plants ${cityData.city}, Gopala Krishna Nursery ${cityData.city}, Kadiyam Plants Nursery`
         }
         canonicalPath={cityData.path}
         breadcrumbs={[
@@ -231,7 +231,7 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({
                     Areas Served Across {cityData.city}
                   </h2>
                   <p className="text-xs text-[#60685F] leading-relaxed">
-                    Direct plant delivery from Sri Gopala Krishna Nursery (Kadiyam) across major residential neighborhoods, industrial corridors, and rural mandals:
+                    Direct plant delivery from Gopala Krishna Nursery (Kadiyam) across major residential neighborhoods, industrial corridors, and rural mandals:
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {cityData.areasServed.map((area) => (
@@ -262,7 +262,7 @@ export const CityLocationPage: React.FC<CityLocationPageProps> = ({
                 Transportation from Kadiyam Nursery to {cityData.city}
               </h2>
               <p className="text-sm text-[#60685F] leading-relaxed">
-                All nursery stock originates from Sri Gopala Krishna Nursery at 257/7, Veeravaram Road, Kadiyam, East Godavari, Andhra Pradesh. We coordinate direct shipments, consolidated multi-variety loads, and dedicated container trucks directly to your site in {cityData.city}.
+                All nursery stock originates from Gopala Krishna Nursery at 257/7, Veeravaram Road, Kadiyam, East Godavari, Andhra Pradesh. We coordinate direct shipments, consolidated multi-variety loads, and dedicated container trucks directly to your site in {cityData.city}.
               </p>
               <div className="space-y-2 pt-2 text-xs text-[#242923]">
                 <div className="flex items-center gap-2">

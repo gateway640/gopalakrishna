@@ -83,7 +83,7 @@ export const PlantDetailPage: React.FC<PlantDetailPageProps> = ({
     },
   ];
 
-  const seoTitle = `${species.name} — Nursery & Wholesale | Sri Gopala Krishna Nursery Kadiyam`;
+  const seoTitle = `${species.name} — Nursery & Wholesale | Gopala Krishna Nursery Kadiyam`;
   const seoDesc = `${species.summary} Direct Kadiyam provenance for home gardens, orchards & commercial landscaping across Visakhapatnam (Vizag), Srikakulam, Andhra Pradesh & India.`;
 
   return (
@@ -91,11 +91,11 @@ export const PlantDetailPage: React.FC<PlantDetailPageProps> = ({
       <SeoHead
         title={seoTitle}
         description={seoDesc}
-        keywords={`${species.keywords}, ${species.botanicalName}, Sri Gopala Krishna Nursery, Kadiyam Plants Nursery`}
+        keywords={`${species.keywords}, ${species.botanicalName}, Gopala Krishna Nursery, Kadiyam Plants Nursery`}
         canonicalPath={canonicalPath}
         pageType="ItemPage"
         ogImage={species.image}
-        ogImageAlt={`${species.name} (${species.botanicalName}) grown at Sri Gopala Krishna Nursery Kadiyam`}
+        ogImageAlt={`${species.name} (${species.botanicalName}) grown at Gopala Krishna Nursery Kadiyam`}
         breadcrumbs={[
           { label: 'Plant Catalogue', href: '/plant-catalogue/' },
           { label: species.categoryLabel, href: `/${species.categorySlug}/` },
@@ -187,7 +187,7 @@ export const PlantDetailPage: React.FC<PlantDetailPageProps> = ({
 
                 <a
                   href={`https://wa.me/919866594908?text=${encodeURIComponent(
-                    `Hello Sri Gopala Krishna Nursery, I am enquiring about ${species.name} (${species.botanicalName}).`
+                    `Hello Gopala Krishna Nursery, I am enquiring about ${species.name} (${species.botanicalName}).`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

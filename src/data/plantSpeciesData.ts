@@ -15,7 +15,7 @@ export const PLANT_SPECIES: PlantSpeciesDetail[] = [
     summary:
       'Grafted from vigorous mother blocks in Kadiyam alluvial silt onto hardy native rootstocks for early bearing, sweet fruit set, and superior field survival across Andhra Pradesh and India.',
     horticulturalOverview:
-      'Sri Gopala Krishna Nursery propagates genuine veneer and softwood mango grafts including GI-tagged Banganapalli, juicy Himayat (Imam Pasand), Totapuri, Dasheri, Kesar, Suvarnarekha, and ultra-high-density Amrapali and Miyazake/Thai All-Season varieties. Because every scion comes from mature fruited mother trees in Kadiyam, orchards and home gardens begin bearing true-to-type mangoes in 2 to 3 seasons.',
+      'Gopala Krishna Nursery propagates genuine veneer and softwood mango grafts including GI-tagged Banganapalli, juicy Himayat (Imam Pasand), Totapuri, Dasheri, Kesar, Suvarnarekha, and ultra-high-density Amrapali and Miyazake/Thai All-Season varieties. Because every scion comes from mature fruited mother trees in Kadiyam, orchards and home gardens begin bearing true-to-type mangoes in 2 to 3 seasons.',
     sunlight: 'Full Sun (6–8+ hours direct sun daily)',
     waterNeed: 'Moderate once established (regular watering first 18 months)',
     soilType: 'Well-drained alluvial loamy soil, red sandy loam, or aerated mounded garden beds',
@@ -277,7 +277,7 @@ export const PLANT_SPECIES: PlantSpeciesDetail[] = [
     summary:
       'Lush plumed Foxtail palms ranging from 3 ft polybags to 16 ft cured root-balled field specimens—the flagship Kadiyam architectural palm for resorts, townships, and homes.',
     horticulturalOverview:
-      'Known worldwide for its feathery cylinder-shaped green fronds and smooth ringed grey trunk, the Foxtail Palm is grown on extensive acres at Sri Gopala Krishna Nursery in Kadiyam. We cure large specimens via phased root pruning before lifting so transplant shock stays near zero.',
+      'Known worldwide for its feathery cylinder-shaped green fronds and smooth ringed grey trunk, the Foxtail Palm is grown on extensive acres at Gopala Krishna Nursery in Kadiyam. We cure large specimens via phased root pruning before lifting so transplant shock stays near zero.',
     sunlight: 'Full Sun to Light Partial Shade',
     waterNeed: 'Moderate',
     soilType: 'Loamy aerated soil; tolerant of sandy coastal substrates',
@@ -353,7 +353,7 @@ export const PLANT_SPECIES: PlantSpeciesDetail[] = [
     summary:
       'Architectural metallic blue-silver fan palms raised in oversized breathable containers for immediate zero-shock installation in luxury lawns and coastal resorts.',
     horticulturalOverview:
-      'Because Bismarckia develops sensitive taproots when dug raw from open ground, Sri Gopala Krishna Nursery specializes in container-grown and root-stabilized silver specimens that transplant smoothly.',
+      'Because Bismarckia develops sensitive taproots when dug raw from open ground, Gopala Krishna Nursery specializes in container-grown and root-stabilized silver specimens that transplant smoothly.',
     sunlight: 'Full Sun (intense sun maximizes metallic silver frond color)',
     waterNeed: 'Low once established (drought tolerant)',
     soilType: 'Sharp well-drained sandy or gravelly loam',
@@ -799,7 +799,7 @@ export const PLANT_SPECIES: PlantSpeciesDetail[] = [
     summary:
       'Hand-trained multi-tier Ficus Panda spirals, 3-ball pom-poms, cloud-pruned centerpiece bonsais, and uniform Ficus hedge plants sculpted over years in Kadiyam.',
     horticulturalOverview:
-      'Years of patient pruning by Sri Gopala Krishna Nursery’s master nurserymen create sculpted architectural silhouettes—3-ball, 5-ball, spiral topiaries, and ancient-looking multi-stem garden bonsais that instantly anchor entrance lawns and temple courtyards.',
+      'Years of patient pruning by Gopala Krishna Nursery’s master nurserymen create sculpted architectural silhouettes—3-ball, 5-ball, spiral topiaries, and ancient-looking multi-stem garden bonsais that instantly anchor entrance lawns and temple courtyards.',
     sunlight: 'Full Sun to Light Half-Day Sun',
     waterNeed: 'Low to Moderate',
     soilType: 'Fertile well-drained garden loam',

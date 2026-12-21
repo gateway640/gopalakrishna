@@ -36,7 +36,7 @@ export interface SeoHeadProps {
 }
 
 const DEFAULT_KEYWORDS =
-  'Sri Gopala Krishna Nursery, Kadiyam Plants Nursery, Plant Nursery, Garden Plants, Nursery in Vizag, Nursery in Visakhapatnam, Nursery in Srikakulam, Wholesale Plant Nursery, Wholesale Plants India, Landscaping Plants, Fruit Plants, Avenue Trees, Palm Plants, Indoor Plants, Outdoor Plants';
+  'Gopala Krishna Nursery, Kadiyam Plants Nursery, Plant Nursery, Garden Plants, Nursery in Vizag, Nursery in Visakhapatnam, Nursery in Srikakulam, Wholesale Plant Nursery, Wholesale Plants India, Landscaping Plants, Fruit Plants, Avenue Trees, Palm Plants, Indoor Plants, Outdoor Plants';
 
 const upsertMetaTag = (
   selectorAttr: 'name' | 'property',

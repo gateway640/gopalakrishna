@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { RouterProvider, useRouter, Link } from './context/RouterContext';
 import { SeoProvider } from './context/SeoContext';
 import { ResolvedSeoMeta } from './seo/seoConfig';
@@ -41,12 +41,18 @@ import {
   REGIONAL_MATRIX_ROUTES,
   NURSERY_CONTACT,
 } from './data/nurseryData';
-import { ArrowLeft, MessageCircle } from 'lucide-react';
+import { ArrowLeft, MessageCircle, Phone } from 'lucide-react';
 
 function AppContent() {
-  const { currentPath } = useRouter();
+  const { currentPath, navigate } = useRouter();
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [preselectedTopic, setPreselectedTopic] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (currentPath === '/sri-gopala-krishna-nursery/') {
+      navigate('/gopala-krishna-nursery/', { replace: true });
+    }
+  }, [currentPath, navigate]);
 
   const handleOpenQuoteModal = (topic?: string) => {
     setPreselectedTopic(topic);
@@ -78,7 +84,11 @@ function AppContent() {
       return <GardenPlantsHubPage onOpenQuoteModal={handleOpenQuoteModal} />;
     }
 
-    const matchedPillarTopic = PILLAR_TOPICS.find((t) => t.path === currentPath);
+    const matchedPillarTopic = PILLAR_TOPICS.find(
+      (t) =>
+        t.path === currentPath ||
+        (t.slug === 'gopala-krishna-nursery' && currentPath === '/sri-gopala-krishna-nursery/')
+    );
     if (matchedPillarTopic) {
       return <PillarTopicPage topic={matchedPillarTopic} onOpenQuoteModal={handleOpenQuoteModal} />;
     }
@@ -176,7 +186,7 @@ function AppContent() {
     return (
       <>
         <SeoHead
-          title="Page Not Found | Sri Gopala Krishna Nursery — Kadiyam Plants Nursery"
+          title="Page Not Found | Gopala Krishna Nursery — Kadiyam Plants Nursery"
           description="The requested page could not be found. Browse our wholesale plant catalogue, categories, and city nursery supply pages."
           canonicalPath={currentPath}
           noIndex={true}
@@ -210,17 +220,27 @@ function AppContent() {
 
       <Footer onOpenQuoteModal={handleOpenQuoteModal} />
 
-      {/* Subtle Floating WhatsApp Enquiry Button */}
-      <a
-        href={NURSERY_CONTACT.whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Direct WhatsApp Enquiry to Sri Gopala Krishna Nursery"
-        title="Chat with Kadiyam Nursery on WhatsApp"
-        className="fixed bottom-5 right-5 z-30 w-12 h-12 rounded-full bg-[#1B5E20] hover:bg-[#144A18] text-white shadow-lg flex items-center justify-center transition-transform duration-200 hover:scale-105 border-2 border-[#FAF8F4]"
-      >
-        <MessageCircle className="w-5 h-5" />
-      </a>
+      {/* Floating Quick-Contact Action Stack (Phone & WhatsApp) */}
+      <div className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5">
+        <a
+          href={`tel:${NURSERY_CONTACT.primaryPhone}`}
+          aria-label="Call Gopala Krishna Nursery"
+          title={`Call Kadiyam Nursery (${NURSERY_CONTACT.primaryPhoneDisplay})`}
+          className="w-12 h-12 rounded-full bg-[#122B22] hover:bg-[#1E4033] text-[#FAF8F4] shadow-lg flex items-center justify-center transition-transform duration-200 hover:scale-105 border-2 border-[#FAF8F4]"
+        >
+          <Phone className="w-5 h-5" />
+        </a>
+        <a
+          href={NURSERY_CONTACT.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Direct WhatsApp Enquiry to Gopala Krishna Nursery"
+          title={`Chat with Kadiyam Nursery on WhatsApp (${NURSERY_CONTACT.whatsappPhone})`}
+          className="w-12 h-12 rounded-full bg-[#1B5E20] hover:bg-[#144A18] text-white shadow-lg flex items-center justify-center transition-transform duration-200 hover:scale-105 border-2 border-[#FAF8F4]"
+        >
+          <MessageCircle className="w-5 h-5" />
+        </a>
+      </div>
 
       <WholesaleQuoteModal
         isOpen={quoteModalOpen}

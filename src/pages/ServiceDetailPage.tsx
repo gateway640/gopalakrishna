@@ -37,7 +37,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   return (
     <div className="bg-[#FAF8F4]">
       <SeoHead
-        title={service.metaTitle || `${service.title} | Sri Gopala Krishna Nursery Kadiyam`}
+        title={service.metaTitle || `${service.title} | Gopala Krishna Nursery Kadiyam`}
         description={service.metaDesc || service.description}
         keywords={
           service.keywords ||
@@ -45,7 +45,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         }
         canonicalPath={service.path}
         ogImage={service.image}
-        ogImageAlt={`${service.title} by Sri Gopala Krishna Nursery`}
+        ogImageAlt={`${service.title} by Gopala Krishna Nursery`}
         breadcrumbs={[
           { label: 'Services', href: '/services/' },
           { label: service.title },

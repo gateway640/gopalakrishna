@@ -153,7 +153,7 @@ export const STATE_LOCATIONS_EXTRA: StateLocationData[] = [
       { name: 'Resorts Palms & Shrubs', slug: 'wholesale-palm-plants', whyFits: 'Wedding resort avenue rows set cleanly in spring/monsoon.' },
     ],
     homeGardenAndRetailNotes:
-      'Major Tri-City wedding palaces and retail plant bazaars partner with Sri Gopala Krishna Nursery for curated March–October loads.',
+      'Major Tri-City wedding palaces and retail plant bazaars partner with Gopala Krishna Nursery for curated March–October loads.',
     faqs: [
       {
         question: 'When should Chandigarh and Ludhiana buyers schedule Kadiyam truck dispatches?',

@@ -1,7 +1,7 @@
 import { NURSERY_CONTACT } from '../data/nurseryData';
 
 export const SITE_URL = 'https://www.wholesaleplantsindia.com';
-export const SITE_BRAND_NAME = 'Sri Gopala Krishna Nursery';
+export const SITE_BRAND_NAME = 'Gopala Krishna Nursery';
 export const SITE_TRADE_NAME = 'Kadiyam Plants Nursery';
 export const DEFAULT_OG_IMAGE_PATH = '/nursery/hero-nursery.jpg';
 export const ORGANIZATION_LOGO_PATH = '/logo.png';
@@ -56,19 +56,25 @@ export interface ResolvedSeoMeta {
   jsonLdGraph: Record<string, any>;
 }
 
-export const buildOrganizationSchema = (): Record<string, any> => ({
-  '@type': ['GardenStore', 'WholesaleStore', 'LocalBusiness'],
-  '@id': `${SITE_URL}/#organization`,
-  name: NURSERY_CONTACT.businessName,
-  alternateName: [
-    NURSERY_CONTACT.tradeName,
-    'Sri Gopalakrishna Nursery',
-    'Gopala Krishna Nursery',
-    'Gopala Krishna Plant Nursery Kadiyam',
-    'Sri Gopala Krishna Plants Nursery Vizag',
-    'Wholesale Plants India',
-  ],
-  url: SITE_URL,
+export const buildOrganizationSchema = (): Record<string, any> => {
+  const sameAs = [
+    NURSERY_CONTACT.social.facebook,
+    NURSERY_CONTACT.social.instagram,
+  ].filter(Boolean);
+
+  return {
+    '@type': ['GardenStore', 'WholesaleStore', 'LocalBusiness'],
+    '@id': `${SITE_URL}/#organization`,
+    name: NURSERY_CONTACT.businessName,
+    alternateName: [
+      NURSERY_CONTACT.tradeName,
+      'Gopalakrishna Nursery',
+      'Gopala Krishna Plant Nursery Kadiyam',
+      'Gopala Krishna Plants Nursery Vizag',
+      'Wholesale Plants India',
+    ],
+    url: SITE_URL,
+    ...(sameAs.length > 0 ? { sameAs } : {}),
   logo: {
     '@type': 'ImageObject',
     '@id': `${SITE_URL}/#logo`,
@@ -89,7 +95,7 @@ export const buildOrganizationSchema = (): Record<string, any> => ({
     NURSERY_CONTACT.whatsappRawPhone,
     NURSERY_CONTACT.visakhapatnamRawPhone,
   ],
-  email: NURSERY_CONTACT.email,
+  email: NURSERY_CONTACT.emails,
   priceRange: '₹₹',
   currenciesAccepted: 'INR',
   paymentAccepted: 'Cash, UPI, Bank Transfer, NEFT, RTGS',
@@ -202,7 +208,8 @@ export const buildOrganizationSchema = (): Record<string, any> => ({
       { '@type': 'OfferCatalog', name: 'Medicinal, Aquatic & Succulent Plants' },
     ],
   },
-});
+  };
+};
 
 export const buildWebSiteSchema = (): Record<string, any> => ({
   '@type': 'WebSite',

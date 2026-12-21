@@ -112,7 +112,7 @@ export const GardenPlantsHubPage: React.FC<GardenPlantsHubPageProps> = ({
 
   const schema = {
     '@type': 'WebApplication',
-    name: 'Garden & Landscape Plant Spacing Estimator — Sri Gopala Krishna Nursery',
+    name: 'Garden & Landscape Plant Spacing Estimator — Gopala Krishna Nursery',
     applicationCategory: 'UtilityApplication',
     operatingSystem: 'All',
     url: toCanonicalUrl('/garden-plants/'),
@@ -123,7 +123,7 @@ export const GardenPlantsHubPage: React.FC<GardenPlantsHubPageProps> = ({
   return (
     <div className="bg-[#FAF8F4]">
       <SeoHead
-        title="Garden Plants, Home Nursery Guide & Spacing Calculator | Sri Gopala Krishna Nursery"
+        title="Garden Plants, Home Nursery Guide & Spacing Calculator | Gopala Krishna Nursery"
         description="Explore the best home garden plants, indoor air-purifiers, balcony flowers & terrace fruit grafts from Kadiyam Plants Nursery—plus our free interactive Plant Quantity & Orchard Spacing Calculator."
         keywords="garden plants, home garden nursery, plant nursery near me, terrace garden plants vizag, flower plants srikakulam, garden nursery kadiyam, plant quantity calculator per acre"
         canonicalPath="/garden-plants/"

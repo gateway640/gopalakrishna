@@ -16,7 +16,7 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
 }) => {
   const schema = {
     '@type': 'ItemList',
-    name: 'Horticultural, Wholesale & Landscaping Services — Sri Gopala Krishna Nursery',
+    name: 'Horticultural, Wholesale & Landscaping Services — Gopala Krishna Nursery',
     numberOfItems: SERVICES.length,
     itemListElement: SERVICES.map((s, idx) => ({
       '@type': 'ListItem',
@@ -29,7 +29,7 @@ export const ServicesDirectoryPage: React.FC<ServicesDirectoryPageProps> = ({
   return (
     <div className="bg-[#FAF8F4]">
       <SeoHead
-        title="Plant Supply, Landscaping & Vertical Garden Services | Sri Gopala Krishna Nursery"
+        title="Plant Supply, Landscaping & Vertical Garden Services | Gopala Krishna Nursery"
         description="Explore complete Kadiyam nursery services: Landscaping BOQ fulfillment, Pan-India wholesale plant supply, vertical green wall plants & ongoing plant care advisory across Vizag, Srikakulam & India."
         keywords="landscaping services Visakhapatnam, wholesale plant supply Kadiyam, vertical garden plants India, garden plant advisory Srikakulam"
         canonicalPath="/services/"

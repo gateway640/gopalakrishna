@@ -33,13 +33,13 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="About Sri Gopala Krishna Nursery | Kadiyam Plant & Garden Nursery"
-        description="Meet the leadership and master horticulturists behind Sri Gopala Krishna Nursery (Kadiyam Plants Nursery). Over 25 years growing 500+ garden, fruit, palm & landscape plants supplied to Vizag, Srikakulam & pan-India."
-        keywords="Sri Gopala Krishna Nursery, Kadiyam Plants Nursery, About Gopala Krishna Nursery, Kadiyam Horticulture Team, Plant Nursery Kadiyam Andhra Pradesh"
+        title="About Gopala Krishna Nursery | Kadiyam Plant & Garden Nursery"
+        description="Meet the leadership and master horticulturists behind Gopala Krishna Nursery (Kadiyam Plants Nursery). Over 25 years growing 500+ garden, fruit, palm & landscape plants supplied to Vizag, Srikakulam & pan-India."
+        keywords="Gopala Krishna Nursery, Kadiyam Plants Nursery, About Gopala Krishna Nursery, Kadiyam Horticulture Team, Plant Nursery Kadiyam Andhra Pradesh"
         canonicalPath="/about/"
         pageType="AboutPage"
         ogImage="/team/aboutimg1.jpeg"
-        ogImageAlt="Sri Gopala Krishna Nursery cultivation fields in Kadiyam, Andhra Pradesh"
+        ogImageAlt="Gopala Krishna Nursery cultivation fields in Kadiyam, Andhra Pradesh"
         breadcrumbs={[{ label: 'About Us & Our Team' }]}
         jsonLd={teamSchemas}
       />
@@ -60,7 +60,7 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
             Rooted in Kadiyam. Growing Across India.
           </h1>
           <p className="mt-5 text-base sm:text-lg text-stone-200 font-light leading-relaxed max-w-3xl mx-auto text-balance">
-            The story and team behind Sri Gopala Krishna Nursery (operating commercially as Kadiyam Plants Nursery) — a heritage of Godavari delta cultivation, plant diversity, and dedicated pan-India wholesale supply.
+            The story and team behind Gopala Krishna Nursery (operating commercially as Kadiyam Plants Nursery) — a heritage of Godavari delta cultivation, plant diversity, and dedicated pan-India wholesale supply.
           </p>
         </div>
       </section>
@@ -72,7 +72,7 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
             <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#E1E5DC] shadow-lg aspect-[16/10] relative group bg-[#0A1F18]">
               <img
                 src="/team/aboutimg1.jpeg"
-                alt="Sri Gopala Krishna Nursery farm fields in Kadiyam"
+                alt="Gopala Krishna Nursery farm fields in Kadiyam"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
                 onError={(e) => {
@@ -93,7 +93,7 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
                 Plants Grown with Experience, Supplied with Confidence
               </h2>
               <p>
-                Located at 257/7, Veeravaram Road, in the renowned nursery village of Kadiyam (East Godavari, Andhra Pradesh), Sri Gopala Krishna Nursery has spent decades propagating, nurturing, and supplying superior quality horticulture stock to homes, commercial landscapes, resorts, and farms across India.
+                Located at 257/7, Veeravaram Road, in the renowned nursery village of Kadiyam (East Godavari, Andhra Pradesh), Gopala Krishna Nursery has spent decades propagating, nurturing, and supplying superior quality horticulture stock to homes, commercial landscapes, resorts, and farms across India.
               </p>
               <p>
                 Kadiyam is the historic cradle of Indian commercial horticulture. The confluence of nutrient-dense river silt from the Godavari River, continuous shallow groundwater, and sub-tropical sunshine creates a unique microclimate where plant root systems develop exceptional volume and resilience.
@@ -138,7 +138,7 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
                 <div className="relative aspect-[3/4] bg-[#06140F] overflow-hidden">
                   <img
                     src={member.image}
-                    alt={`${member.name} — ${member.role} at Sri Gopala Krishna Nursery Kadiyam`}
+                    alt={`${member.name} — ${member.role} at Gopala Krishna Nursery Kadiyam`}
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
@@ -199,7 +199,7 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
                 Speaking with our Nursery Directors about a Bulk Project?
               </div>
               <p className="text-xs text-[#AAB8A9] mt-0.5">
-                Reach Sri Gopala Krishna Nursery directly via WhatsApp or call our Kadiyam farm desk.
+                Reach Gopala Krishna Nursery directly via WhatsApp or call our Kadiyam farm desk.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">

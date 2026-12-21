@@ -78,7 +78,7 @@ export const WholesaleQuoteModal: React.FC<WholesaleQuoteModalProps> = ({
       .map((i) => `• ${i.plantName} (Qty: ${i.quantity}, Size: ${i.size})`)
       .join('%0A');
 
-    const msg = `*WHOLESALE QUOTE INQUIRY - SRI GOPALA KRISHNA NURSERY*%0A%0A*Name:* ${fullName || 'Client'}%0A*Phone:* ${phone}%0A*State:* ${destinationState}%0A*Project Type:* ${projectType}%0A*Location:* ${projectLocation}%0A%0A*Requested Plants / Varieties:*%0A${itemsList || 'Custom plant list'}%0A%0A*Additional Notes:* ${notes || 'None'}`;
+    const msg = `*WHOLESALE QUOTE INQUIRY - GOPALA KRISHNA NURSERY*%0A%0A*Name:* ${fullName || 'Client'}%0A*Phone:* ${phone}%0A*State:* ${destinationState}%0A*Project Type:* ${projectType}%0A*Location:* ${projectLocation}%0A%0A*Requested Plants / Varieties:*%0A${itemsList || 'Custom plant list'}%0A%0A*Additional Notes:* ${notes || 'None'}`;
 
     return `https://wa.me/919866594908?text=${msg}`;
   };

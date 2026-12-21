@@ -47,7 +47,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
       >
         <img
           src={NURSERY_IMAGES.heroPanorama}
-          alt="Sri Gopala Krishna Nursery polyhouse and garden plant cultivation avenues in Kadiyam, Andhra Pradesh"
+          alt="Gopala Krishna Nursery polyhouse and garden plant cultivation avenues in Kadiyam, Andhra Pradesh"
           className="w-full h-full object-cover object-center"
           loading="eager"
           decoding="async"
@@ -74,7 +74,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-[#DFC07A] mb-4">
-            Kadiyam, Andhra Pradesh · Sri Gopala Krishna Nursery
+            Kadiyam, Andhra Pradesh · Gopala Krishna Nursery
           </p>
 
           <h1
@@ -85,7 +85,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           </h1>
 
           <p className="mt-5 text-base sm:text-lg lg:text-xl text-[#FAF8F4]/90 font-normal leading-relaxed max-w-2xl">
-            Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) — Trusted Wholesale &amp; Retail Plant Nursery supplying healthy garden plants, fruit grafts, palms &amp; avenue trees to Visakhapatnam (Vizag), Srikakulam, Andhra Pradesh &amp; all of India for over 25 years.
+            Gopala Krishna Nursery (Kadiyam Plants Nursery) — Trusted Wholesale &amp; Retail Plant Nursery supplying healthy garden plants, fruit grafts, palms &amp; avenue trees to Visakhapatnam (Vizag), Srikakulam, Andhra Pradesh &amp; all of India for over 25 years.
           </p>
 
           {/* Primary & Secondary CTAs */}

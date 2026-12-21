@@ -58,7 +58,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
             <p className="font-serif-editorial text-sm font-semibold text-stone-100 line-clamp-2">
               {alt || 'Cultivated with Care in Kadiyam'}
             </p>
-            <p className="text-[11px] text-stone-300 mt-0.5">Sri Gopala Krishna Nursery</p>
+            <p className="text-[11px] text-stone-300 mt-0.5">Gopala Krishna Nursery</p>
           </div>
         </div>
       )}

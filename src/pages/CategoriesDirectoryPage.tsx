@@ -23,9 +23,9 @@ export const CategoriesDirectoryPage: React.FC<{ onOpenQuoteModal: (cat?: string
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Plant & Garden Categories Directory | Sri Gopala Krishna Nursery Kadiyam"
-        description="Browse 14 garden and wholesale plant categories cultivated at Sri Gopala Krishna Nursery in Kadiyam: Fruit plants, avenue trees, palms, bougainvillea, indoor foliage, bamboo, bonsai & landscaping species."
-        keywords="plant categories Kadiyam, garden plant categories, wholesale fruit plants, avenue trees, ornamental plants, indoor plants, palms, Sri Gopala Krishna Nursery"
+        title="Plant & Garden Categories Directory | Gopala Krishna Nursery Kadiyam"
+        description="Browse 14 garden and wholesale plant categories cultivated at Gopala Krishna Nursery in Kadiyam: Fruit plants, avenue trees, palms, bougainvillea, indoor foliage, bamboo, bonsai & landscaping species."
+        keywords="plant categories Kadiyam, garden plant categories, wholesale fruit plants, avenue trees, ornamental plants, indoor plants, palms, Gopala Krishna Nursery"
         canonicalPath="/plant-categories/"
         pageType="CollectionPage"
         breadcrumbs={[{ label: 'Plant Categories' }]}

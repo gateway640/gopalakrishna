@@ -57,7 +57,7 @@ export const LegacyStory: React.FC = () => {
 
             <div className="space-y-4 text-base sm:text-[17px] text-[#515E55] leading-relaxed">
               <p>
-                Nestled along the fertile alluvial plains of the Godavari river in Andhra Pradesh, Kadiyam is renowned as India&rsquo;s premier nursery belt. For more than two decades, Sri Gopala Krishna Nursery has nurtured thriving fruit orchards, ornamental avenues, palms, and architectural landscape flora from deep botanical experience.
+                Nestled along the fertile alluvial plains of the Godavari river in Andhra Pradesh, Kadiyam is renowned as India&rsquo;s premier nursery belt. For more than two decades, Gopala Krishna Nursery has nurtured thriving fruit orchards, ornamental avenues, palms, and architectural landscape flora from deep botanical experience.
               </p>
               <p>
                 Unlike seasonal resellers, every batch is propagated on our own acres—grafted from verified mother trees, watered cleanly, and acclimatized under open sky and shade-net polyhouses. The result is deep fibrous root strength that establishes quickly once transplanted anywhere in India.

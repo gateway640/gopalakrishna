@@ -18,23 +18,23 @@ export interface PillarTopicData {
 
 export const PILLAR_TOPICS: PillarTopicData[] = [
   {
-    slug: 'sri-gopala-krishna-nursery',
-    path: '/sri-gopala-krishna-nursery/',
-    metaTitle: 'Sri Gopala Krishna Nursery | Kadiyam Plants Nursery Direct Official Portal',
+    slug: 'gopala-krishna-nursery',
+    path: '/gopala-krishna-nursery/',
+    metaTitle: 'Gopala Krishna Nursery | Kadiyam Plants Nursery Direct Official Portal',
     metaDesc:
-      'Official guide to Sri Gopala Krishna Nursery (Kadiyam Plants Nursery), Veeravaram Road, Kadiyam, AP 533126. 25+ years cultivating 500+ garden, fruit, flower, palm & avenue varieties for Vizag, Srikakulam & All India.',
+      'Official guide to Gopala Krishna Nursery (Kadiyam Plants Nursery), Veeravaram Road, Kadiyam, AP 533126. 25+ years cultivating 500+ garden, fruit, flower, palm & avenue varieties for Vizag, Srikakulam & All India.',
     keywords:
-      'Sri Gopala Krishna Nursery, Sri Gopalakrishna Nursery, Gopala Krishna Nursery Kadiyam, Kadiyam Plants Nursery, Veeravaram Road Kadiyam Nursery, +91 86886 45451, +91 70136 81229',
+      'Gopala Krishna Nursery, Gopalakrishna Nursery, Gopala Krishna Nursery Kadiyam, Kadiyam Plants Nursery, Veeravaram Road Kadiyam Nursery, +91 86886 45451, +91 70136 81229',
     badge: 'OFFICIAL NURSERY ENTITY · EST. 1998 IN KADIYAM',
-    heroH1: 'Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) — Official Direct Grower Portal',
+    heroH1: 'Gopala Krishna Nursery (Kadiyam Plants Nursery) — Official Direct Grower Portal',
     heroSub:
       'Founded by Palla Subrahmanyam and led today by Palla Mallikarjunarao and Palla Durgarao at 257/7 Veeravaram Road, Kadiyam—cultivating 500+ healthy garden and commercial landscape varieties supplied across India.',
     introHeading: 'Direct Delta Cultivation Without Middlemen Markups',
     introParagraphs: [
-      'When homeowners, landscape architects, farmers, or retail nursery dealers search for Sri Gopala Krishna Nursery or Kadiyam Plants Nursery, they are connecting directly with family-run Godavari delta growers located near Kadiyapulanka Bridge in Kadiyam, East Godavari District, Andhra Pradesh (PIN 533126).',
-      'Unlike trading websites or broker directories that hold zero farmland of their own, Sri Gopala Krishna Nursery cultivates open sun-hardened tree blocks, certified true-to-type mango/coconut/guava mother orchards, and 75% shade-net polyhouses on site—offering live photo/video batch verification before any plant is loaded.',
+      'When homeowners, landscape architects, farmers, or retail nursery dealers search for Gopala Krishna Nursery or Kadiyam Plants Nursery, they are connecting directly with family-run Godavari delta growers located near Kadiyapulanka Bridge in Kadiyam, East Godavari District, Andhra Pradesh (PIN 533126).',
+      'Unlike trading websites or broker directories that hold zero farmland of their own, Gopala Krishna Nursery cultivates open sun-hardened tree blocks, certified true-to-type mango/coconut/guava mother orchards, and 75% shade-net polyhouses on site—offering live photo/video batch verification before any plant is loaded.',
     ],
-    highlightsTitle: 'Why Buyers Nationwide Trust Sri Gopala Krishna Nursery',
+    highlightsTitle: 'Why Buyers Nationwide Trust Gopala Krishna Nursery',
     highlights: [
       {
         title: 'True Mother-Block Provenance (500+ Varieties)',
@@ -65,12 +65,12 @@ export const PILLAR_TOPICS: PillarTopicData[] = [
     ],
     faqs: [
       {
-        question: 'Where is Sri Gopala Krishna Nursery physically located?',
+        question: 'Where is Gopala Krishna Nursery physically located?',
         answer: 'Our nursery is situated at 257/7, Veeravaram Road, Near Kadiyapulanka Bridge, Kadiyam, East Godavari District, Andhra Pradesh – 533126 (just 3 km from NH-16 Highway and 14 km from Rajahmundry Railway Station), open daily 7:00 AM – 7:00 PM IST.',
       },
       {
-        question: 'Are Kadiyam Plants Nursery and Sri Gopala Krishna Nursery the same nursery?',
-        answer: 'Yes! Sri Gopala Krishna Nursery operates online under Kadiyam Plants Nursery (www.wholesaleplantsindia.com) with unified family leadership and official phones +91 86886 45451, +91 98665 94908, and Vizag Region +91 70136 81229.',
+        question: 'Are Kadiyam Plants Nursery and Gopala Krishna Nursery the same nursery?',
+        answer: 'Yes! Gopala Krishna Nursery operates online under Kadiyam Plants Nursery (www.wholesaleplantsindia.com) with unified family leadership and official phones +91 86886 45451, +91 98665 94908, and Vizag Region +91 70136 81229.',
       },
     ],
   },
@@ -141,11 +141,11 @@ export const PILLAR_TOPICS: PillarTopicData[] = [
     badge: 'DIRECT TO CITY & DISTRICT CORRIDORS · 18 STATES',
     heroH1: 'Looking for the Best Plant & Garden Nursery Near You?',
     heroSub:
-      'Discover why buying freshly lifted polyhouse & delta plants directly from Sri Gopala Krishna Nursery outperforms heat-stressed highway corner stalls—delivered directly across 50+ Indian cities.',
+      'Discover why buying freshly lifted polyhouse & delta plants directly from Gopala Krishna Nursery outperforms heat-stressed highway corner stalls—delivered directly across 50+ Indian cities.',
     introHeading: 'Fresh Grower Stock Delivered Faster Than Local Depots Restock',
     introParagraphs: [
       'Most small roadside plant kiosks across Indian cities do not propagate mango grafts, exotic indoor houseplants, or tall palms themselves—they buy stock from Kadiyam hubs, store bags for months in harsh sun until roots coil tightly, and mark prices up steeply.',
-      'With direct highway freight running daily along NH-16 and express corridors, ordering directly from Sri Gopala Krishna Nursery reaches Visakhapatnam in 5–7 hours, Srikakulam & Hyderabad overnight, Bengaluru & Bhubaneswar in 1–2 days, and 50+ cities nationwide—fresher, cleaner rooted, and from 500+ verified varieties.',
+      'With direct highway freight running daily along NH-16 and express corridors, ordering directly from Gopala Krishna Nursery reaches Visakhapatnam in 5–7 hours, Srikakulam & Hyderabad overnight, Bengaluru & Bhubaneswar in 1–2 days, and 50+ cities nationwide—fresher, cleaner rooted, and from 500+ verified varieties.',
     ],
     highlightsTitle: 'Fast Highway Arrival Windows Across India',
     highlights: [
@@ -189,7 +189,7 @@ export const PILLAR_TOPICS: PillarTopicData[] = [
   {
     slug: 'indoor-outdoor-plants',
     path: '/indoor-outdoor-plants/',
-    metaTitle: 'Indoor & Outdoor Garden Plants Guide India | Sri Gopala Krishna Nursery Kadiyam',
+    metaTitle: 'Indoor & Outdoor Garden Plants Guide India | Gopala Krishna Nursery Kadiyam',
     metaDesc:
       'Complete Indian guide comparing Indoor Shade Houseplants (Snake, ZZ, Fiddle Leaf Fig, Aglaonema, Peace Lily) vs Outdoor Sun Hardies (Mango, Coconut, Jasmine, Bougainvillea, Palms).',
     keywords:
@@ -200,7 +200,7 @@ export const PILLAR_TOPICS: PillarTopicData[] = [
       'The #1 secret behind thriving home and commercial gardens is simple: place true 75% shade-acclimatized plants indoors and open-field sun-hardened varieties outdoors.',
     introHeading: 'Never Place Outdoor Field Plants Inside Closed Bedrooms — Here Is Why',
     introParagraphs: [
-      'A frequent disappointment for new plant lovers is buying sun-loving flowering Hibiscus or outdoor Areca pots for dark shaded living rooms, or setting tender indoor Peace Lilies onto scorching rooftop slabs. At Sri Gopala Krishna Nursery, indoor foliage and outdoor landscape specimens are grown in completely separate micro-environments.',
+      'A frequent disappointment for new plant lovers is buying sun-loving flowering Hibiscus or outdoor Areca pots for dark shaded living rooms, or setting tender indoor Peace Lilies onto scorching rooftop slabs. At Gopala Krishna Nursery, indoor foliage and outdoor landscape specimens are grown in completely separate micro-environments.',
       'Our shade polyhouses filter intense coastal glare down by 75% using breathable cocopeat-perlite substrates engineered for interior rooms and offices, while outdoor blocks bake trees and shrubs in full Andhra sun so summer leaves never scorch outside.',
     ],
     highlightsTitle: 'Quick Room-by-Room & Yard Light Zone Selection',

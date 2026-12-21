@@ -24,7 +24,7 @@ export { PILLAR_TOPICS } from './hubPagesData';
 export { REGIONAL_MATRIX_ROUTES, REGIONAL_MATRIX_CATEGORIES } from './regionalMatrixData';
 
 export const NURSERY_CONTACT = {
-  businessName: 'Sri Gopala Krishna Nursery',
+  businessName: 'Gopala Krishna Nursery',
   tradeName: 'Kadiyam Plants Nursery',
   tagline: 'Wholesale Plants in India · Grown with Care, Supplied Direct from Kadiyam',
   experienceYears: '25+',
@@ -40,8 +40,10 @@ export const NURSERY_CONTACT = {
   visakhapatnamPhone: '+91 70136 81229',
   visakhapatnamRawPhone: '+917013681229',
   visakhapatnamWhatsappUrl:
-    'https://wa.me/917013681229?text=Hello%20Sri%20Gopala%20Krishna%20Nursery%20(Visakhapatnam%20Region),%20I%20am%20enquiring%20about%20wholesale%20plants%20supply.',
+    'https://wa.me/917013681229?text=Hello%20Gopala%20Krishna%20Nursery%20(Visakhapatnam%20Region),%20I%20am%20enquiring%20about%20wholesale%20plants%20supply.',
   email: 'srigopalakrishnanursery@gmail.com',
+  secondaryEmail: 'wholesaleplantsindia@gmail.com',
+  emails: ['srigopalakrishnanursery@gmail.com', 'wholesaleplantsindia@gmail.com'],
   address: {
     line1: '257/7, Veeravaram Road',
     landmark: 'Near Kadiyapulanka Bridge',
@@ -61,7 +63,11 @@ export const NURSERY_CONTACT = {
     nearestRailway: 'Rajahmundry Railway Station (RJY) – 14 km',
     highwayAccess: 'NH-16 Chennai-Kolkata Golden Quadrilateral – 3 km',
   },
-  whatsappUrl: 'https://wa.me/919866594908?text=Hello%20Sri%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20wholesale%20plants%20supply%20from%20Kadiyam.',
+  whatsappUrl: 'https://wa.me/919866594908?text=Hello%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20wholesale%20plants%20supply%20from%20Kadiyam.',
+  social: {
+    facebook: '',
+    instagram: '',
+  },
 };
 
 export const PLANT_CATEGORIES: PlantCategory[] = [
@@ -257,7 +263,7 @@ export const BUYER_INDUSTRIES: IndustryBuyerData[] = [
     path: '/bulk-plants-for-landscaping-projects/',
     heroTitle: 'Wholesale Plant Supply for Landscape Contractors Across India',
     heroSubtitle: 'Source verified, uniform nursery stock from Kadiyam to fulfill your project Bill of Quantities (BOQs) on schedule and within budget.',
-    overview: 'Landscape contractors face tight project deadlines, strict specification audits, and unpredictable local nursery quality. Sourcing directly from Sri Gopala Krishna Nursery in Kadiyam guarantees species authenticity, uniform specimen heights, hardened root balls, and reliable multi-truck logistics directly to project sites across India.',
+    overview: 'Landscape contractors face tight project deadlines, strict specification audits, and unpredictable local nursery quality. Sourcing directly from Gopala Krishna Nursery in Kadiyam guarantees species authenticity, uniform specimen heights, hardened root balls, and reliable multi-truck logistics directly to project sites across India.',
     keyProcurementRequirements: [
       'Strict conformity with architect BOQ species and container sizes',
       'Batch uniformity in trunk caliper, branch clearance, and foliage volume',
@@ -358,7 +364,7 @@ export const BUYER_INDUSTRIES: IndustryBuyerData[] = [
     faqs: [
       {
         question: 'Can you provide GST invoices and transit e-way bills for corporate audits?',
-        answer: 'Yes. All wholesale shipments from Sri Gopala Krishna Nursery include formal GST tax invoices and active e-way bills for interstate compliance.',
+        answer: 'Yes. All wholesale shipments from Gopala Krishna Nursery include formal GST tax invoices and active e-way bills for interstate compliance.',
       },
       {
         question: 'What is the typical cost benefit of buying wholesale directly from Kadiyam?',
@@ -373,7 +379,7 @@ export const BUYER_INDUSTRIES: IndustryBuyerData[] = [
     path: '/plant-supply-for-nurseries/',
     heroTitle: 'B2B Wholesale Plant Sourcing for Retail Nurseries Across India',
     heroSubtitle: 'Stock your nursery garden center with healthy, premium Kadiyam plants at grower prices with dependable truckload delivery.',
-    overview: 'Retail plant nurseries across North, West, and South India rely on Kadiyam as their primary inventory source. Sri Gopala Krishna Nursery supplies retail garden centers with fast-moving flowering shrubs, grafted fruit trees, indoor air-purifying foliage, and exotic palms that command premium retail margins.',
+    overview: 'Retail plant nurseries across North, West, and South India rely on Kadiyam as their primary inventory source. Gopala Krishna Nursery supplies retail garden centers with fast-moving flowering shrubs, grafted fruit trees, indoor air-purifying foliage, and exotic palms that command premium retail margins.',
     keyProcurementRequirements: [
       'Healthy root systems and vigorous foliage ready for retail display',
       'Wide category assortment consolidated into a single truckload',
@@ -448,7 +454,7 @@ export const BUYER_INDUSTRIES: IndustryBuyerData[] = [
     path: '/home-terrace-garden-plants/',
     heroTitle: 'Garden Plants for Homes, Villas & Terrace Gardens',
     heroSubtitle: 'Handpicked fruit grafts, flowering puja shrubs, air-purifying indoor foliage, and lawn borders delivered direct from Kadiyam to homeowners in Visakhapatnam (Vizag), Srikakulam, and across Andhra Pradesh.',
-    overview: 'Homeowners creating kitchen orchards, balcony flower gardens, or villa lawns often struggle with weak root systems when buying marked-up roadside pots. Sourcing directly from Sri Gopala Krishna Nursery in Kadiyam gives families resilient grafted mangoes, seedless lemons, dwarf coconuts, hibiscus, jasmine, and acclimatized indoor houseplants prepared for effortless residential survival.',
+    overview: 'Homeowners creating kitchen orchards, balcony flower gardens, or villa lawns often struggle with weak root systems when buying marked-up roadside pots. Sourcing directly from Gopala Krishna Nursery in Kadiyam gives families resilient grafted mangoes, seedless lemons, dwarf coconuts, hibiscus, jasmine, and acclimatized indoor houseplants prepared for effortless residential survival.',
     keyProcurementRequirements: [
       'Compact dwarf fruit varieties (Amrapali Mango, Gangabondam Coconut, Taiwan Guava) suited to tight yards & grow drums',
       'Continuous puja & balcony flowers (Red Mandaram hibiscus, Gundu Malle, Bougainvillea)',
@@ -553,9 +559,9 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'South-Central Hub',
     slug: 'hyderabad',
     path: '/wholesale-plants-india/telangana/hyderabad/',
-    title: 'Plant Nursery Supply in Hyderabad | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Hyderabad | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Order garden & wholesale nursery plants direct from Kadiyam to Hyderabad. Sturdy avenue trees, palms, fruit grafts, and landscape plants with fast 1-day road transit.',
-    keywords: 'nursery in hyderabad, wholesale plants hyderabad, kadiyam plant nursery hyderabad, garden plants hyderabad, avenue trees hyderabad, Sri Gopala Krishna Nursery Hyderabad',
+    keywords: 'nursery in hyderabad, wholesale plants hyderabad, kadiyam plant nursery hyderabad, garden plants hyderabad, avenue trees hyderabad, Gopala Krishna Nursery Hyderabad',
     coordinates: { lat: 17.385, lng: 78.4867 },
     heroH1: 'Wholesale Plants in Hyderabad — Direct from Kadiyam Nursery',
     heroSub: 'Supplying landscape contractors, villa developers, farmhouse owners, and retail nurseries across Hyderabad, Gachibowli, Kokapet, Shamshabad, and Medchal directly from our Kadiyam acres.',
@@ -597,10 +603,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'North Coastal Andhra Corridor',
     slug: 'visakhapatnam',
     path: '/wholesale-plants-india/andhra-pradesh/visakhapatnam/',
-    title: 'Plant Nursery in Visakhapatnam (Vizag) | Sri Gopala Krishna Nursery',
-    metaDesc: 'Looking for the best plant & garden nursery in Visakhapatnam (Vizag)? Sri Gopala Krishna Nursery supplies 500+ fruit grafts, flowering plants, indoor air-purifiers, coastal palms & landscaping trees direct from Kadiyam to Madhurawada, Bheemili, Gajuwaka & MVP Colony. Call +91 70136 81229.',
-    keywords: 'nursery in vizag, plant nursery in vizag, plant nursery in visakhapatnam, best nursery in vizag, garden nursery vizag, garden plants vizag, wholesale plant nursery visakhapatnam, Sri Gopala Krishna Nursery Visakhapatnam, nursery madhurawada, nursery bheemili, nursery gajuwada, mango plants vizag, indoor plants vizag, landscaping plants visakhapatnam',
-    heroH1: 'Plant & Garden Nursery in Visakhapatnam (Vizag) — Sri Gopala Krishna Nursery',
+    title: 'Plant Nursery in Visakhapatnam (Vizag) | Gopala Krishna Nursery',
+    metaDesc: 'Looking for the best plant & garden nursery in Visakhapatnam (Vizag)? Gopala Krishna Nursery supplies 500+ fruit grafts, flowering plants, indoor air-purifiers, coastal palms & landscaping trees direct from Kadiyam to Madhurawada, Bheemili, Gajuwaka & MVP Colony. Call +91 70136 81229.',
+    keywords: 'nursery in vizag, plant nursery in vizag, plant nursery in visakhapatnam, best nursery in vizag, garden nursery vizag, garden plants vizag, wholesale plant nursery visakhapatnam, Gopala Krishna Nursery Visakhapatnam, nursery madhurawada, nursery bheemili, nursery gajuwada, mango plants vizag, indoor plants vizag, landscaping plants visakhapatnam',
+    heroH1: 'Plant & Garden Nursery in Visakhapatnam (Vizag) — Gopala Krishna Nursery',
     heroSub: 'Direct from Kadiyam’s Godavari delta to Visakhapatnam (Vizag): 500+ varieties of home garden plants, grafted fruit trees, indoor air-purifiers, salt-tolerant coastal palms & commercial landscaping trees across Madhurawada, Bheemili, MVP Colony, Gajuwaka, and Anakapalle. Visakhapatnam Regional Desk: +91 70136 81229.',
     localClimateAdvice: 'Visakhapatnam (Vizag) features a humid tropical coastal climate with Bay of Bengal saline sea breezes, hilly red-laterite stretches around Kailasagiri and Madhurawada, and periodic cyclone winds. Plants must combine maritime salt tolerance, wind-firm deep root systems, and sturdy stems—qualities naturally developed in our Godavari estuarine soils in Kadiyam.',
     coordinates: { lat: 17.6868, lng: 83.2185 },
@@ -629,7 +635,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     ],
     regionalPhone: '+91 70136 81229',
     regionalRawPhone: '+917013681229',
-    regionalWhatsappUrl: 'https://wa.me/917013681229?text=Hello%20Sri%20Gopala%20Krishna%20Nursery%20(Visakhapatnam%20Vizag%20Desk),%20I%20am%20enquiring%20about%20garden%20and%20wholesale%20plants%20for%20Visakhapatnam.',
+    regionalWhatsappUrl: 'https://wa.me/917013681229?text=Hello%20Gopala%20Krishna%20Nursery%20(Visakhapatnam%20Vizag%20Desk),%20I%20am%20enquiring%20about%20garden%20and%20wholesale%20plants%20for%20Visakhapatnam.',
     topSpeciesRecommended: [
       {
         categoryName: 'Coastal Hardy Avenue & Shade Trees',
@@ -670,7 +676,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
       },
       {
         question: 'Do you supply both home garden plants and bulk commercial landscaping orders in Vizag?',
-        answer: 'Yes! Whether you are setting up a home or farmhouse garden, restocking a local Vizag nursery, or executing a multi-acre resort or township landscape BOQ, you get direct farm-gate quality from Sri Gopala Krishna Nursery.',
+        answer: 'Yes! Whether you are setting up a home or farmhouse garden, restocking a local Vizag nursery, or executing a multi-acre resort or township landscape BOQ, you get direct farm-gate quality from Gopala Krishna Nursery.',
       },
     ],
   },
@@ -680,10 +686,10 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'North Coastal Andhra Corridor',
     slug: 'srikakulam',
     path: '/wholesale-plants-india/andhra-pradesh/srikakulam/',
-    title: 'Plant Nursery in Srikakulam | Sri Gopala Krishna Nursery Kadiyam',
-    metaDesc: 'Looking for the best plant & garden nursery in Srikakulam? Sri Gopala Krishna Nursery delivers 500+ fruit grafts, coconut saplings, flowering shrubs, avenue trees & landscaping plants direct from Kadiyam to Srikakulam, Amadalavalasa, Palasa, Narasannapeta & Rajam. Call +91 70136 81229.',
-    keywords: 'nursery in srikakulam, plant nursery in srikakulam, best nursery in srikakulam, garden nursery srikakulam, wholesale plant nursery srikakulam, garden plants srikakulam, fruit plants srikakulam, coconut plants srikakulam, mango grafts srikakulam, landscaping plants srikakulam, Sri Gopala Krishna Nursery Srikakulam, nursery amadalavalasa, nursery palasa, nursery rajam, nursery tekkali, nursery narasannapeta',
-    heroH1: 'Plant & Garden Nursery Supply in Srikakulam — Sri Gopala Krishna Nursery',
+    title: 'Plant Nursery in Srikakulam | Gopala Krishna Nursery Kadiyam',
+    metaDesc: 'Looking for the best plant & garden nursery in Srikakulam? Gopala Krishna Nursery delivers 500+ fruit grafts, coconut saplings, flowering shrubs, avenue trees & landscaping plants direct from Kadiyam to Srikakulam, Amadalavalasa, Palasa, Narasannapeta & Rajam. Call +91 70136 81229.',
+    keywords: 'nursery in srikakulam, plant nursery in srikakulam, best nursery in srikakulam, garden nursery srikakulam, wholesale plant nursery srikakulam, garden plants srikakulam, fruit plants srikakulam, coconut plants srikakulam, mango grafts srikakulam, landscaping plants srikakulam, Gopala Krishna Nursery Srikakulam, nursery amadalavalasa, nursery palasa, nursery rajam, nursery tekkali, nursery narasannapeta',
+    heroH1: 'Plant & Garden Nursery Supply in Srikakulam — Gopala Krishna Nursery',
     heroSub: 'Direct from Kadiyam to Srikakulam District: supplying certified mango & coconut grafts, home garden flowering plants, indoor foliage, cyclone-hardy shade trees, and bulk landscaping stock across Srikakulam Town, Amadalavalasa, Palasa, Narasannapeta, Tekkali, and Rajam. North Andhra Regional Desk: +91 70136 81229.',
     localClimateAdvice: 'Srikakulam District spans fertile Nagavali and Vamsadhara river basins alongside the Bay of Bengal coast, featuring humid tropical summers, heavy coastal monsoons, and coastal winds near Kalingapatnam and Palasa. Deep-rooted grafted mango and hybrid coconut saplings, cyclone-firm avenue trees, and sun-hardened flowering shrubs adapt naturally in Srikakulam red loamy and coastal alluvial soils.',
     coordinates: { lat: 18.2949, lng: 83.8938 },
@@ -711,7 +717,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     ],
     regionalPhone: '+91 70136 81229',
     regionalRawPhone: '+917013681229',
-    regionalWhatsappUrl: 'https://wa.me/917013681229?text=Hello%20Sri%20Gopala%20Krishna%20Nursery%20(Srikakulam%20%26%20North%20Andhra%20Desk),%20I%20am%20enquiring%20about%20nursery%20and%20garden%20plants%20for%20Srikakulam.',
+    regionalWhatsappUrl: 'https://wa.me/917013681229?text=Hello%20Gopala%20Krishna%20Nursery%20(Srikakulam%20%26%20North%20Andhra%20Desk),%20I%20am%20enquiring%20about%20nursery%20and%20garden%20plants%20for%20Srikakulam.',
     topSpeciesRecommended: [
       {
         categoryName: 'Commercial Fruit & Coconut Grafts',
@@ -762,9 +768,9 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'North Coastal Andhra Corridor',
     slug: 'vizianagaram',
     path: '/wholesale-plants-india/andhra-pradesh/vizianagaram/',
-    title: 'Plant Nursery in Vizianagaram | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery in Vizianagaram | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Direct nursery & garden plant supply from Kadiyam to Vizianagaram, Bhogapuram, Bobbili & Kothavalasa. Certified mango grafts, flowering plants, palms & landscaping trees. Call +91 70136 81229.',
-    keywords: 'nursery in vizianagaram, plant nursery vizianagaram, garden plants vizianagaram, wholesale plants bhogapuram, mango plants vizianagaram, Sri Gopala Krishna Nursery Vizianagaram',
+    keywords: 'nursery in vizianagaram, plant nursery vizianagaram, garden plants vizianagaram, wholesale plants bhogapuram, mango plants vizianagaram, Gopala Krishna Nursery Vizianagaram',
     heroH1: 'Plant & Garden Nursery Supply in Vizianagaram & Bhogapuram Corridor',
     heroSub: 'Serving home gardens, mango orchards, new residential layouts near Bhogapuram, institutional campuses, and retail nurseries across Vizianagaram, Kothavalasa, Bobbili, and S. Kota directly from Kadiyam. North Andhra Desk: +91 70136 81229.',
     localClimateAdvice: 'Vizianagaram combines inland red loamy hills with humid coastal breezes toward Bhogapuram. Hardy avenue trees, GI mango grafts, guava orchards, and drought-tolerant flowering hedges establish rapidly with high survival rates.',
@@ -786,7 +792,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     ],
     regionalPhone: '+91 70136 81229',
     regionalRawPhone: '+917013681229',
-    regionalWhatsappUrl: 'https://wa.me/917013681229?text=Hello%20Sri%20Gopala%20Krishna%20Nursery%20(Vizianagaram%20Desk),%20I%20am%20enquiring%20about%20plants%20for%20Vizianagaram.',
+    regionalWhatsappUrl: 'https://wa.me/917013681229?text=Hello%20Gopala%20Krishna%20Nursery%20(Vizianagaram%20Desk),%20I%20am%20enquiring%20about%20plants%20for%20Vizianagaram.',
     topSpeciesRecommended: [
       {
         categoryName: 'Avenue Trees & Layout Landscaping',
@@ -823,9 +829,9 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Godavari Coastal Hub',
     slug: 'kakinada',
     path: '/wholesale-plants-india/andhra-pradesh/kakinada/',
-    title: 'Plant Nursery in Kakinada | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery in Kakinada | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Nearest direct Kadiyam nursery supply to Kakinada, Samalkot, Peddapuram, Pithapuram & Tuni. 500+ garden plants, hybrid coconuts, mango grafts, palms & landscaping trees delivered within 1–2 hours.',
-    keywords: 'nursery in kakinada, plant nursery kakinada, garden plants kakinada, wholesale nursery kakinada, coconut plants kakinada, Sri Gopala Krishna Nursery Kakinada',
+    keywords: 'nursery in kakinada, plant nursery kakinada, garden plants kakinada, wholesale nursery kakinada, coconut plants kakinada, Gopala Krishna Nursery Kakinada',
     heroH1: 'Plant & Garden Nursery Supply in Kakinada — Direct from Neighboring Kadiyam',
     heroSub: 'Just 45 minutes from our Kadiyam nursery acres: immediate delivery of garden plants, coastal palms, hybrid coconuts, fruit grafts, and commercial landscaping trees across Kakinada, Sarpavaram, Samalkot, Peddapuram, and Tuni.',
     localClimateAdvice: 'Kakinada shares our exact Godavari coastal delta climate and alluvial soil ecosystem, ensuring 100% instant transplant adaptation with zero climate shock.',
@@ -867,7 +873,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     logisticsRoute: 'Direct regional road link from Kadiyam via Dwarapudi / Samalkot Road straight into Kakinada.',
     localFaqs: [
       {
-        question: 'Can Kakinada residents and contractors visit Sri Gopala Krishna Nursery directly?',
+        question: 'Can Kakinada residents and contractors visit Gopala Krishna Nursery directly?',
         answer: 'Yes! Our Kadiyam farm on Veeravaram Road is less than an hour from Kakinada. You can handpick plants in person or order same-day delivery via +91 86886 45451.',
       },
     ],
@@ -878,9 +884,9 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Krishna Delta Corridor',
     slug: 'vijayawada',
     path: '/wholesale-plants-india/andhra-pradesh/vijayawada/',
-    title: 'Plant Nursery Supply in Vijayawada | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Vijayawada | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Garden & wholesale nursery plants delivered to Vijayawada & Amaravati region. Fast same-day supply of avenue trees, fruit grafts, and landscape plants from Kadiyam.',
-    keywords: 'nursery in vijayawada, wholesale plants vijayawada, garden plants amaravati, Sri Gopala Krishna Nursery Vijayawada',
+    keywords: 'nursery in vijayawada, wholesale plants vijayawada, garden plants amaravati, Gopala Krishna Nursery Vijayawada',
     coordinates: { lat: 16.5062, lng: 80.648 },
     heroH1: 'Wholesale Plants in Vijayawada & Amaravati Capital Region',
     heroSub: 'Direct nursery plant supply for infrastructure projects, commercial developments, and private estates across Vijayawada, Guntur, and Mangalagiri.',
@@ -913,7 +919,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Coromandel Coastal Hub',
     slug: 'chennai',
     path: '/wholesale-plants-india/tamil-nadu/chennai/',
-    title: 'Plant Nursery Supply in Chennai | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Chennai | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Source garden & wholesale plants direct from Kadiyam to Chennai. Sturdy avenue trees, palms, bougainvilleas, and landscape shrubs with 24-hour truck dispatch.',
     keywords: 'wholesale plants chennai, plant nursery chennai ECR OMR, kadiyam nursery chennai, avenue trees chennai',
     coordinates: { lat: 13.0827, lng: 80.2707 },
@@ -948,7 +954,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Deccan Garden City Hub',
     slug: 'bengaluru',
     path: '/wholesale-plants-india/karnataka/bengaluru/',
-    title: 'Plant Nursery Supply in Bengaluru | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Bengaluru | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Direct garden & wholesale plant supply from Kadiyam to Bengaluru. Exotic palms, indoor foliage, flowering avenue trees, and bio-wall plants at grower prices.',
     keywords: 'wholesale plants bengaluru, plant nursery bangalore, indoor plants bengaluru, kadiyam nursery bangalore',
     coordinates: { lat: 12.9716, lng: 77.5946 },
@@ -983,7 +989,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Western Ghats Foothills',
     slug: 'pune',
     path: '/wholesale-plants-india/maharashtra/pune/',
-    title: 'Plant Nursery Supply in Pune | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Pune | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Garden & wholesale plant supply from Kadiyam to Pune & Hinjewadi. Hardy avenue trees, resort palms, bamboo screening, and landscape shrubs delivered by truck.',
     keywords: 'wholesale plants pune, plant nursery pune, landscaping plants hinjewadi, kadiyam nursery pune',
     coordinates: { lat: 18.5204, lng: 73.8567 },
@@ -1018,7 +1024,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Western Commercial Capital',
     slug: 'mumbai',
     path: '/wholesale-plants-india/maharashtra/mumbai/',
-    title: 'Plant Nursery Supply in Mumbai | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Mumbai | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Source garden & wholesale plants direct from Kadiyam to Mumbai & Thane. Mature palms, indoor office plants, vertical garden foliage, and landscape shrubs.',
     keywords: 'wholesale plants mumbai, plant nursery mumbai alibaug, resort palms mumbai, kadiyam nursery mumbai',
     coordinates: { lat: 19.076, lng: 72.8777 },
@@ -1053,7 +1059,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Northern Capital Region',
     slug: 'new-delhi',
     path: '/wholesale-plants-india/delhi-ncr/new-delhi/',
-    title: 'Plant Nursery Supply in New Delhi & Gurugram | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in New Delhi & Gurugram | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Garden & wholesale plants supplied from Kadiyam to Delhi NCR, Gurugram, and Noida. Hardy avenue trees, palms, bougainvilleas, and farmhouse fruit grafts.',
     keywords: 'wholesale plants delhi ncr, plant nursery gurugram noida, kadiyam nursery delhi, avenue trees delhi',
     coordinates: { lat: 28.6139, lng: 77.209 },
@@ -1088,7 +1094,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Eastern Coastal Corridor',
     slug: 'bhubaneswar',
     path: '/wholesale-plants-india/odisha/bhubaneswar/',
-    title: 'Plant Nursery Supply in Bhubaneswar | Sri Gopala Krishna Nursery',
+    title: 'Plant Nursery Supply in Bhubaneswar | Gopala Krishna Nursery',
     metaDesc: 'Garden & wholesale plant nursery supplying Bhubaneswar & Cuttack directly from Kadiyam. Avenue trees, palms, fruit grafts, and landscape plants via direct NH-16.',
     keywords: 'nursery in bhubaneswar, wholesale plants bhubaneswar cuttack puri, kadiyam nursery odisha',
     coordinates: { lat: 20.2961, lng: 85.8245 },
@@ -1123,7 +1129,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Eastern Gangetic Hub',
     slug: 'kolkata',
     path: '/wholesale-plants-india/west-bengal/kolkata/',
-    title: 'Plant Nursery Supply in Kolkata | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Kolkata | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Bulk garden & wholesale plant supply from Kadiyam to Kolkata & New Town. Tropical palms, flowering shrubs, avenue trees, and fruit plants with reliable road transport.',
     keywords: 'wholesale plants kolkata, plant nursery new town kolkata, kadiyam nursery west bengal',
     coordinates: { lat: 22.5726, lng: 88.3639 },
@@ -1158,7 +1164,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Krishna-Godavari Agro Belt',
     slug: 'guntur',
     path: '/wholesale-plants-india/andhra-pradesh/guntur/',
-    title: 'Plant Nursery Supply in Guntur | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Guntur | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Direct garden & wholesale plant supply from Kadiyam to Guntur and Amaravati capital region. Fast same-day truck delivery of avenue trees, fruit grafts, and landscape shrubs.',
     keywords: 'nursery in guntur, wholesale plants guntur amaravati, garden plants guntur, kadiyam nursery guntur',
     coordinates: { lat: 16.3067, lng: 80.4365 },
@@ -1193,9 +1199,9 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Godavari Cultural & Commercial Center',
     slug: 'rajahmundry',
     path: '/wholesale-plants-india/andhra-pradesh/rajahmundry/',
-    title: 'Plant Nursery in Rajahmundry & Kadiyam | Sri Gopala Krishna Nursery',
+    title: 'Plant Nursery in Rajahmundry & Kadiyam | Gopala Krishna Nursery',
     metaDesc: 'Garden & wholesale nursery plants in Rajahmundry. Direct local farm-gate supply of avenue trees, fruit grafts, ornamental palms, and landscape plants from neighboring Kadiyam.',
-    keywords: 'nursery in rajahmundry, kadiyam nursery rajahmundry, plant nursery east godavari, Sri Gopala Krishna Nursery Rajahmundry',
+    keywords: 'nursery in rajahmundry, kadiyam nursery rajahmundry, plant nursery east godavari, Gopala Krishna Nursery Rajahmundry',
     coordinates: { lat: 17.0005, lng: 81.804 },
     heroH1: 'Wholesale Plants in Rajahmundry — Direct from Kadiyam Fields',
     heroSub: 'Serving commercial developers, riverside resorts, institutions, and home landscape projects across Rajahmundry, Dowleswaram, and Diwancheruvu.',
@@ -1228,7 +1234,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Kongu Industrial Hub',
     slug: 'coimbatore',
     path: '/wholesale-plants-india/tamil-nadu/coimbatore/',
-    title: 'Plant Nursery Supply in Coimbatore | Sri Gopala Krishna Nursery',
+    title: 'Plant Nursery Supply in Coimbatore | Gopala Krishna Nursery',
     metaDesc: 'Bulk garden & wholesale plant supply from Kadiyam to Coimbatore. Avenue trees, textile SEZ green belts, villa landscaping palms, and flowering shrubs with reliable truck delivery.',
     keywords: 'wholesale plants coimbatore, plant nursery coimbatore, kadiyam nursery tamil nadu',
     coordinates: { lat: 11.0168, lng: 76.9558 },
@@ -1263,7 +1269,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Heritage Garden Corridor',
     slug: 'mysuru',
     path: '/wholesale-plants-india/karnataka/mysuru/',
-    title: 'Plant Nursery Supply in Mysuru | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Mysuru | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Garden & wholesale nursery plants delivered to Mysuru and Chamundi foothills. Heritage boulevard trees, ornamental foliage, and resort palms from Kadiyam grower acres.',
     keywords: 'wholesale plants mysuru, plant nursery mysore, kadiyam nursery mysuru',
     coordinates: { lat: 12.2958, lng: 76.6394 },
@@ -1298,7 +1304,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Malabar Coastal Hub',
     slug: 'kochi',
     path: '/wholesale-plants-india/kerala/kochi/',
-    title: 'Plant Nursery Supply in Kochi | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Kochi | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Direct garden & wholesale plant supply from Kadiyam to Kochi & Ernakulam. Tropical resort palms, exotic flowering shrubs, bamboo, and indoor foliage delivered by truck.',
     keywords: 'wholesale plants kochi, plant nursery ernakulam kerala, resort palms kochi, kadiyam nursery kerala',
     coordinates: { lat: 9.9312, lng: 76.2673 },
@@ -1333,7 +1339,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Sabarmati Commercial Corridor',
     slug: 'ahmedabad',
     path: '/wholesale-plants-india/gujarat/ahmedabad/',
-    title: 'Plant Nursery Supply in Ahmedabad | Sri Gopala Krishna Nursery',
+    title: 'Plant Nursery Supply in Ahmedabad | Gopala Krishna Nursery',
     metaDesc: 'Garden & wholesale plants supplied from Kadiyam to Ahmedabad & Gandhinagar. Heat-resistant avenue trees, bougainvillea, palms, and farmhouse fruit grafts with dedicated road freight.',
     keywords: 'wholesale plants ahmedabad, plant nursery gandhinagar gujarat, kadiyam nursery ahmedabad',
     coordinates: { lat: 23.0225, lng: 72.5714 },
@@ -1368,9 +1374,9 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Rayalaseema & Spiritual Hospitality Hub',
     slug: 'tirupati',
     path: '/wholesale-plants-india/andhra-pradesh/tirupati/',
-    title: 'Plant Nursery Supply in Tirupati | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Tirupati | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Direct nursery & wholesale plants in Tirupati & Renigunta from Kadiyam. Temple puja flowers, avenues, mango grafts, Red Sandalwood, palms & home garden plants.',
-    keywords: 'nursery in tirupati, wholesale plants tirupati, temple flowering plants tirupati, mango grafts chittoor, sri gopala krishna nursery tirupati',
+    keywords: 'nursery in tirupati, wholesale plants tirupati, temple flowering plants tirupati, mango grafts chittoor, gopala krishna nursery tirupati',
     coordinates: { lat: 13.6288, lng: 79.4192 },
     heroH1: 'Wholesale & Garden Plants in Tirupati — Direct from Kadiyam Nursery',
     heroSub: 'Supplying temple landscaping trusts, Renigunta industrial corridors, resorts, Mango/citrus farms, and home gardens across Tirupati & Chittoor districts.',
@@ -1409,7 +1415,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'South Coastal AP Agricultural & NH-16 Hub',
     slug: 'nellore',
     path: '/wholesale-plants-india/andhra-pradesh/nellore/',
-    title: 'Plant Nursery Supply in Nellore | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Nellore | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Direct coastal plant nursery delivery from Kadiyam to Nellore, Krishnapatnam & Sri City SEZ. Acid lime citrus grafts, palms, avenue trees & home garden plants.',
     keywords: 'nursery in nellore, plant nursery kadiyam to nellore, lemon plants nellore, industrial greenbelt krishnapatnam',
     coordinates: { lat: 14.4426, lng: 79.9865 },
@@ -1449,7 +1455,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'South Odisha & Gopalpur Coastal Corridor',
     slug: 'berhampur',
     path: '/wholesale-plants-india/odisha/berhampur/',
-    title: 'Plant Nursery in Berhampur & Gopalpur (NH-16 Past Srikakulam) | Sri Gopala Krishna Nursery',
+    title: 'Plant Nursery in Berhampur & Gopalpur (NH-16 Past Srikakulam) | Gopala Krishna Nursery',
     metaDesc: 'Overnight nursery & wholesale plant dispatch from Kadiyam past Srikakulam to Berhampur (Brahmapur) & Gopalpur-on-Sea. Coastal palms, mango grafts, coconuts & garden plants.',
     keywords: 'nursery in berhampur, plant nursery brahmapur odisha, wholesale plants gopalpur, kadiyam nursery berhampur srikakulam corridor',
     coordinates: { lat: 19.315, lng: 84.7941 },
@@ -1489,7 +1495,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'North Telangana Heritage & Smart City Hub',
     slug: 'warangal',
     path: '/wholesale-plants-india/telangana/warangal/',
-    title: 'Plant Nursery Supply in Warangal & Hanamkonda | Sri Gopala Krishna Nursery Kadiyam',
+    title: 'Plant Nursery Supply in Warangal & Hanamkonda | Gopala Krishna Nursery Kadiyam',
     metaDesc: 'Overnight wholesale nursery plant supply from Kadiyam to Warangal, Hanamkonda & Kazipet. Avenue trees, smart city parks, mango/guava orchards & villa gardens.',
     keywords: 'nursery in warangal, wholesale plants hanamkonda, kadiyam nursery warangal, avenue trees kazipet',
     coordinates: { lat: 17.9689, lng: 79.5941 },
@@ -1519,7 +1525,7 @@ export const CITY_LOCATIONS: CityLocationData[] = [
     zone: 'Central India Orange & MIHAN Logistics Hub',
     slug: 'nagpur',
     path: '/wholesale-plants-india/maharashtra/nagpur/',
-    title: 'Wholesale Plants Supplier in Nagpur & Central India | Sri Gopala Krishna Nursery',
+    title: 'Wholesale Plants Supplier in Nagpur & Central India | Gopala Krishna Nursery',
     metaDesc: 'Wholesale Kadiyam landscaping plants, citrus/mango orchards, Miyawaki forestry saplings & MIHAN SEZ avenue trees dispatched to Nagpur, Wardha & Amravati.',
     keywords: 'wholesale plants nagpur, plant nursery mihan nagpur, kadiyam plants nagpur vidarbha, avenue trees central india',
     coordinates: { lat: 21.1458, lng: 79.0882 },
@@ -1555,7 +1561,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Regional Nursery Guide',
     readTime: '8 min read',
     publishedDate: '2026-12-08',
-    author: 'Sri Gopala Krishna Nursery · Visakhapatnam & North Andhra Desk',
+    author: 'Gopala Krishna Nursery · Visakhapatnam & North Andhra Desk',
     excerpt: 'Everything home gardeners, orchard farmers, builders, and retail nurseries in Visakhapatnam (Vizag), Vizianagaram, and Srikakulam need to know about selecting coastal-hardy garden plants, grafted mangoes, hybrid coconuts, and landscaping trees direct from Kadiyam.',
     toc: [
       '1. Why Visakhapatnam & Srikakulam Buyers Source Direct from Kadiyam',
@@ -1575,7 +1581,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: '1. Why Visakhapatnam & Srikakulam Buyers Source Direct from Kadiyam',
         body: [
           'Whether you are designing a home terrace garden in MVP Colony or Seethammadhara, building a coastal villa in Bheemili or Rushikonda, developing a residential layout in Madhurawada or Bhogapuram, or establishing a mango and coconut orchard in Srikakulam, Amadalavalasa, or Palasa, plant survival begins with root quality.',
-          'Because Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) cultivates over 500 botanical varieties in nutrient-rich Godavari delta alluvial silt just a few hours south along NH-16, plants delivered to Visakhapatnam (Vizag) and Srikakulam experience near-zero climatic transplant shock compared to saplings brought from dry inland regions.',
+          'Because Gopala Krishna Nursery (Kadiyam Plants Nursery) cultivates over 500 botanical varieties in nutrient-rich Godavari delta alluvial silt just a few hours south along NH-16, plants delivered to Visakhapatnam (Vizag) and Srikakulam experience near-zero climatic transplant shock compared to saplings brought from dry inland regions.',
         ],
       },
       {
@@ -1601,7 +1607,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: '5. Same-Day & Overnight NH-16 Delivery + Visakhapatnam Desk (+91 70136 81229)',
         body: [
-          'With daily express connectivity along NH-16 through Anakapalle, Visakhapatnam, Tagarapuvalasa, Ranasthalam, Etcherla, Srikakulam, and Palasa, Sri Gopala Krishna Nursery provides live batch photos and transparent farm-gate rates. Reach our Visakhapatnam & North Andhra Regional Desk directly at +91 70136 81229 or our Kadiyam HQ at +91 86886 45451.',
+          'With daily express connectivity along NH-16 through Anakapalle, Visakhapatnam, Tagarapuvalasa, Ranasthalam, Etcherla, Srikakulam, and Palasa, Gopala Krishna Nursery provides live batch photos and transparent farm-gate rates. Reach our Visakhapatnam & North Andhra Regional Desk directly at +91 70136 81229 or our Kadiyam HQ at +91 86886 45451.',
         ],
       },
     ],
@@ -1624,7 +1630,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Garden & Plant Care',
     readTime: '7 min read',
     publishedDate: '2026-12-05',
-    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    author: 'Gopala Krishna Nursery · Horticulture Advisory',
     excerpt: 'A practical garden planning guide covering sunlight matching, pot sizing, soil mixes, and top fruit, flower, indoor, and privacy bamboo varieties for home gardens, villas, and terrace spaces.',
     toc: [
       '1. Planning Your Home Garden or Villa Landscape by Sunlight Zone',
@@ -1686,7 +1692,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Wholesale Suppliers India',
     readTime: '9 min read',
     publishedDate: '2026-11-24',
-    author: 'Sri Gopala Krishna Nursery · Commercial Desk',
+    author: 'Gopala Krishna Nursery · Commercial Desk',
     excerpt: 'An inside look at why Kadiyam in Andhra Pradesh serves as the backbone for wholesale plant suppliers in India, supplying 500+ acclimatized varieties directly to regional distributors, builders, and landscape contractors across 28+ states.',
     toc: [
       '1. The Role of Primary Grower Hubs in India’s Horticulture Ecosystem',
@@ -1695,7 +1701,7 @@ export const BLOG_POSTS: BlogPost[] = [
       '4. Core Plant Categories Sourced by Pan-India Wholesale Suppliers',
       '5. Quality Benchmarks: Root-Ball Integrity, Stem Caliper & Sun Hardening',
       '6. Interstate Freight Corridors from Kadiyam to Major Metros',
-      '7. Partnering with Sri Gopala Krishna Nursery for Annual Supply',
+      '7. Partnering with Gopala Krishna Nursery for Annual Supply',
     ],
     keyTakeaways: [
       'Kadiyam’s Godavari delta alluvial silt produces fibrous, high-density root balls that survive 48–96 hour interstate transit with minimal mortality.',
@@ -1724,7 +1730,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: '3. Farm-Gate Grower vs. Secondary Trading Aggregators',
         body: [
           'B2B buyers—including regional wholesale nurseries, landscape architects, EPC civil contractors, and real estate developers—often face a critical procurement choice: sourcing from local urban aggregators or establishing a direct supply account with a Kadiyam production nursery.',
-          'Urban trading aggregators typically pool mixed lots from multiple small farms and add a 25% to 45% trader markup plus double-handling stress. By contrast, at Sri Gopala Krishna Nursery, over 25 years of family-led cultivation across dedicated production blocks allows us to supply true single-origin farm-gate stock. Buyers inspect the exact standing batch via live video call or in-person nursery visits before a single plant is lifted.',
+          'Urban trading aggregators typically pool mixed lots from multiple small farms and add a 25% to 45% trader markup plus double-handling stress. By contrast, at Gopala Krishna Nursery, over 25 years of family-led cultivation across dedicated production blocks allows us to supply true single-origin farm-gate stock. Buyers inspect the exact standing batch via live video call or in-person nursery visits before a single plant is lifted.',
         ],
       },
       {
@@ -1744,12 +1750,12 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: '6. Interstate Freight Corridors from Kadiyam to Major Metros',
         body: [
-          'Logistics precision separates reliable wholesale plant suppliers in India from casual growers. Located just 3 km off NH-16 near Rajahmundry, Sri Gopala Krishna Nursery dispatches daily and weekly loads across established highway corridors:',
+          'Logistics precision separates reliable wholesale plant suppliers in India from casual growers. Located just 3 km off NH-16 near Rajahmundry, Gopala Krishna Nursery dispatches daily and weekly loads across established highway corridors:',
           '• Coastal Andhra & Visakhapatnam Corridor: 5–7 hours overnight transit via NH-16 (Dedicated Visakhapatnam Regional Desk: +91 70136 81229).\n• Hyderabad & Telangana Corridor: 8–10 hours overnight transit into ORR, Gachibowli, Kokapet, and Shamshabad.\n• Bengaluru, Mysuru & Chennai Southern Hub: 16–24 hours via NH-16 and Tirupati/Chittoor express corridors.\n• Mumbai, Pune, Ahmedabad & Delhi NCR Long-Haul: 36–72 hours using ventilated container trucks and moisture-retention root gels.',
         ],
       },
       {
-        heading: '7. Partnering with Sri Gopala Krishna Nursery for Annual Supply',
+        heading: '7. Partnering with Gopala Krishna Nursery for Annual Supply',
         body: [
           'Whether you operate a regional wholesale distribution nursery looking for steady seasonal restocking or manage landscape procurement for a multi-phase real estate developer, our Kadiyam desk (+91 86886 45451) and Visakhapatnam regional desk (+91 70136 81229) provide transparent BOQ pricing, GST billing, and guaranteed dispatch timelines.',
         ],
@@ -1774,7 +1780,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Wholesale Suppliers India',
     readTime: '8 min read',
     publishedDate: '2026-11-23',
-    author: 'Sri Gopala Krishna Nursery · B2B Supply Team',
+    author: 'Gopala Krishna Nursery · B2B Supply Team',
     excerpt: 'How regional plant wholesalers, garden center owners, and nursery resellers across India optimize profit margins, reduce transit shrinkage, and build high-turnover seasonal inventory from Kadiyam.',
     toc: [
       '1. Understanding the B2B Nursery Supply Chain in India',
@@ -1795,7 +1801,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: '1. Understanding the B2B Nursery Supply Chain in India',
         body: [
           'For retail garden centers, regional plant depots, and landscape trade suppliers in Tier-1 and Tier-2 Indian cities, profitability depends heavily on procurement efficiency. Buying small lots from local brokers erodes margins and results in inconsistent plant quality.',
-          'Successful wholesale plant suppliers in India build direct seasonal procurement pipelines from primary propagation centers like Sri Gopala Krishna Nursery in Kadiyam. By sourcing directly at the grower level, resellers secure healthier plants with longer shelf life and a 30%+ landed cost advantage.',
+          'Successful wholesale plant suppliers in India build direct seasonal procurement pipelines from primary propagation centers like Gopala Krishna Nursery in Kadiyam. By sourcing directly at the grower level, resellers secure healthier plants with longer shelf life and a 30%+ landed cost advantage.',
         ],
       },
       {
@@ -1816,7 +1822,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: '4. Eliminating Transit Shrinkage & Post-Arrival Shock',
         body: [
           'The biggest hidden cost for wholesale plant suppliers in India is post-arrival shrinkage—plants that look green during unloading but drop leaves within 5 days due to root disturbance or wind burn.',
-          'At Sri Gopala Krishna Nursery, our loading supervisors prevent transit shock through three strict protocols: first, only root-established plants (never freshly potted stock) are cleared for loading; second, root balls are thoroughly watered 12 hours before loading so the soil is moist but not waterlogged; third, trucks are fitted with breathable green agro-shade nets overlaid on structural tarpaulins to eliminate highway wind desiccation.',
+          'At Gopala Krishna Nursery, our loading supervisors prevent transit shock through three strict protocols: first, only root-established plants (never freshly potted stock) are cleared for loading; second, root balls are thoroughly watered 12 hours before loading so the soil is moist but not waterlogged; third, trucks are fitted with breathable green agro-shade nets overlaid on structural tarpaulins to eliminate highway wind desiccation.',
         ],
       },
       {
@@ -1851,7 +1857,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Wholesale Suppliers India',
     readTime: '9 min read',
     publishedDate: '2026-11-22',
-    author: 'Sri Gopala Krishna Nursery · Project BOQ Division',
+    author: 'Gopala Krishna Nursery · Project BOQ Division',
     excerpt: 'A technical blueprint for landscape architects, real estate developers, and EPC contractors on turning complex plant Bills of Quantities (BOQs) into phased, on-schedule site deliveries across India.',
     toc: [
       '1. Why Large Landscape BOQs Fail When Sourced from Fragmented Vendors',
@@ -1878,14 +1884,14 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: '2. Decoding Commercial Plant BOQ Specifications (Caliper, Clear Trunk & Spread)',
         body: [
-          'Architectural landscape drawings specify plants using precise horticultural metrics. At Sri Gopala Krishna Nursery, our project estimation team translates every architectural specification into field-verified stock:',
+          'Architectural landscape drawings specify plants using precise horticultural metrics. At Gopala Krishna Nursery, our project estimation team translates every architectural specification into field-verified stock:',
           '• Overall Height vs. Clear Trunk (CT): Critical for palms (e.g., Royal Palm or Foxtail Palm with 8 ft clear grey trunk) and pedestrian walkway avenue trees.\n• Stem Caliper / Girth: Measured at 300 mm above soil level to guarantee structural wind stability immediately upon planting.\n• Canopy Spread & Branching Density: Ensuring multi-stemmed shrubs and topiaries achieve instant visual screening from Day 1.\n• Container / Root-Ball Dimension: Matching 15×15", 21×21", or 30×30" HDPE grow bags to the excavated pit volume on site.',
         ],
       },
       {
         heading: '3. Single-Source BOQ Fulfillment from Kadiyam Grower Acres',
         body: [
-          'With 500+ cultivated varieties across 14 specialized categories, Sri Gopala Krishna Nursery fulfills 95% to 100% of complex commercial landscape BOQs directly from our own Kadiyam blocks and partner family farms within a 5 km radius.',
+          'With 500+ cultivated varieties across 14 specialized categories, Gopala Krishna Nursery fulfills 95% to 100% of complex commercial landscape BOQs directly from our own Kadiyam blocks and partner family farms within a 5 km radius.',
           'From main boulevard statement trees (Tabebuia Rosea, Roystonea Regia, Bismarckia Nobilis, Plumeria Alba in 21×21" to 30×30" HDPE bags) to podium courtyard specimens (Terminalia Mantaly, Ficus Panda Topiary, Golden Bamboo) and high-density median groundcovers (Wedelia, Ixora, Lantana, Rhoeo), every tier of the BOQ is consolidated under a single quality standard.',
         ],
       },
@@ -1911,7 +1917,7 @@ export const BLOG_POSTS: BlogPost[] = [
     faqs: [
       {
         q: 'Can we send an Excel or PDF Landscape BOQ for a complete quotation?',
-        a: 'Yes. Send your Excel or PDF BOQ via WhatsApp (+91 9866594908, or +91 70136 81229 for Visakhapatnam projects) or email srigopalakrishnanursery@gmail.com. Our project desk returns a line-by-line quotation with available heights, bag sizes, and truckload counts.',
+        a: 'Yes. Send your Excel or PDF BOQ via WhatsApp (+91 9866594908, or +91 70136 81229 for Visakhapatnam projects) or email srigopalakrishnanursery@gmail.com or wholesaleplantsindia@gmail.com. Our project desk returns a line-by-line quotation with available heights, bag sizes, and truckload counts.',
       },
       {
         q: 'Do you welcome site inspections by landscape architects before dispatch?',
@@ -1927,7 +1933,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Wholesale Suppliers India',
     readTime: '8 min read',
     publishedDate: '2026-11-21',
-    author: 'Sri Gopala Krishna Nursery · Logistics & Dispatch Desk',
+    author: 'Gopala Krishna Nursery · Logistics & Dispatch Desk',
     excerpt: 'Discover the scientific root-ball conditioning, multi-tier truck stacking, and airflow engineering used by India’s premier wholesale plant suppliers to achieve 98%+ survival across 1,500+ km highway journeys.',
     toc: [
       '1. The Science of Long-Distance Live Plant Transportation in India',
@@ -1948,7 +1954,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: '1. The Science of Long-Distance Live Plant Transportation in India',
         body: [
           'Transporting live botanical stock across Indian highways—from the humid Godavari delta in Andhra Pradesh to dry summer conditions in Maharashtra, Gujarat, Karnataka, or North India—is a specialized logistical discipline. Unlike manufactured goods, plants actively respire and transpire throughout the journey.',
-          'Top wholesale plant suppliers in India treat logistics not as an afterthought, but as an extension of horticulture. At Sri Gopala Krishna Nursery, over 25 years of loading thousands of interstate trucks has refined our dispatch protocol to deliver 98%+ post-transit survival.',
+          'Top wholesale plant suppliers in India treat logistics not as an afterthought, but as an extension of horticulture. At Gopala Krishna Nursery, over 25 years of loading thousands of interstate trucks has refined our dispatch protocol to deliver 98%+ post-transit survival.',
         ],
       },
       {
@@ -1981,14 +1987,14 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: '6. First 48 Hours On-Site: Unloading & Recovery Protocol for Buyers',
         body: [
-          'Every truck dispatched from Sri Gopala Krishna Nursery includes a driver gate pass and an unloading care checklist for your site supervisor: always lift plants by the root bag (never by the stem), place unloaded plants in partial shade for the first 24 hours, and water the root balls gently once soil temperature cools in the evening.',
+          'Every truck dispatched from Gopala Krishna Nursery includes a driver gate pass and an unloading care checklist for your site supervisor: always lift plants by the root bag (never by the stem), place unloaded plants in partial shade for the first 24 hours, and water the root balls gently once soil temperature cools in the evening.',
         ],
       },
     ],
     faqs: [
       {
         q: 'Who arranges the transport truck from Kadiyam to our project site?',
-        a: 'Sri Gopala Krishna Nursery handles complete truck coordination through our vetted Kadiyam horticultural transport unions, or you may send your own fleet to our Veeravaram Road loading bay.',
+        a: 'Gopala Krishna Nursery handles complete truck coordination through our vetted Kadiyam horticultural transport unions, or you may send your own fleet to our Veeravaram Road loading bay.',
       },
       {
         q: 'Are any forest or transit permits required for interstate plant transport in India?',
@@ -2004,7 +2010,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Wholesale Suppliers India',
     readTime: '8 min read',
     publishedDate: '2026-11-20',
-    author: 'Sri Gopala Krishna Nursery · Chief Horticulturist',
+    author: 'Gopala Krishna Nursery · Chief Horticulturist',
     excerpt: 'A month-by-month procurement calendar for wholesale plant suppliers, landscape contractors, and agro-forestry buyers in India covering monsoon planting peaks, winter floriculture, and summer-hardy varieties.',
     toc: [
       '1. Why Seasonal Timing Dictates Margins in India’s Wholesale Plant Trade',
@@ -2012,7 +2018,7 @@ export const BLOG_POSTS: BlogPost[] = [
       '3. Post-Monsoon & Winter Boom (October – February): Resorts, Real Estate Handovers & Flowering Shrubs',
       '4. Summer Landscape Window (March – May): Heat-Tolerant Palms, Bougainvillea & Irrigated Projects',
       '5. Top 15 High-Demand Wholesale Plant Varieties in India for 2026–2027',
-      '6. Pre-Booking Your Seasonal Quota at Sri Gopala Krishna Nursery',
+      '6. Pre-Booking Your Seasonal Quota at Gopala Krishna Nursery',
     ],
     keyTakeaways: [
       'India’s wholesale plant calendar revolves around three distinct procurement waves: Monsoon Afforestation & Orchards, Winter Real Estate & Hospitality Handovers, and Summer Drought-Hardy Landscaping.',
@@ -2025,7 +2031,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: '1. Why Seasonal Timing Dictates Margins in India’s Wholesale Plant Trade',
         body: [
           'Across India, plant demand surges and shifts dramatically with the Southwest and Northeast monsoons, real estate possession cycles, and government greening tenders. Wholesale plant suppliers in India who plan their procurement 30 to 60 days ahead of seasonal inflection points secure prime specimen stock and avoid peak-season transport bottlenecks.',
-          'Because Kadiyam enjoys perennial irrigation from the Godavari river canal network, Sri Gopala Krishna Nursery propagates and dispatches healthy container-grown plants 12 months a year.',
+          'Because Kadiyam enjoys perennial irrigation from the Godavari river canal network, Gopala Krishna Nursery propagates and dispatches healthy container-grown plants 12 months a year.',
         ],
       },
       {
@@ -2056,7 +2062,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: '6. Pre-Booking Your Seasonal Quota at Sri Gopala Krishna Nursery',
+        heading: '6. Pre-Booking Your Seasonal Quota at Gopala Krishna Nursery',
         body: [
           'To lock in priority farm-gate pricing and guaranteed dispatch dates for the upcoming planting cycle, connect directly with our Kadiyam main desk (+91 86886 45451) or our Visakhapatnam regional desk (+91 70136 81229).',
         ],
@@ -2287,7 +2293,7 @@ export const BLOG_POSTS: BlogPost[] = [
     faqs: [
       {
         q: 'How early should landscape contractors book plants for multi-phase townships?',
-        a: 'Share your Bill of Quantities (BOQ) 45 to 60 days ahead of site readiness so Sri Gopala Krishna Nursery can tag uniform specimen batches and coordinate phased truck dispatches.',
+        a: 'Share your Bill of Quantities (BOQ) 45 to 60 days ahead of site readiness so Gopala Krishna Nursery can tag uniform specimen batches and coordinate phased truck dispatches.',
       },
       {
         q: 'Do you supply GST tax invoices and e-way bills for corporate developers?',
@@ -2321,7 +2327,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: '1. Farm-Gate Grower vs Plant Reseller Broker',
         body: [
-          'Many online plant directories are brokers who mark up prices without possessing physical nursery acreage. A real grower like Sri Gopala Krishna Nursery (Kadiyam Plants Nursery) manages proprietary mother blocks, root fields, and staging infrastructure in Kadiyam, Andhra Pradesh.',
+          'Many online plant directories are brokers who mark up prices without possessing physical nursery acreage. A real grower like Gopala Krishna Nursery (Kadiyam Plants Nursery) manages proprietary mother blocks, root fields, and staging infrastructure in Kadiyam, Andhra Pradesh.',
         ],
       },
       {
@@ -2569,7 +2575,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: '3. Root-Ball Drenching & Moisture Polymer Membranes',
         body: [
-          'Every field-dug root ball at Sri Gopala Krishna Nursery is deeply soaked 12 hours prior to dispatch, treated with moisture-retention polymers, and wrapped tightly in woven burlap so root zones remain moist across 96-hour highway journeys.',
+          'Every field-dug root ball at Gopala Krishna Nursery is deeply soaked 12 hours prior to dispatch, treated with moisture-retention polymers, and wrapped tightly in woven burlap so root zones remain moist across 96-hour highway journeys.',
         ],
       },
       {
@@ -2718,7 +2724,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         q: 'Do you welcome individual home garden and farmhouse buyers as well as B2B projects?',
-        a: 'Yes! Both retail/home garden buyers and commercial contractors/developers can source directly from Sri Gopala Krishna Nursery in Kadiyam.'
+        a: 'Yes! Both retail/home garden buyers and commercial contractors/developers can source directly from Gopala Krishna Nursery in Kadiyam.'
       }
     ],
   },
@@ -2732,7 +2738,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Garden & Plant Care',
     readTime: '7 min read',
     publishedDate: '2026-12-10',
-    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    author: 'Gopala Krishna Nursery · Horticulture Advisory',
     excerpt: 'Plan a healthier terrace garden with practical guidance on checking sunlight, choosing containers, preventing waterlogging, selecting suitable plants, and establishing a simple care routine for Indian weather.',
     toc: [
       '1. Check Sunlight, Wind and Available Load Before You Begin',
@@ -2805,7 +2811,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Indoor Plant Care',
     readTime: '7 min read',
     publishedDate: '2026-12-10',
-    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    author: 'Gopala Krishna Nursery · Horticulture Advisory',
     excerpt: 'Learn how to choose indoor plants for real room conditions and care for them with practical advice on light, watering, drainage, acclimatization, and common signs of stress in Indian homes.',
     toc: [
       '1. Start with the Light Available in Each Room',
@@ -2878,7 +2884,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Seasonal Gardening',
     readTime: '7 min read',
     publishedDate: '2026-12-10',
-    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    author: 'Gopala Krishna Nursery · Horticulture Advisory',
     excerpt: 'Use the rainy season thoughtfully with a practical guide to site drainage, plant selection, timing, planting technique, and follow-up care for gardens and landscapes across India.',
     toc: [
       '1. Why Rainy-Season Planting Still Needs Preparation',
@@ -2951,7 +2957,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Bamboo & Screening Plants',
     readTime: '7 min read',
     publishedDate: '2026-12-10',
-    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    author: 'Gopala Krishna Nursery · Horticulture Advisory',
     excerpt: 'Compare site conditions, mature height, spread, maintenance, and planting layout before using bamboo as a living screen for gardens, resorts, or property boundaries.',
     toc: [
       '1. Define the Screening Job and Available Space',
@@ -3024,7 +3030,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Plant Care',
     readTime: '7 min read',
     publishedDate: '2026-12-10',
-    author: 'Sri Gopala Krishna Nursery · Horticulture Advisory',
+    author: 'Gopala Krishna Nursery · Horticulture Advisory',
     excerpt: 'Help garden plants settle after planting with a simple guide to careful handling, watering by soil moisture, temporary shade, mulch, and early signs that need attention.',
     toc: [
       '1. Unload and Handle Plants Gently',
@@ -3095,7 +3101,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Landscape Planning & BOQ',
     readTime: '8 min read',
     publishedDate: '2026-12-09',
-    author: 'Sri Gopala Krishna Nursery · Horticultural Planning Desk',
+    author: 'Gopala Krishna Nursery · Horticultural Planning Desk',
     excerpt: 'Accurate spacing formulas and ready reference charts for landscape architects, farmers, and homeowners estimating avenue trees, hedges, groundcovers, mango orchards, and high-density guava blocks.',
     toc: [
       '1. The Standard Square vs. Triangular Spacing Formula',
@@ -3147,7 +3153,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: NURSERY_IMAGES.avenueTrees,
     faqs: [
       {
-        q: 'Can Sri Gopala Krishna Nursery verify my BOQ spreadsheet or home garden measurements before ordering?',
+        q: 'Can Gopala Krishna Nursery verify my BOQ spreadsheet or home garden measurements before ordering?',
         a: 'Yes! Share your running feet, square feet, or acreage on WhatsApp (+91 98665 94908 / Vizag Desk +91 70136 81229) and we verify exact stem quantities free of charge.',
       },
     ],
@@ -3160,7 +3166,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Regional Nursery Guide',
     readTime: '7 min read',
     publishedDate: '2026-12-08',
-    author: 'Sri Gopala Krishna Nursery · Visakhapatnam & North Andhra Desk',
+    author: 'Gopala Krishna Nursery · Visakhapatnam & North Andhra Desk',
     excerpt: 'Which palms, avenue trees, fruit grafts, and flowering shrubs shrug off salty Bay of Bengal sea winds and cyclonic squalls across Rushikonda, Bheemili, Kakinada, and Srikakulam.',
     toc: [
       '1. Why Coastal Salinity & Cyclone Shear Require Proven Delta Genetics',
@@ -3178,7 +3184,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: '1. Why Coastal Salinity & Cyclone Shear Require Proven Delta Genetics',
         body: [
           'Along the Bay of Bengal crescent spanning Kakinada, Anakapalli, Visakhapatnam (Vizag), Vizianagaram, and Srikakulam, landscape plants face salty aerosol spray, sudden pre-monsoon squalls, and intense coastal sunlight. Tender highland hill-station ornamentals quickly scorch at the leaf margins if planted unprotected.',
-          'Because Sri Gopala Krishna Nursery grows across open fields in the coastal East Godavari delta belt at Kadiyam, our palms, fruit grafts, and flowering shrubs possess naturally toughened waxy leaf cuticles tailored for coastal survival.',
+          'Because Gopala Krishna Nursery grows across open fields in the coastal East Godavari delta belt at Kadiyam, our palms, fruit grafts, and flowering shrubs possess naturally toughened waxy leaf cuticles tailored for coastal survival.',
         ],
       },
       {
@@ -3222,13 +3228,13 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Procurement Guide',
     readTime: '6 min read',
     publishedDate: '2026-12-07',
-    author: 'Sri Gopala Krishna Nursery · Wholesale & Trade Desk',
+    author: 'Gopala Krishna Nursery · Wholesale & Trade Desk',
     excerpt: 'Understand the root health, variety freshness, multi-tier packaging, and cost advantages of sourcing directly from Kadiyam growers compared to third-party highway resellers.',
     toc: [
       '1. Why Most Roadside Nurseries Trace Stock Back to Kadiyam',
       '2. Root-Bound Pots vs. Fresh Field-Grown Nursery Stock',
       '3. Access to 500+ True-to-Type Grafts & Mature Specimen Trees',
-      '4. How Retail Nurseries Partner with Sri Gopala Krishna Nursery',
+      '4. How Retail Nurseries Partner with Gopala Krishna Nursery',
     ],
     keyTakeaways: [
       'Roadside retail stalls often hold stock for months inside small bags causing circling roots; direct farm sourcing delivers active fresh flush.',
@@ -3254,7 +3260,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: '4. How Retail Nurseries Partner with Sri Gopala Krishna Nursery',
+        heading: '4. How Retail Nurseries Partner with Gopala Krishna Nursery',
         body: [
           'We proudly act as the backend grower for established garden centers across Andhra Pradesh, Telangana, Odisha, Karnataka, and Maharashtra—shipping neatly labeled, retail-ready potted stock that sells fast with minimal shelf loss.',
         ],
@@ -3263,7 +3269,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: NURSERY_IMAGES.wholesaleTruckLoading,
     faqs: [
       {
-        q: 'Can retail plant shop owners visit Sri Gopala Krishna Nursery in Kadiyam to tag stock monthly?',
+        q: 'Can retail plant shop owners visit Gopala Krishna Nursery in Kadiyam to tag stock monthly?',
         a: 'Yes! Resellers frequently visit our Veeravaram Road nursery blocks or join live WhatsApp video walk-throughs to select fast-moving seasonal mixed loads.',
       },
     ],
@@ -3276,7 +3282,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Quality Standards',
     readTime: '7 min read',
     publishedDate: '2026-12-06',
-    author: 'Sri Gopala Krishna Nursery · Technical Quality Team',
+    author: 'Gopala Krishna Nursery · Technical Quality Team',
     excerpt: 'A practical 6-point botanical inspection checklist covering graft union strength, polybag root coil signs, trunk taper, pest screening, and acclimatization before releasing dispatch payment.',
     toc: [
       '1. Inspecting the Graft Union Height & Callus Healing',
@@ -3324,7 +3330,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: NURSERY_IMAGES.fruitGrafts,
     faqs: [
       {
-        q: 'Does Sri Gopala Krishna Nursery share live field inspection photos or video before loading trucks?',
+        q: 'Does Gopala Krishna Nursery share live field inspection photos or video before loading trucks?',
         a: 'Always! Our dispatch team sends time-stamped field batch images showing trunk height, polybag diameter, and leaf vigor prior to final loading.',
       },
     ],
@@ -3337,7 +3343,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Home Garden Guide',
     readTime: '6 min read',
     publishedDate: '2026-12-05',
-    author: 'Sri Gopala Krishna Nursery · Home & Terrace Advisory',
+    author: 'Gopala Krishna Nursery · Home & Terrace Advisory',
     excerpt: 'Transform sunny coastal rooftops and apartment balconies in Visakhapatnam, Srikakulam, Kakinada, and Vijayawada using dwarf grafted fruits, potting mixes, and daily puja flowers.',
     toc: [
       '1. Top Dwarf Container Fruit Plants That Bear Early on Rooftops',
@@ -3500,13 +3506,13 @@ export const SERVICES: ServiceItem[] = [
     subtitle: 'Complete botanical sourcing for resorts, townships, villas & public spaces',
     description:
       'We partner with landscape architects, civil contractors, and developers to fulfill entire Bill of Quantities (BOQs)—from specimen palms and boulevard shade trees to layered ground covers.',
-    metaTitle: 'Landscaping Plant Supply & BOQ Sourcing Services | Sri Gopala Krishna Nursery Kadiyam',
+    metaTitle: 'Landscaping Plant Supply & BOQ Sourcing Services | Gopala Krishna Nursery Kadiyam',
     metaDesc:
-      'Full-spectrum landscaping plant curation and bulk BOQ fulfillment directly from Sri Gopala Krishna Nursery, Kadiyam. Serving resorts, gated communities & public parks in Vizag, AP & Pan-India.',
+      'Full-spectrum landscaping plant curation and bulk BOQ fulfillment directly from Gopala Krishna Nursery, Kadiyam. Serving resorts, gated communities & public parks in Vizag, AP & Pan-India.',
     keywords:
       'landscaping plant supplier India, landscape BOQ sourcing Kadiyam, resort landscaping plants Vizag, villa garden landscaping Srikakulam',
     overview:
-      'Modern commercial developments, boutique coastal resorts, residential townships, and urban villas depend on synchronized multi-species sourcing. Instead of chasing dozens of fragmented small suppliers, landscape architects submit complete softscape Bill of Quantities directly to Sri Gopala Krishna Nursery for unified Kadiyam field harvesting, root curing, and phase-wise truckload scheduling.',
+      'Modern commercial developments, boutique coastal resorts, residential townships, and urban villas depend on synchronized multi-species sourcing. Instead of chasing dozens of fragmented small suppliers, landscape architects submit complete softscape Bill of Quantities directly to Gopala Krishna Nursery for unified Kadiyam field harvesting, root curing, and phase-wise truckload scheduling.',
     features: [
       'Site-specific plant curation matched to regional sun and soil profiles',
       'Mature 10–25 ft root-balled palms and uniform avenue trees',
@@ -3550,7 +3556,7 @@ export const SERVICES: ServiceItem[] = [
     keywords:
       'wholesale plant supply Kadiyam, bulk plant transport India, FTL PTL nursery logistics, wholesale nursery supplier Andhra Pradesh',
     overview:
-      'With 25+ years of Kadiyam nursery infrastructure near NH-16 Golden Quadrilateral and Rajahmundry transport terminals, Sri Gopala Krishna Nursery ships thousands of healthy plants weekly to retail nurseries, infrastructure builders, and orchardists nationwide.',
+      'With 25+ years of Kadiyam nursery infrastructure near NH-16 Golden Quadrilateral and Rajahmundry transport terminals, Gopala Krishna Nursery ships thousands of healthy plants weekly to retail nurseries, infrastructure builders, and orchardists nationwide.',
     features: [
       'Competitive grower-direct wholesale tiers across 500+ species',
       'Moisture polymer root wrapping and protective wooden separators',
@@ -3588,7 +3594,7 @@ export const SERVICES: ServiceItem[] = [
     subtitle: 'Fibrous-rooted living wall species acclimatized for green facades',
     description:
       'Purpose-grown Syngonium, Philodendron, Ferns, and Chlorophytum batches bred in breathable coco-rich plugs for modular geo-textile green walls and architectural bio-facades.',
-    metaTitle: 'Vertical Garden Plants Wholesale & Bio-Wall Plugs | Sri Gopala Krishna Nursery',
+    metaTitle: 'Vertical Garden Plants Wholesale & Bio-Wall Plugs | Gopala Krishna Nursery',
     metaDesc:
       'Coco-plug acclimatized Syngonium, Philodendron, Ferns, Schefflera & Golden Pothos for vertical green walls in corporate lobbies, hotels & apartments nationwide.',
     keywords:
@@ -3638,7 +3644,7 @@ export const SERVICES: ServiceItem[] = [
     keywords:
       'nursery plant aftercare India, garden soil preparation Kadiyam, mango orchard maintenance advisory AP, transplant shock recovery',
     overview:
-      'A healthy nursery batch is step one; proper soil drainage, pit aeration, root-ball unpacking, and early watering rhythm guarantee over 95% long-term vitality. Every commercial builder, estate gardener, and homeowner ordering from Sri Gopala Krishna Nursery receives direct guidance from our Kadiyam horticultural team.',
+      'A healthy nursery batch is step one; proper soil drainage, pit aeration, root-ball unpacking, and early watering rhythm guarantee over 95% long-term vitality. Every commercial builder, estate gardener, and homeowner ordering from Gopala Krishna Nursery receives direct guidance from our Kadiyam horticultural team.',
     features: [
       'Receiving & shade-rest protocols after long-distance transit',
       'Soil pit preparation guidelines and organic manure schedules',
@@ -3723,7 +3729,7 @@ export const FAQS = [
     answer: 'Yes. Wholesale & bulk B2B supply is our core strength. We supply landscape contractors, resort developers, real estate builders, corporate IT campuses, government civic departments, agro-forestry farms, and retail plant nurseries at direct grower pricing.',
   },
   {
-    question: 'Where is Sri Gopala Krishna Nursery located?',
+    question: 'Where is Gopala Krishna Nursery located?',
     answer: 'Our nursery is located at 257/7, Veeravaram Road, Near Kadiyapulanka Bridge, Kadiyam, East Godavari District, Andhra Pradesh – 533126, India. We are just 14 km from Rajahmundry Railway Station, 22 km from Rajahmundry Airport, and 3 km off NH-16.',
   },
   {
@@ -3740,7 +3746,7 @@ export const FAQS = [
   },
   {
     question: 'Do you supply home garden and retail plants as well as wholesale landscaping orders?',
-    answer: 'Yes. Sri Gopala Krishna Nursery serves home gardeners, terrace gardens, villa and farmhouse owners looking for fruit grafts, flowering shrubs, and indoor air-purifying plants, as well as B2B landscape contractors, builders, resorts, institutions, and retail nurseries nationwide.',
+    answer: 'Yes. Gopala Krishna Nursery serves home gardeners, terrace gardens, villa and farmhouse owners looking for fruit grafts, flowering shrubs, and indoor air-purifying plants, as well as B2B landscape contractors, builders, resorts, institutions, and retail nurseries nationwide.',
   },
 ];
 
@@ -3846,7 +3852,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't1',
-    quote: 'We ordered over 1,200 Foxtail Palms and flowering shrubs for our 45-acre resort property in Coorg. Every single tree arrived in prime condition with intact root-balls. The plant health and vigor from Sri Gopala Krishna Nursery is second to none.',
+    quote: 'We ordered over 1,200 Foxtail Palms and flowering shrubs for our 45-acre resort property in Coorg. Every single tree arrived in prime condition with intact root-balls. The plant health and vigor from Gopala Krishna Nursery is second to none.',
     author: 'Rajiv Somanna',
     role: 'Managing Director',
     location: 'Kabini Wilderness Resorts, Karnataka',
@@ -3855,7 +3861,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 't2',
-    quote: 'As a landscape architecture firm in Hyderabad, reliability of species size and batch uniformity is critical. Sri Gopala Krishna Nursery delivered 8 truckloads of Tabebuia avenue trees and perimeter bougainvillea on exact schedule for our gated community project.',
+    quote: 'As a landscape architecture firm in Hyderabad, reliability of species size and batch uniformity is critical. Gopala Krishna Nursery delivered 8 truckloads of Tabebuia avenue trees and perimeter bougainvillea on exact schedule for our gated community project.',
     author: 'Ar. Ananya Reddy',
     role: 'Principal Landscape Architect',
     location: 'Studio GreenScape, Hyderabad',
@@ -3949,7 +3955,7 @@ export const NURSERY_TEAM: TeamMember[] = [
     experience: '30+ Years of Delta Stewardship',
     specialization: 'Commercial Horticulture & Plant Propagation',
     image: '/team/palla-subrahmanyam.jpg',
-    bio: 'Founding leader of Sri Gopala Krishna Nursery with decades of deep-rooted expertise in Kadiyam delta horticulture, species acclimatization, mother-block grafting, and commercial plant breeding.',
+    bio: 'Founding leader of Gopala Krishna Nursery with decades of deep-rooted expertise in Kadiyam delta horticulture, species acclimatization, mother-block grafting, and commercial plant breeding.',
   },
   {
     id: 'palla-mallikarjunarao',

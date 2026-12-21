@@ -8,7 +8,7 @@ export const STATE_LOCATIONS: StateLocationData[] = [
     path: '/wholesale-plants-india/andhra-pradesh/',
     title: 'Plant Nursery & Wholesale Plants in Andhra Pradesh | Kadiyam, Vizag & Srikakulam',
     metaDesc:
-      'Direct grower garden & wholesale plant nursery in Andhra Pradesh from Sri Gopala Krishna Nursery, Kadiyam. Same-day & overnight dispatch to Visakhapatnam (Vizag), Srikakulam, Vizianagaram, Kakinada, Rajahmundry, Vijayawada, Guntur & Tirupati.',
+      'Direct grower garden & wholesale plant nursery in Andhra Pradesh from Gopala Krishna Nursery, Kadiyam. Same-day & overnight dispatch to Visakhapatnam (Vizag), Srikakulam, Vizianagaram, Kakinada, Rajahmundry, Vijayawada, Guntur & Tirupati.',
     keywords:
       'plant nursery in Andhra Pradesh, Kadiyam nursery plants Andhra Pradesh, nursery in Vizag, nursery in Srikakulam, wholesale plants Vijayawada Guntur Tirupati Kakinada Rajahmundry',
     heroH1: 'Wholesale & Garden Plant Nursery Across Andhra Pradesh',
@@ -52,7 +52,7 @@ export const STATE_LOCATIONS: StateLocationData[] = [
       'In addition to full-truckload commercial contracts, we serve villa owners, terrace gardeners, apartment associations, and retail nurseries throughout Andhra Pradesh via consolidated regional dispatch from our Kadiyam farm and our Visakhapatnam & North Andhra desk (+91 70136 81229).',
     faqs: [
       {
-        question: 'How fast can Sri Gopala Krishna Nursery deliver plants from Kadiyam to Visakhapatnam (Vizag) and Srikakulam?',
+        question: 'How fast can Gopala Krishna Nursery deliver plants from Kadiyam to Visakhapatnam (Vizag) and Srikakulam?',
         answer:
           'Along NH-16, Visakhapatnam orders typically reach site within 5–6 hours (same-day dispatch), and Srikakulam / Vizianagaram deliveries arrive overnight within 8–10 hours.',
       },

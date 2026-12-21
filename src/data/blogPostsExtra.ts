@@ -10,7 +10,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Infrastructure & Avenues',
     readTime: '7 min read',
     publishedDate: '2026-12-09',
-    author: 'Sri Gopala Krishna Nursery · Commercial Avenue Desk',
+    author: 'Gopala Krishna Nursery · Commercial Avenue Desk',
     excerpt: 'Compare non-invasive Tabebuia Rosea, Peltophorum, Neem, Pongamia, and Polyalthia Ashoka across soil tolerances, root clearance, and NHAI roadside durability.',
     toc: [
       '1. Why Root Discipline Matters Along Sidewalks & Roads',
@@ -61,7 +61,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Commercial Orchards',
     readTime: '8 min read',
     publishedDate: '2026-12-09',
-    author: 'Sri Gopala Krishna Nursery · Orchard Genetics Team',
+    author: 'Gopala Krishna Nursery · Orchard Genetics Team',
     excerpt: 'How modern Indian farmers multiply early harvests per acre using Amrapali Mango, Taiwan Pink Guava, drip spacing, and scaffold canopy pruning.',
     toc: [
       '1. Conventional vs. High-Density Fruit Spacing Economics',
@@ -83,7 +83,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
       {
         heading: '2. Selecting True-to-Type Mother-Block Grafts',
         body: [
-          'Your 20-year orchard asset depends strictly on genetic trueness of scion buds. Every Sri Gopala Krishna Nursery graft traces back to verified, healthy fruiting Kadiyam mother blocks rather than random seedling mixes.',
+          'Your 20-year orchard asset depends strictly on genetic trueness of scion buds. Every Gopala Krishna Nursery graft traces back to verified, healthy fruiting Kadiyam mother blocks rather than random seedling mixes.',
         ],
       },
       {
@@ -112,7 +112,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Indoor Plants',
     readTime: '6 min read',
     publishedDate: '2026-12-08',
-    author: 'Sri Gopala Krishna Nursery · Polyhouse Advisory',
+    author: 'Gopala Krishna Nursery · Polyhouse Advisory',
     excerpt: 'Which polyhouse-acclimatized plants (Snake Plant, ZZ, Peace Lily, Aglaonema, Areca, Pothos) survive air conditioning and low window daylight effortlessly.',
     toc: [
       '1. Why Polyhouse Light Conditioning Decides Indoor Plant Lifespan',
@@ -163,7 +163,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Nursery Business',
     readTime: '8 min read',
     publishedDate: '2026-12-08',
-    author: 'Sri Gopala Krishna Nursery · Reseller Trade Desk',
+    author: 'Gopala Krishna Nursery · Reseller Trade Desk',
     excerpt: 'Practical startup inventory guide covering site shade-net setup, fast-moving 80/20 retail plant mix, and direct wholesale Kadiyam procurement without broker commissions.',
     toc: [
       '1. Selecting High-Visibility Retail Land & Basic 50% Shade Netting',
@@ -197,7 +197,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
       {
         heading: '4. Scheduling Consolidated Replenishment Loads From Kadiyam',
         body: [
-          'Partner directly with Sri Gopala Krishna Nursery for customizable full or shared seasonal mixed trucks delivered to Vizag, Srikakulam, Telangana, Odisha, Maharashtra, and Karnataka retail depots.',
+          'Partner directly with Gopala Krishna Nursery for customizable full or shared seasonal mixed trucks delivered to Vizag, Srikakulam, Telangana, Odisha, Maharashtra, and Karnataka retail depots.',
         ],
       },
     ],
@@ -214,7 +214,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Palms & Tropical Design',
     readTime: '6 min read',
     publishedDate: '2026-12-07',
-    author: 'Sri Gopala Krishna Nursery · Specimen Palm Crew',
+    author: 'Gopala Krishna Nursery · Specimen Palm Crew',
     excerpt: 'Select mess-free, salt-hardy palms—Foxtail, Royal, Bismarckia Silver, Bottle, Cycas, and Areca—tailored for clean resort pools and residential facades.',
     toc: [
       '1. Why Clean Root & Self-Cleaning Fronds Matter Near Pools',
@@ -265,7 +265,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Seasonal Planting',
     readTime: '6 min read',
     publishedDate: '2026-12-07',
-    author: 'Sri Gopala Krishna Nursery · Agronomy Desk',
+    author: 'Gopala Krishna Nursery · Agronomy Desk',
     excerpt: 'Optimal regional planting windows across Southwest Monsoon, Coastal Andhra Northeast showers, and North Indian Spring surges for highest orchard & landscape success.',
     toc: [
       '1. Why Southwest Monsoon (June–September) Drives Pan-India Success',
@@ -316,7 +316,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Industrial Compliance',
     readTime: '7 min read',
     publishedDate: '2026-12-06',
-    author: 'Sri Gopala Krishna Nursery · Institutional & SEZ Desk',
+    author: 'Gopala Krishna Nursery · Institutional & SEZ Desk',
     excerpt: 'Meeting Pollution Control Board 33% boundary belt mandates across Pharma City Vizag, Hazira, Pithampur, Paradeep, and SIPCOT factories with proven dust-trapping native canopies.',
     toc: [
       '1. Understanding Three-Tier Boundary Greenbelt Design',
@@ -367,7 +367,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Home & Villa Landscapes',
     readTime: '6 min read',
     publishedDate: '2026-12-06',
-    author: 'Sri Gopala Krishna Nursery · Villa Design Desk',
+    author: 'Gopala Krishna Nursery · Villa Design Desk',
     excerpt: 'Transform sunny gates, boundary masonry, and trellises with Bougainvillea, Rangoon Creeper, Bleeding Heart, Garlic Vine, and Curtain Creeper Vernonia.',
     toc: [
       '1. Sun-Loving Gate Arch Climbers (Bougainvillea, Allamanda & Madhumalti)',
@@ -418,7 +418,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Orchard Management',
     readTime: '6 min read',
     publishedDate: '2026-12-05',
-    author: 'Sri Gopala Krishna Nursery · Agronomy Team',
+    author: 'Gopala Krishna Nursery · Agronomy Team',
     excerpt: 'Slash summer water consumption by up to 50% and keep topsoil cool across Mango, Guava, Coconut, and highway avenues using emitter rings and organic mulch circles.',
     toc: [
       '1. Why Surface Evaporation Kills Unmulched Young Roots',
@@ -469,7 +469,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Medicinal & Sacred',
     readTime: '6 min read',
     publishedDate: '2026-12-05',
-    author: 'Sri Gopala Krishna Nursery · Herbal Nursery Unit',
+    author: 'Gopala Krishna Nursery · Herbal Nursery Unit',
     excerpt: 'Explore devotional & beneficial staples raised organically in Kadiyam: Krishna/Rama Tulsi, Parijat Harsingar, Bilva Patra, Jasmine, Mandaram, and Aloe Vera.',
     toc: [
       '1. Must-Have Daily Courtyard & Puja Flowering Plants',
@@ -520,7 +520,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Logistics & Quality',
     readTime: '6 min read',
     publishedDate: '2026-12-04',
-    author: 'Sri Gopala Krishna Nursery · Operations Head',
+    author: 'Gopala Krishna Nursery · Operations Head',
     excerpt: 'Behind the scenes of Kadiyam highway plant freight: how 3-stage root pruning, hydrogel retention, and ventilated wooden decks protect live saplings over 1,500+ km.',
     toc: [
       '1. Why Freshly Trenched Untrained Trees Die in Transit',
@@ -571,7 +571,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Farmhouse & Estate',
     readTime: '6 min read',
     publishedDate: '2026-12-04',
-    author: 'Sri Gopala Krishna Nursery · Advisory Desk',
+    author: 'Gopala Krishna Nursery · Advisory Desk',
     excerpt: 'Design lush green weekend estates across Moinabad, Bheemili, Karjat, ECR, and farm plots without daily gardener micro-management.',
     toc: [
       '1. Choosing Self-Reliant Drought-Tough Trees & Shrubs',
@@ -611,7 +611,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     ],
     image: NURSERY_IMAGES.outdoorSlide,
     faqs: [
-      { q: 'Can Sri Gopala Krishna Nursery suggest a starter low-maintenance farmhouse plant pack for 1–2 acres?', a: 'Yes! Share your state/district and soil moisture conditions via WhatsApp for a tailored 1–2 acre farmhouse plant bundle.' },
+      { q: 'Can Gopala Krishna Nursery suggest a starter low-maintenance farmhouse plant pack for 1–2 acres?', a: 'Yes! Share your state/district and soil moisture conditions via WhatsApp for a tailored 1–2 acre farmhouse plant bundle.' },
     ],
   },
   {
@@ -622,7 +622,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Garden Care',
     readTime: '6 min read',
     publishedDate: '2026-12-03',
-    author: 'Sri Gopala Krishna Nursery · Horticultural Soil Team',
+    author: 'Gopala Krishna Nursery · Horticultural Soil Team',
     excerpt: 'Fix compacted terracotta pots and slow balcony blooms using balanced red loam, washed cocopeat, vermicompost, neem cake, and natural feeding rhythms.',
     toc: [
       '1. Why Pure Sack Clay Hardens and Chokes Potted Roots',
@@ -673,7 +673,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Regional Nursery Guide',
     readTime: '6 min read',
     publishedDate: '2026-12-03',
-    author: 'Sri Gopala Krishna Nursery · Visakhapatnam Desk (+91 70136 81229)',
+    author: 'Gopala Krishna Nursery · Visakhapatnam Desk (+91 70136 81229)',
     excerpt: 'Neighborhood-ready plant advice for Seethammadhara, MVP Colony, Madhurawada, Gajuwaka, and Rushikonda sea-facing apartments and villas.',
     toc: [
       '1. Sea-Facing High-Rise Balconies (Beach Road, Rushikonda & Bheemili)',
@@ -724,7 +724,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Regional Nursery Guide',
     readTime: '6 min read',
     publishedDate: '2026-12-02',
-    author: 'Sri Gopala Krishna Nursery · Srikakulam & Vizag Desk (+91 70136 81229)',
+    author: 'Gopala Krishna Nursery · Srikakulam & Vizag Desk (+91 70136 81229)',
     excerpt: 'Everything farmers and homeowners in Srikakulam, Uddanam, Palasa, Etcherla, Rajam, and Vizianagaram need for wind-tolerant orchards and healthy courtyards.',
     toc: [
       '1. Coastal & Uddanam Coconut Belt Regeneration Selections',
@@ -764,7 +764,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     ],
     image: NURSERY_IMAGES.coconutSlide,
     faqs: [
-      { q: 'Does Sri Gopala Krishna Nursery deliver past Srikakulam toward Tekkali, Palasa, and Ichchapuram?', a: 'Yes! Because our highway corridor continues all the way along NH-16 into Odisha, Srikakulam, Tekkali, Palasa, and Ichchapuram drop points sit right along regular routes.' },
+      { q: 'Does Gopala Krishna Nursery deliver past Srikakulam toward Tekkali, Palasa, and Ichchapuram?', a: 'Yes! Because our highway corridor continues all the way along NH-16 into Odisha, Srikakulam, Tekkali, Palasa, and Ichchapuram drop points sit right along regular routes.' },
     ],
   },
   {
@@ -775,7 +775,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Landscaping & Turf',
     readTime: '6 min read',
     publishedDate: '2026-12-02',
-    author: 'Sri Gopala Krishna Nursery · Turf & Groundcover Unit',
+    author: 'Gopala Krishna Nursery · Turf & Groundcover Unit',
     excerpt: 'Select the ideal lush turf grass for sunny front lawns, kid playfields, shady apartment corners, and coastal estates in India.',
     toc: [
       '1. Korean Selection No.1: Fine Emerald Soft Velvet',
@@ -825,7 +825,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Landscape Planning',
     readTime: '6 min read',
     publishedDate: '2026-12-01',
-    author: 'Sri Gopala Krishna Nursery · Landscape Architecture Desk',
+    author: 'Gopala Krishna Nursery · Landscape Architecture Desk',
     excerpt: 'Architectural comparison of fast evergreen green screens replacing harsh compound walls with cooler living noise and dust buffers.',
     toc: [
       '1. Low Clipped Formal Borders (Eugenia, Ficus & Duranta)',
@@ -875,7 +875,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     category: 'Procurement Standards',
     readTime: '6 min read',
     publishedDate: '2026-12-01',
-    author: 'Sri Gopala Krishna Nursery · Estimation Desk',
+    author: 'Gopala Krishna Nursery · Estimation Desk',
     excerpt: 'Learn how bag diameters, clear stem heights, and caliper specifications drive fair wholesale plant quotations, truck capacity planning, and survival speed.',
     toc: [
       '1. Why Comparing "Price Per Plant" Without Polybag Size Misleads Buyers',
@@ -914,7 +914,7 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
     ],
     image: NURSERY_IMAGES.gallery3,
     faqs: [
-      { q: 'Does Sri Gopala Krishna Nursery help first-time buyers pick the smartest bag size for their budget?', a: 'Yes! Our Kadiyam desk clarifies which species establish swiftly from economical 8" bags versus where mature 14"+ instant impact stock pays off.' },
+      { q: 'Does Gopala Krishna Nursery help first-time buyers pick the smartest bag size for their budget?', a: 'Yes! Our Kadiyam desk clarifies which species establish swiftly from economical 8" bags versus where mature 14"+ instant impact stock pays off.' },
     ],
   },
 ];

@@ -13,7 +13,7 @@ export const Logo: React.FC<LogoProps> = ({
   variant = 'light',
   className = '',
   showSubtitle = false,
-  primaryTitle = 'Sri Gopala Krishna',
+  primaryTitle = 'Gopala Krishna',
   descriptor = 'Kadiyam Nursery',
   size = 'md',
 }) => {
@@ -38,7 +38,7 @@ export const Logo: React.FC<LogoProps> = ({
         {!imageError ? (
           <img
             src="/logo.png"
-            alt="Sri Gopala Krishna Nursery — Kadiyam Plants Nursery"
+            alt="Gopala Krishna Nursery — Kadiyam Plants Nursery"
             className={`${heightClass} w-auto max-w-[145px] sm:max-w-[175px] object-contain`}
             onError={() => setImageError(true)}
             loading="eager"

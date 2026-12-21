@@ -18,8 +18,8 @@ import { ArrowRight, Map } from 'lucide-react';
 
 export const HtmlSitemapPage: React.FC = () => {
   const corePages = [
-    { title: 'Home — Sri Gopala Krishna Nursery (Kadiyam Plants Nursery)', path: '/' },
-    { title: 'Sri Gopala Krishna Nursery — Official Grower Entity Hub', path: '/sri-gopala-krishna-nursery/' },
+    { title: 'Home — Gopala Krishna Nursery (Kadiyam Plants Nursery)', path: '/' },
+    { title: 'Gopala Krishna Nursery — Official Grower Entity Hub', path: '/gopala-krishna-nursery/' },
     { title: 'Kadiyam Nursery Plants Guide & Bag Specifications', path: '/kadiyam-nursery-plants/' },
     { title: 'Plant Nursery Near Me India — Direct Dispatch Guide', path: '/plant-nursery-near-me-india/' },
     { title: 'Indoor & Outdoor Garden Plants Selection Guide', path: '/indoor-outdoor-plants/' },
@@ -33,12 +33,12 @@ export const HtmlSitemapPage: React.FC = () => {
     { title: 'Horticultural, Landscaping & Vertical Garden Services', path: '/services/' },
     { title: 'Delivery Locations & NH-16 Supply Corridors Directory', path: '/locations/' },
     { title: 'Horticultural Guides & Nursery Journal', path: '/blog/' },
-    { title: 'Contact Sri Gopala Krishna Nursery (Kadiyam & Vizag Desk)', path: '/contact/' },
+    { title: 'Contact Gopala Krishna Nursery (Kadiyam & Vizag Desk)', path: '/contact/' },
   ];
 
   const schema = {
     '@type': 'ItemList',
-    name: 'HTML Sitemap Directory — Sri Gopala Krishna Nursery',
+    name: 'HTML Sitemap Directory — Gopala Krishna Nursery',
     url: toCanonicalUrl('/sitemap/'),
     numberOfItems:
       corePages.length +
@@ -55,9 +55,9 @@ export const HtmlSitemapPage: React.FC = () => {
   return (
     <div className="bg-[#FAF8F4]">
       <SeoHead
-        title="Sitemap & Complete Nursery Directory | Sri Gopala Krishna Nursery Kadiyam"
-        description="Complete HTML sitemap directory of all pages on Sri Gopala Krishna Nursery (Kadiyam Plants Nursery): plant categories, individual plant species guides, Visakhapatnam & Srikakulam corridors, Indian states, services & horticultural articles."
-        keywords="Sri Gopala Krishna Nursery sitemap, Kadiyam Plants Nursery directory, all plant varieties index"
+        title="Sitemap & Complete Nursery Directory | Gopala Krishna Nursery Kadiyam"
+        description="Complete HTML sitemap directory of all pages on Gopala Krishna Nursery (Kadiyam Plants Nursery): plant categories, individual plant species guides, Visakhapatnam & Srikakulam corridors, Indian states, services & horticultural articles."
+        keywords="Gopala Krishna Nursery sitemap, Kadiyam Plants Nursery directory, all plant varieties index"
         canonicalPath="/sitemap/"
         pageType="CollectionPage"
         breadcrumbs={[{ label: 'HTML Sitemap' }]}

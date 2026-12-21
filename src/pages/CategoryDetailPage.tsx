@@ -34,14 +34,14 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
   );
   const categorySpecies = PLANT_SPECIES.filter((s) => s.categorySlug === category.slug);
 
-  const seoTitle = `${category.name} Nursery & Wholesale | Sri Gopala Krishna Nursery`;
-  const seoDesc = `Buy healthy ${category.name.toLowerCase()} direct from Sri Gopala Krishna Nursery in Kadiyam, Andhra Pradesh. Popular varieties include ${category.popularVarieties
+  const seoTitle = `${category.name} Nursery & Wholesale | Gopala Krishna Nursery`;
+  const seoDesc = `Buy healthy ${category.name.toLowerCase()} direct from Gopala Krishna Nursery in Kadiyam, Andhra Pradesh. Popular varieties include ${category.popularVarieties
     .slice(0, 4)
     .join(', ')} — delivered to Visakhapatnam (Vizag), Srikakulam, Hyderabad & across India.`;
 
   const categoryFaqs = [
     {
-      question: `Which ${category.name.toLowerCase()} varieties are grown at Sri Gopala Krishna Nursery?`,
+      question: `Which ${category.name.toLowerCase()} varieties are grown at Gopala Krishna Nursery?`,
       answer: `We cultivate ${category.varietyCount} including ${category.popularVarieties.join(', ')} in nutrient-rich Godavari alluvial soil at our Kadiyam nursery.`,
     },
     {
@@ -69,7 +69,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
         itemOffered: {
           '@type': 'Thing',
           name: variety,
-          description: `${variety} grown at Sri Gopala Krishna Nursery, Kadiyam`,
+          description: `${variety} grown at Gopala Krishna Nursery, Kadiyam`,
           url: toCanonicalUrl(`/${category.slug}/`),
         },
       })),
@@ -85,11 +85,11 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
       <SeoHead
         title={seoTitle}
         description={seoDesc}
-        keywords={`${category.name}, ${category.popularVarieties.join(', ')}, ${category.name} Kadiyam, ${category.name} Vizag, ${category.name} Srikakulam, Sri Gopala Krishna Nursery`}
+        keywords={`${category.name}, ${category.popularVarieties.join(', ')}, ${category.name} Kadiyam, ${category.name} Vizag, ${category.name} Srikakulam, Gopala Krishna Nursery`}
         canonicalPath={`/${category.slug}/`}
         pageType="CollectionPage"
         ogImage={category.image}
-        ogImageAlt={`${category.name} cultivated at Sri Gopala Krishna Nursery Kadiyam`}
+        ogImageAlt={`${category.name} cultivated at Gopala Krishna Nursery Kadiyam`}
         breadcrumbs={[
           { label: 'Plant Catalogue', href: '/plant-catalogue/' },
           { label: category.name },
@@ -129,7 +129,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
                   <span>Request Wholesale Quotation</span>
                 </button>
                 <a
-                  href={`https://wa.me/919866594908?text=Hello%20Sri%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20wholesale%20${encodeURIComponent(category.name)}%20supply.`}
+                  href={`https://wa.me/919866594908?text=Hello%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20wholesale%20${encodeURIComponent(category.name)}%20supply.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-whatsapp min-h-[46px] px-5 text-xs"

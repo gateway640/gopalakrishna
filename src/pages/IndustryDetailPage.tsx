@@ -25,9 +25,9 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title={`${data.title} | Sri Gopala Krishna Nursery Kadiyam`}
+        title={`${data.title} | Gopala Krishna Nursery Kadiyam`}
         description={data.overview.slice(0, 155)}
-        keywords={`${data.title}, wholesale plants India, Kadiyam nursery, landscaping plant supplier, Sri Gopala Krishna Nursery`}
+        keywords={`${data.title}, wholesale plants India, Kadiyam nursery, landscaping plant supplier, Gopala Krishna Nursery`}
         canonicalPath={data.path}
         breadcrumbs={[
           { label: 'Industry Solutions', href: '/wholesale-plants-india/' },
@@ -66,7 +66,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ data, on
               <span>Request Wholesale Quotation</span>
             </button>
             <a
-              href={`https://wa.me/919866594908?text=Hello%20Sri%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20${encodeURIComponent(data.title)}.`}
+              href={`https://wa.me/919866594908?text=Hello%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20${encodeURIComponent(data.title)}.`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-whatsapp min-h-[46px] px-5 text-xs"

@@ -24,9 +24,9 @@ export const LocationsDirectoryPage: React.FC<{ onOpenQuoteModal: () => void }> 
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Plant Nursery Supply Locations: Vizag, Srikakulam & All India | Sri Gopala Krishna Nursery"
-        description="Direct garden and wholesale plant delivery from Sri Gopala Krishna Nursery in Kadiyam to Visakhapatnam (Vizag), Srikakulam, Vizianagaram, Kakinada, Rajahmundry, Vijayawada, Hyderabad, Bengaluru, Chennai & across India."
-        keywords="nursery in vizag, nursery in srikakulam, plant nursery locations Andhra Pradesh, wholesale plants India delivery hubs, Sri Gopala Krishna Nursery locations"
+        title="Plant Nursery Supply Locations: Vizag, Srikakulam & All India | Gopala Krishna Nursery"
+        description="Direct garden and wholesale plant delivery from Gopala Krishna Nursery in Kadiyam to Visakhapatnam (Vizag), Srikakulam, Vizianagaram, Kakinada, Rajahmundry, Vijayawada, Hyderabad, Bengaluru, Chennai & across India."
+        keywords="nursery in vizag, nursery in srikakulam, plant nursery locations Andhra Pradesh, wholesale plants India delivery hubs, Gopala Krishna Nursery locations"
         canonicalPath="/locations/"
         pageType="CollectionPage"
         breadcrumbs={[{ label: 'Locations Directory' }]}

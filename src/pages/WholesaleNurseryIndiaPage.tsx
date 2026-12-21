@@ -84,9 +84,9 @@ export const WholesaleNurseryIndiaPage: React.FC<WholesaleNurseryIndiaPageProps>
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Wholesale Plant Nursery in India | Sri Gopala Krishna Nursery Kadiyam"
-        description="Source direct from Sri Gopala Krishna Nursery (Kadiyam Plants Nursery), a leading wholesale plant nursery in India. Bulk fruit plants, avenue trees, landscape palms, and flowering shrubs delivered to Vizag, Srikakulam, Hyderabad & pan-India."
-        keywords="Wholesale Plant Nursery in India, Kadiyam Wholesale Plant Nursery, Bulk Plant Supplier India, Wholesale Plants Vizag, Wholesale Plants Srikakulam, Sri Gopala Krishna Nursery"
+        title="Wholesale Plant Nursery in India | Gopala Krishna Nursery Kadiyam"
+        description="Source direct from Gopala Krishna Nursery (Kadiyam Plants Nursery), a leading wholesale plant nursery in India. Bulk fruit plants, avenue trees, landscape palms, and flowering shrubs delivered to Vizag, Srikakulam, Hyderabad & pan-India."
+        keywords="Wholesale Plant Nursery in India, Kadiyam Wholesale Plant Nursery, Bulk Plant Supplier India, Wholesale Plants Vizag, Wholesale Plants Srikakulam, Gopala Krishna Nursery"
         canonicalPath="/wholesale-plant-nursery-india/"
         breadcrumbs={[{ label: 'Wholesale Plant Nursery in India' }]}
         faqs={wholesaleFaqs.map((item) => ({ question: item.q, answer: item.a }))}
@@ -111,7 +111,7 @@ export const WholesaleNurseryIndiaPage: React.FC<WholesaleNurseryIndiaPageProps>
             </h1>
 
             <p className="mt-5 text-base sm:text-lg text-stone-300 font-light leading-relaxed text-balance">
-              Kadiyam Plants Nursery (Sri Gopala Krishna Nursery) operates from the Godavari River delta in Andhra Pradesh, cultivating and dispatching volume botanical stock for commercial landscaping, resort projects, infrastructure green belts, orchards, and regional nurseries nationwide.
+              Kadiyam Plants Nursery (Gopala Krishna Nursery) operates from the Godavari River delta in Andhra Pradesh, cultivating and dispatching volume botanical stock for commercial landscaping, resort projects, infrastructure green belts, orchards, and regional nurseries nationwide.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">

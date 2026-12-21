@@ -48,6 +48,17 @@ export const ContactSection: React.FC = () => {
                         +91 86886 45451 <span className="text-xs text-[#515E55] font-normal">(Kadiyam Main)</span>
                       </a>
                       <a
+                        href={NURSERY_CONTACT.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-[#122B22] hover:text-[#D95D24] font-medium pt-0.5"
+                      >
+                        {NURSERY_CONTACT.whatsappPhone}{' '}
+                        <span className="text-xs text-[#4F8A2C] font-semibold">
+                          (WhatsApp Orders &amp; BOQ)
+                        </span>
+                      </a>
+                      <a
                         href={`tel:${NURSERY_CONTACT.visakhapatnamRawPhone}`}
                         className="block text-[#122B22] hover:text-[#D95D24] font-medium pt-0.5"
                       >
@@ -78,12 +89,17 @@ export const ContactSection: React.FC = () => {
                   <Mail className="w-4 h-4 text-[#D95D24] shrink-0 mt-1" />
                   <div>
                     <div className="font-semibold text-[#122B22]">Email</div>
-                    <a
-                      href={`mailto:${NURSERY_CONTACT.email}`}
-                      className="text-[#515E55] hover:text-[#D95D24] break-all"
-                    >
-                      {NURSERY_CONTACT.email}
-                    </a>
+                    <div className="space-y-0.5">
+                      {NURSERY_CONTACT.emails.map((emailAddr) => (
+                        <a
+                          key={emailAddr}
+                          href={`mailto:${emailAddr}`}
+                          className="block text-[#515E55] hover:text-[#D95D24] break-all"
+                        >
+                          {emailAddr}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
@@ -127,7 +143,7 @@ export const ContactSection: React.FC = () => {
           {/* Right: Interactive Embedded Nursery Map */}
           <div className="lg:col-span-7 bg-[#FAF8F4] border border-[#E3DFD4] rounded-2xl overflow-hidden min-h-[360px] flex flex-col">
             <iframe
-              title="Sri Gopala Krishna Nursery Location Map — Kadiyam, Andhra Pradesh"
+              title="Gopala Krishna Nursery Location Map — Kadiyam, Andhra Pradesh"
               src="https://maps.google.com/maps?q=16.9158,81.8315&z=14&output=embed"
               className="w-full flex-1 min-h-[360px] border-0"
               loading="lazy"

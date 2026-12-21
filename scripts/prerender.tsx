@@ -177,7 +177,7 @@ const buildSitemaps = (): Record<string, string> => {
   const homeImages: SitemapImage[] = [
     {
       loc: toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH),
-      title: 'Sri Gopala Krishna Nursery — Kadiyam Plants Nursery',
+      title: 'Gopala Krishna Nursery — Kadiyam Plants Nursery',
     },
     ...GALLERY_ITEMS.map((item) => ({
       loc: toAbsoluteUrl(item.image),
@@ -254,7 +254,7 @@ const buildSitemaps = (): Record<string, string> => {
       images: [
         {
           loc: toAbsoluteUrl('/team/aboutimg1.jpeg'),
-          title: 'Sri Gopala Krishna Nursery Farm Fields in Kadiyam',
+          title: 'Gopala Krishna Nursery Farm Fields in Kadiyam',
         },
         ...NURSERY_TEAM.map((m) => ({
           loc: toAbsoluteUrl(m.image),
