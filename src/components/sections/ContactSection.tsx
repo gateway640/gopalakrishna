@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, Phone, Mail, MessageCircle, Clock, ArrowUpRight } from 'lucide-react';
 import { NURSERY_CONTACT } from '../../data/nurseryData';
+import { SOCIAL_PROFILES } from '../common/SocialIcons';
 import { Link } from '../../context/RouterContext';
 
 export const ContactSection: React.FC = () => {
@@ -108,6 +109,27 @@ export const ContactSection: React.FC = () => {
                   <div>
                     <div className="font-semibold text-[#122B22]">Visiting Hours</div>
                     <p className="text-[#515E55]">{NURSERY_CONTACT.operatingHours}</p>
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#515E55] mb-2">
+                    Social Channels
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {SOCIAL_PROFILES.map((item) => (
+                      <a
+                        key={item.id}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={item.ariaLabel}
+                        title={item.name}
+                        className={`w-9 h-9 rounded-lg text-white flex items-center justify-center shadow-xs transition-transform duration-150 hover:-translate-y-0.5 ${item.boxClass}`}
+                      >
+                        <item.Icon className="w-4 h-4" />
+                      </a>
+                    ))}
                   </div>
                 </div>
               </div>

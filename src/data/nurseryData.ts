@@ -65,8 +65,12 @@ export const NURSERY_CONTACT = {
   },
   whatsappUrl: 'https://wa.me/919866594908?text=Hello%20Gopala%20Krishna%20Nursery,%20I%20am%20enquiring%20about%20wholesale%20plants%20supply%20from%20Kadiyam.',
   social: {
-    facebook: '',
-    instagram: '',
+    facebook:
+      'https://www.facebook.com/people/Wholesale-Plant-Nursery-Gopala-Krishan-Nursery/61597699807783/',
+    instagram: 'https://www.instagram.com/gopalakrishnanurseryindia/',
+    linkedin: 'https://www.linkedin.com/in/kadiyam-nursery-india-9b1913417/',
+    x: 'https://x.com/GopalaKrlsri',
+    pinterest: 'https://in.pinterest.com/gopalakrishnanursery/_profile/',
   },
 };
 

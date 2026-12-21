@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { NURSERY_CONTACT } from '../data/nurseryData';
+import { SOCIAL_PROFILES } from '../components/common/SocialIcons';
 import { Phone, Mail, MapPin, Clock, MessageCircle, Navigation, Plane, Train, Send, CheckCircle2 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
@@ -28,6 +29,7 @@ export const ContactPage: React.FC = () => {
       NURSERY_CONTACT.visakhapatnamRawPhone,
     ],
     email: NURSERY_CONTACT.emails,
+    sameAs: SOCIAL_PROFILES.map((s) => s.href),
     address: {
       '@type': 'PostalAddress',
       streetAddress: `${NURSERY_CONTACT.address.line1}, ${NURSERY_CONTACT.address.landmark}`,
@@ -194,6 +196,28 @@ export const ContactPage: React.FC = () => {
                 <a href={`mailto:${NURSERY_CONTACT.email}`} className="btn-secondary text-xs py-1.5 px-3 shrink-0">
                   Email Us
                 </a>
+              </div>
+
+              {/* Social Profiles */}
+              <div className="p-5 bg-[#FAF8F5] rounded-xl border border-[#E1E5DC] space-y-3">
+                <div className="text-[11px] text-[#60685F] font-semibold uppercase tracking-wider">
+                  Connect on Social Media
+                </div>
+                <div className="flex flex-wrap gap-2.5">
+                  {SOCIAL_PROFILES.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.ariaLabel}
+                      className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-white shadow-xs transition-transform duration-150 hover:-translate-y-0.5 ${item.boxClass}`}
+                    >
+                      <item.Icon className="w-3.5 h-3.5" />
+                      <span>{item.name}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
 
               {/* Transit Distance Info */}

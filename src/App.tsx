@@ -5,6 +5,7 @@ import { ResolvedSeoMeta } from './seo/seoConfig';
 import { SeoHead } from './components/common/SeoHead';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
+import { SocialSideDock } from './components/layout/SocialSideDock';
 import { WholesaleQuoteModal } from './components/modals/WholesaleQuoteModal';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -219,6 +220,9 @@ function AppContent() {
       <main className="flex-1">{renderCurrentRoute()}</main>
 
       <Footer onOpenQuoteModal={handleOpenQuoteModal} />
+
+      {/* Left-Edge Sticky Social Media Side Boxes Across All Pages */}
+      <SocialSideDock />
 
       {/* Floating Quick-Contact Action Stack (Phone & WhatsApp) */}
       <div className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5">

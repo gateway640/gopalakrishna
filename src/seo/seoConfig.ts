@@ -60,6 +60,9 @@ export const buildOrganizationSchema = (): Record<string, any> => {
   const sameAs = [
     NURSERY_CONTACT.social.facebook,
     NURSERY_CONTACT.social.instagram,
+    NURSERY_CONTACT.social.linkedin,
+    NURSERY_CONTACT.social.x,
+    NURSERY_CONTACT.social.pinterest,
   ].filter(Boolean);
 
   return {

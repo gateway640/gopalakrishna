@@ -1,5 +1,6 @@
 import React from 'react';
 import { Logo } from '../common/Logo';
+import { SOCIAL_PROFILES } from '../common/SocialIcons';
 import { NURSERY_CONTACT } from '../../data/nurseryData';
 import { Phone, Mail, MapPin, MessageCircle, ArrowUp, ArrowUpRight, Clock } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
@@ -55,6 +56,27 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                 </button>
               </div>
             )}
+
+            <div className="pt-2 space-y-2">
+              <div className="text-[11px] uppercase tracking-wider text-stone-400">
+                Follow Us
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {SOCIAL_PROFILES.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.ariaLabel}
+                    title={item.name}
+                    className={`w-9 h-9 rounded-lg text-white flex items-center justify-center border border-white/20 shadow-sm transition-transform duration-150 hover:-translate-y-0.5 ${item.boxClass}`}
+                  >
+                    <item.Icon className="w-4 h-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Column 2: Quick Links */}
@@ -224,7 +246,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                 </div>
               </li>
 
-              <li className="pt-1 space-y-2">
+              <li className="pt-1">
                 <a
                   href={NURSERY_CONTACT.whatsappUrl}
                   target="_blank"
@@ -234,31 +256,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                   <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp ({NURSERY_CONTACT.whatsappPhone})</span>
                 </a>
-
-                {(NURSERY_CONTACT.social.facebook || NURSERY_CONTACT.social.instagram) && (
-                  <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
-                    {NURSERY_CONTACT.social.facebook && (
-                      <a
-                        href={NURSERY_CONTACT.social.facebook}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#DFC07A] hover:text-white hover:underline"
-                      >
-                        Facebook
-                      </a>
-                    )}
-                    {NURSERY_CONTACT.social.instagram && (
-                      <a
-                        href={NURSERY_CONTACT.social.instagram}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#DFC07A] hover:text-white hover:underline"
-                      >
-                        Instagram
-                      </a>
-                    )}
-                  </div>
-                )}
               </li>
 
               <li className="pt-2 border-t border-white/10 space-y-1.5">
