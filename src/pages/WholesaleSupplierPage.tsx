@@ -19,8 +19,12 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
 
   const supplierFaqs = [
     {
-      question: 'Why choose Gopala Krishna Nursery as your wholesale plant supplier in India?',
-      answer: 'With 25+ years of propagation in Kadiyam’s Godavari delta silt, we supply direct farm-gate stock across 500+ varieties with zero broker markups, verified stem calipers, and pan-India road freight.',
+      question: 'Why choose Gopala Krishna Nursery as your B2B wholesale plant supplier in India?',
+      answer: 'With 25+ years of propagation in Kadiyam’s Godavari delta silt, we supply direct farm-gate stock across 500+ varieties with zero broker markups, verified stem calipers, consolidated mixed truckloads, and pan-India road freight.',
+    },
+    {
+      question: 'Can retail garden centers and regional nurseries order mixed-category truckloads?',
+      answer: 'Yes. Retail nurseries across India routinely combine grafted fruit plants, flowering shrubs, shade-net indoor foliage, palms, and topiaries inside a single 14ft, 17ft, or 24ft multi-tier truck.',
     },
     {
       question: 'Do you supply to Visakhapatnam (Vizag), Srikakulam, and across all Indian states?',
@@ -31,13 +35,13 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Wholesale Plant Supplier India | Gopala Krishna Nursery Kadiyam"
-        description="India's verified wholesale plant supplier based in Kadiyam. Direct farm-gate supply of 500+ plant varieties to landscapers, builders, nurseries & resorts across Vizag, Srikakulam & pan-India."
-        keywords="Wholesale Plant Supplier India, Bulk Plant Suppliers Kadiyam, B2B Plant Nursery Supplier, Gopala Krishna Nursery"
+        title="Wholesale Plant Supplier for Retail Nurseries & Contractors India | Gopala Krishna Nursery"
+        description="B2B wholesale plant supplier in Kadiyam for retail nurseries, garden centers & landscape contractors. Direct farm-gate rates, live batch video approval & consolidated pan-India truckloads."
+        keywords="Wholesale Plant Supplier India, B2B Plant Supplier for Retail Nurseries, Bulk Plant Suppliers Kadiyam, Garden Center Wholesale Supplier, Gopala Krishna Nursery"
         canonicalPath="/wholesale-plant-supplier-india/"
         breadcrumbs={[
-          { label: 'Wholesale Plants India', href: '/wholesale-plants-india/' },
-          { label: 'Wholesale Plant Supplier India' },
+          { label: 'Wholesale Plant Nursery India', href: '/wholesale-plant-nursery-india/' },
+          { label: 'Wholesale Plant Supplier & Resellers' },
         ]}
         faqs={supplierFaqs}
         jsonLd={supplierSchema}
@@ -45,8 +49,8 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
 
       <Breadcrumbs
         items={[
-          { label: 'Wholesale Plants India', href: '/wholesale-plants-india/' },
-          { label: 'Wholesale Plant Supplier India' },
+          { label: 'Wholesale Plant Nursery India', href: '/wholesale-plant-nursery-india/' },
+          { label: 'Wholesale Plant Supplier & Resellers' },
         ]}
       />
 
@@ -69,6 +73,9 @@ export const WholesaleSupplierPage: React.FC<{ onOpenQuoteModal: () => void }> =
               <ShoppingBag className="w-4 h-4" />
               <span>Request Wholesale Supplier Rate Card</span>
             </button>
+            <Link href="/wholesale-price-list/" className="btn-hero-secondary min-h-[46px] px-5 text-xs">
+              <span>View Rate Guide &amp; Truck Calculator</span>
+            </Link>
             <a href={NURSERY_CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp min-h-[46px] px-5 text-xs">
               <MessageCircle className="w-4 h-4 fill-current" />
               <span>Chat with Supplier Desk</span>

@@ -3,36 +3,76 @@ import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { PLANT_CATEGORIES, BUYER_INDUSTRIES, PAN_INDIA_STATES, NURSERY_CONTACT } from '../data/nurseryData';
 import { SafeImage } from '../components/common/SafeImage';
-import { SITE_URL } from '../seo/seoConfig';
+import { SITE_URL, toCanonicalUrl } from '../seo/seoConfig';
 import { ShoppingBag, MessageCircle, Truck, ShieldCheck, CheckCircle2, ArrowRight, MapPin, PackageCheck, Layers } from 'lucide-react';
 import { Link } from '../context/RouterContext';
 
 export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQuoteModal }) => {
-  const schema = {
-    '@type': 'Service',
-    name: 'Wholesale Plants Supply India',
-    serviceType: 'Commercial Plant Nursery & Wholesale Supply',
-    provider: { '@id': `${SITE_URL}/#organization` },
-    areaServed: {
-      '@type': 'Country',
-      name: 'India',
+  const sectorFaqs = [
+    {
+      question: 'Which commercial sectors does Gopala Krishna Nursery supply wholesale plants to across India?',
+      answer:
+        'We supply bulk nursery stock to landscape contractors, real estate builders & townships, luxury resorts & hotels, NHAI & smart-city highway projects, CPCB factory greenbelts, universities, hospitals, and retail plant nurseries nationwide.',
     },
-    description:
-      'Wholesale plant nursery based in Kadiyam supplying 500+ botanical plant varieties, avenue trees, palms, and fruit grafts to landscapers, developers, and resorts across India.',
-  };
+    {
+      question: 'How much cost can builders and landscape contractors save by buying directly from Kadiyam?',
+      answer:
+        'Procuring direct farm-gate stock from our Kadiyam fields typically reduces softscape plant costs by 25% to 40% compared to multi-tier city holding yards while improving root-ball uniformity.',
+    },
+    {
+      question: 'Do you handle both Full Truckload (FTL) and consolidated multi-species shipments?',
+      answer:
+        'Yes. We organize 14ft, 17ft, 24ft, and 32ft multi-tier racked trucks carrying everything from 15-foot root-balled palms on the floor deck to delicate flowering shrubs and indoor foliage on cushioned upper shelves.',
+    },
+  ];
+
+  const schema = [
+    {
+      '@type': 'Service',
+      name: 'Commercial Wholesale Plants & Sector Supply India',
+      serviceType: 'Commercial Plant Nursery & Wholesale Supply',
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: {
+        '@type': 'Country',
+        name: 'India',
+      },
+      description:
+        'Commercial wholesale plant supply from Kadiyam for real estate builders, landscape architects, luxury resorts, NHAI highways, and industrial greenbelts across India.',
+    },
+    {
+      '@type': 'ItemList',
+      name: 'Commercial Buyer Sectors Served Across India',
+      numberOfItems: BUYER_INDUSTRIES.length,
+      itemListElement: BUYER_INDUSTRIES.map((ind, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: ind.title,
+        url: toCanonicalUrl(ind.path),
+      })),
+    },
+  ];
 
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Wholesale Plants in India | Gopala Krishna Nursery Kadiyam"
-        description="Source wholesale plants in India direct from Gopala Krishna Nursery in Kadiyam, AP. 500+ varieties of avenue trees, palms, fruit grafts & landscape shrubs delivered to Visakhapatnam (Vizag), Srikakulam, Hyderabad & pan-India."
-        keywords="Wholesale Plants in India, Wholesale Nursery India, Kadiyam Wholesale Plants, Bulk Landscaping Plants India, Gopala Krishna Nursery"
+        title="Commercial Wholesale Plants India | Builders, Resorts & Contractors | Gopala Krishna Nursery"
+        description="Pan-India commercial wholesale plant supply from Kadiyam for real estate builders, landscape contractors, resorts, NHAI highways & CPCB greenbelts. Direct farm-gate pricing & multi-tier truck dispatch."
+        keywords="Wholesale Plants in India, Commercial Landscaping Plants India, Bulk Plants for Builders Resorts Highways, Kadiyam Wholesale Plants, Gopala Krishna Nursery"
         canonicalPath="/wholesale-plants-india/"
-        breadcrumbs={[{ label: 'Wholesale Plants India' }]}
+        breadcrumbs={[
+          { label: 'Wholesale Plant Nursery India', href: '/wholesale-plant-nursery-india/' },
+          { label: 'Commercial Sector Supply' },
+        ]}
+        faqs={sectorFaqs}
         jsonLd={schema}
       />
 
-      <Breadcrumbs items={[{ label: 'Wholesale Plants India' }]} />
+      <Breadcrumbs
+        items={[
+          { label: 'Wholesale Plant Nursery India', href: '/wholesale-plant-nursery-india/' },
+          { label: 'Commercial Sector Supply' },
+        ]}
+      />
 
       {/* Hero Header */}
       <section className="py-14 lg:py-20 bg-[#06140F] text-white">
@@ -236,6 +276,62 @@ export const WholesalePillarPage: React.FC<{ onOpenQuoteModal: () => void }> = (
                 Vehicle dispatches with e-way bills and driver contact. The truck delivers directly to your project site or holding nursery.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Commercial Buyer Sectors Grid */}
+      <section className="py-16 bg-white border-b border-[#E1E5DC]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#1E4E3B] mb-2">
+              INDUSTRY-SPECIFIC WHOLESALE SOLUTIONS
+            </div>
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15]">
+              Dedicated Wholesale Frameworks by Buyer Sector
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {BUYER_INDUSTRIES.map((ind) => (
+              <Link
+                key={ind.id}
+                href={ind.path}
+                className="p-5 rounded-xl bg-[#FAF8F5] border border-[#E1E5DC] hover:border-[#081B15] transition-colors flex flex-col justify-between group"
+              >
+                <div>
+                  <h3 className="font-serif-editorial text-base font-bold text-[#081B15] group-hover:text-[#1E4E3B]">
+                    {ind.title}
+                  </h3>
+                  <p className="mt-2 text-xs text-[#60685F] line-clamp-2">{ind.heroSubtitle}</p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-[#E1E5DC] text-xs font-semibold text-[#B86B45] inline-flex items-center gap-1">
+                  <span>View Sector Guide</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="py-14 bg-[#FAF8F5] border-b border-[#E1E5DC]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#081B15] text-center mb-8">
+            Commercial Wholesale FAQs
+          </h2>
+          <div className="space-y-4">
+            {sectorFaqs.map((faq) => (
+              <div key={faq.question} className="p-5 bg-white rounded-xl border border-[#E1E5DC]">
+                <h3 className="font-serif-editorial text-base font-bold text-[#081B15]">
+                  {faq.question}
+                </h3>
+                <p className="mt-2 text-xs sm:text-sm text-[#60685F] leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

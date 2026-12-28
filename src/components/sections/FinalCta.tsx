@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { NURSERY_CONTACT } from '../../data/nurseryData';
 import { NURSERY_IMAGES } from '../../data/nurseryImages';
+import { PictureImg } from '../common/SafeImage';
 
 interface FinalCtaProps {
   onOpenQuoteModal: (topic?: string) => void;
@@ -13,7 +14,7 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ onOpenQuoteModal }) => {
       aria-label="Direct Nursery Inquiry"
       className="relative py-24 sm:py-32 overflow-hidden bg-[#0B1D16]"
     >
-      <img
+      <PictureImg
         src={NURSERY_IMAGES.resortLandscape}
         alt="Completed tropical resort landscape featuring palms and flowering borders"
         loading="lazy"

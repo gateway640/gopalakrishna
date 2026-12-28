@@ -23,15 +23,102 @@
       "source": "/sri-gopala-krishna-nursery/",
       "destination": "/gopala-krishna-nursery/",
       "permanent": true
-    }
-  ],
-  "rewrites": [
+    },
     {
-      "source": "/((?!.*\\..*).*)",
-      "destination": "/index.html"
+      "source": "/wholesale",
+      "destination": "/wholesale-plant-nursery-india/",
+      "permanent": true
+    },
+    {
+      "source": "/wholesale/",
+      "destination": "/wholesale-plant-nursery-india/",
+      "permanent": true
+    },
+    {
+      "source": "/wholesale-plants",
+      "destination": "/wholesale-plant-nursery-india/",
+      "permanent": true
+    },
+    {
+      "source": "/wholesale-plants/",
+      "destination": "/wholesale-plant-nursery-india/",
+      "permanent": true
+    },
+    {
+      "source": "/kadiyam-nursery-price-list",
+      "destination": "/wholesale-price-list/",
+      "permanent": true
+    },
+    {
+      "source": "/kadiyam-nursery-price-list/",
+      "destination": "/wholesale-price-list/",
+      "permanent": true
+    },
+    {
+      "source": "/kadiyam-nursery-plants-price-list",
+      "destination": "/wholesale-price-list/",
+      "permanent": true
+    },
+    {
+      "source": "/kadiyam-nursery-plants-price-list/",
+      "destination": "/wholesale-price-list/",
+      "permanent": true
+    },
+    {
+      "source": "/plant-nursery-india-price-list",
+      "destination": "/wholesale-price-list/",
+      "permanent": true
+    },
+    {
+      "source": "/plant-nursery-india-price-list/",
+      "destination": "/wholesale-price-list/",
+      "permanent": true
+    },
+    {
+      "source": "/categories",
+      "destination": "/plant-categories/",
+      "permanent": true
+    },
+    {
+      "source": "/categories/",
+      "destination": "/plant-categories/",
+      "permanent": true
+    },
+    {
+      "source": "/catalogues",
+      "destination": "/plant-catalogue/",
+      "permanent": true
+    },
+    {
+      "source": "/catalogues/",
+      "destination": "/plant-catalogue/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/",
+      "destination": "/blog/",
+      "permanent": true
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [
@@ -43,6 +130,15 @@
     },
     {
       "source": "/nursery/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/team/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

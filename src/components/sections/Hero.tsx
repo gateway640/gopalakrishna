@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
 import { NURSERY_IMAGES } from '../../data/nurseryImages';
+import { PictureImg } from '../common/SafeImage';
 
 interface HeroProps {
   onOpenQuoteModal: () => void;
@@ -35,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
 
   return (
     <section
-      aria-label="Kadiyam Plants Nursery Introduction"
+      aria-label="Wholesale Plant Nursery Introduction"
       className="relative min-h-[88vh] lg:min-h-[94vh] flex items-end lg:items-center overflow-hidden bg-[#0B1D16]"
     >
       {/* Full-Width Nursery Photograph with Subtle Parallax */}
@@ -45,9 +46,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           transform: `translate3d(0, ${Math.min(scrollY * 0.16, 90)}px, 0) scale(1.04)`,
         }}
       >
-        <img
+        <PictureImg
           src={NURSERY_IMAGES.heroPanorama}
-          alt="Gopala Krishna Nursery polyhouse and garden plant cultivation avenues in Kadiyam, Andhra Pradesh"
+          alt="Gopala Krishna Nursery polyhouse and wholesale plant cultivation avenues in Kadiyam, Andhra Pradesh"
+          width={1200}
+          height={800}
           className="w-full h-full object-cover object-center"
           loading="eager"
           decoding="async"
@@ -74,24 +77,24 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-[#DFC07A] mb-4">
-            Kadiyam, Andhra Pradesh · Gopala Krishna Nursery
+            Wholesale &amp; Garden Plant Nursery · Kadiyam, Andhra Pradesh
           </p>
 
           <h1
             className="font-serif-editorial font-semibold text-[#FAF8F4] leading-[1.06] tracking-[-0.015em]"
-            style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
+            style={{ fontSize: 'clamp(2.45rem, 5vw, 4.55rem)' }}
           >
-            Where Great Gardens, Plants &amp; Landscapes Begin.
+            India&rsquo;s Direct Wholesale Plant Nursery from Kadiyam.
           </h1>
 
           <p className="mt-5 text-base sm:text-lg lg:text-xl text-[#FAF8F4]/90 font-normal leading-relaxed max-w-2xl">
-            Gopala Krishna Nursery (Kadiyam Plants Nursery) — Trusted Wholesale &amp; Retail Plant Nursery supplying healthy garden plants, fruit grafts, palms &amp; avenue trees to Visakhapatnam (Vizag), Srikakulam, Andhra Pradesh &amp; all of India for over 25 years.
+            Gopala Krishna Nursery (Kadiyam Plants Nursery) supplies 500+ varieties of bulk avenue trees, grafted fruit plants, architectural palms, flowering shrubs &amp; indoor foliage at direct farm-gate rates—serving landscapers, builders, resorts, retail nurseries &amp; home gardens across India.
           </p>
 
           {/* Primary & Secondary CTAs */}
           <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
-            <Link href="/plant-catalogue/" className="btn-hero-primary">
-              <span>Explore Our Plants</span>
+            <Link href="/wholesale-plant-nursery-india/" className="btn-hero-primary">
+              <span>Explore Wholesale Supply</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
 
@@ -106,11 +109,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
 
           {/* Minimal Editorial Trust Line */}
           <div className="mt-10 pt-6 border-t border-white/20 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#FAF8F4]/85 font-medium tracking-wide">
-            <span>25+ Years of Nursery Experience</span>
+            <span>Est. 1998 · 25+ Years</span>
             <span className="hidden sm:inline text-[#DFC07A]" aria-hidden="true">·</span>
             <span>500+ Plant Varieties</span>
             <span className="hidden sm:inline text-[#DFC07A]" aria-hidden="true">·</span>
-            <span>Pan-India Supply</span>
+            <span>Direct Farm-Gate Wholesale</span>
+            <span className="hidden sm:inline text-[#DFC07A]" aria-hidden="true">·</span>
+            <span>Pan-India Truckload Dispatch</span>
           </div>
         </motion.div>
       </div>

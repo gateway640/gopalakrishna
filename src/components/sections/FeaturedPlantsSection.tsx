@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
 import { FEATURED_PLANTS, PLANT_CATEGORIES } from '../../data/nurseryData';
 import { NURSERY_IMAGES } from '../../data/nurseryImages';
+import { PictureImg } from '../common/SafeImage';
 
 const CATEGORY_ROUTE_MAP: Record<string, string> = Object.fromEntries(
   PLANT_CATEGORIES.map((c) => [c.id, `/${c.slug}/`])
@@ -101,9 +102,11 @@ export const FeaturedPlantsSection: React.FC = () => {
               >
                 <div>
                   <div className="overflow-hidden aspect-[4/3] bg-[#E3DFD4]">
-                    <img
+                    <PictureImg
                       src={plant.image}
                       alt={`${plant.title} — ${plant.subtitle} | Kadiyam Plants Nursery`}
+                      width={392}
+                      height={500}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />

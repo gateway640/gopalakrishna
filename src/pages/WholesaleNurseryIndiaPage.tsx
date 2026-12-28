@@ -45,18 +45,51 @@ export const WholesaleNurseryIndiaPage: React.FC<WholesaleNurseryIndiaPageProps>
     setFormSubmitted(true);
   };
 
-  const schema = {
-    '@type': 'Service',
-    name: 'Wholesale Plant Nursery in India — Kadiyam Plants Nursery',
-    serviceType: 'Commercial Plant Nursery & Wholesale Supply',
-    provider: { '@id': `${SITE_URL}/#organization` },
-    areaServed: {
-      '@type': 'Country',
-      name: 'India',
+  const schema = [
+    {
+      '@type': 'Service',
+      name: 'Wholesale Plant Nursery in India — Gopala Krishna Nursery Kadiyam',
+      serviceType: 'Commercial Plant Nursery & Wholesale Supply',
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: {
+        '@type': 'Country',
+        name: 'India',
+      },
+      description:
+        'Wholesale plant nursery in India based in Kadiyam, Andhra Pradesh. Cultivating and supplying bulk avenue trees, fruit grafts, landscape palms, and flowering shrubs for commercial projects nationwide.',
     },
-    description:
-      'Wholesale plant nursery in India based in Kadiyam, Andhra Pradesh. Cultivating and supplying bulk avenue trees, fruit grafts, landscape palms, and flowering shrubs for commercial projects nationwide.',
-  };
+    {
+      '@type': 'HowTo',
+      name: 'How to Source Bulk Wholesale Plants from Kadiyam Across India',
+      description: '4-step B2B procurement workflow from BOQ submission to multi-tier highway truck delivery.',
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Share Plant Schedule',
+          text: 'Provide species list, required polybag diameter, clear stem height, target quantities, and delivery city.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Batch Verification',
+          text: 'Our nursery team inspects live field rows, shares authentic current photos/videos, and issues an itemized quote.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Packing & Staging',
+          text: 'Plants are hydrated, root-balled with burlap and moisture polymers, and loaded into dedicated multi-tier trucks.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 4,
+          name: 'Site Dispatch',
+          text: 'Dedicated NH-16 trucks travel with GST tax invoice, e-way bill, and driver tracking straight to your site.',
+        },
+      ],
+    },
+  ];
 
   const wholesaleFaqs = [
     {
@@ -84,7 +117,7 @@ export const WholesaleNurseryIndiaPage: React.FC<WholesaleNurseryIndiaPageProps>
   return (
     <div className="bg-[#FAF8F5]">
       <SeoHead
-        title="Wholesale Plant Nursery in India | Gopala Krishna Nursery Kadiyam"
+        title="Wholesale Plant Supply Across India | Direct Kadiyam Nursery"
         description="Source direct from Gopala Krishna Nursery (Kadiyam Plants Nursery), a leading wholesale plant nursery in India. Bulk fruit plants, avenue trees, landscape palms, and flowering shrubs delivered to Vizag, Srikakulam, Hyderabad & pan-India."
         keywords="Wholesale Plant Nursery in India, Kadiyam Wholesale Plant Nursery, Bulk Plant Supplier India, Wholesale Plants Vizag, Wholesale Plants Srikakulam, Gopala Krishna Nursery"
         canonicalPath="/wholesale-plant-nursery-india/"
@@ -122,6 +155,14 @@ export const WholesaleNurseryIndiaPage: React.FC<WholesaleNurseryIndiaPageProps>
                 <ShoppingBag className="w-4 h-4" />
                 <span>Request Wholesale Quotation</span>
               </button>
+
+              <Link
+                href="/wholesale-price-list/"
+                className="btn-hero-secondary min-h-[48px] px-6 text-xs sm:text-sm"
+              >
+                <FileSpreadsheet className="w-4 h-4" />
+                <span>Rate Guide &amp; Truck Estimator</span>
+              </Link>
 
               <a
                 href={NURSERY_CONTACT.whatsappUrl}
@@ -684,10 +725,22 @@ export const WholesaleNurseryIndiaPage: React.FC<WholesaleNurseryIndiaPageProps>
                 <p className="text-xs text-stone-300 max-w-sm mx-auto leading-relaxed">
                   Thank you, {formName}. Our Kadiyam nursery team will inspect current batch availability and reach out to you at <span className="font-mono text-white font-bold">{formPhone}</span> shortly.
                 </p>
-                <div className="pt-2">
+                <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={`https://wa.me/919866594908?text=${encodeURIComponent(
+                      `*WHOLESALE INQUIRY*\nName: ${formName}\nOrg: ${formOrg || 'N/A'}\nPhone: ${formPhone}\nCity: ${formCity}\nCategory: ${formCategory}\nQty: ${formQty}\nNotes: ${formNotes || 'None'}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-whatsapp text-xs py-2.5 px-5"
+                  >
+                    <MessageCircle className="w-4 h-4 fill-current" />
+                    <span>Fast-Track on WhatsApp</span>
+                  </a>
                   <button
+                    type="button"
                     onClick={() => setFormSubmitted(false)}
-                    className="text-xs text-stone-400 hover:text-white underline"
+                    className="text-xs text-stone-400 hover:text-white underline cursor-pointer"
                   >
                     Send another enquiry
                   </button>

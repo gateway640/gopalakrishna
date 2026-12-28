@@ -1,6 +1,45 @@
 import React, { useState } from 'react';
 import { Sprout } from 'lucide-react';
 
+export const toWebpSrc = (src: string): string | null => {
+  if (!src) return null;
+  if (/^\/(?:nursery|team)\/.+\.(?:jpg|jpeg|png)$/i.test(src)) {
+    return src.replace(/\.(?:jpg|jpeg|png)$/i, '.webp');
+  }
+  return null;
+};
+
+export interface PictureImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
+  src: string;
+  alt: string;
+  pictureClassName?: string;
+}
+
+/**
+ * Serves optimized WebP siblings for local nursery/team imagery with automatic
+ * fallback to the canonical JPG/PNG asset for maximum compatibility and LCP speed.
+ */
+export const PictureImg: React.FC<PictureImgProps> = ({
+  src,
+  alt,
+  pictureClassName = 'contents',
+  decoding = 'async',
+  ...imgProps
+}) => {
+  const webpSrc = toWebpSrc(src);
+
+  if (!webpSrc) {
+    return <img src={src} alt={alt} decoding={decoding} {...imgProps} />;
+  }
+
+  return (
+    <picture className={pictureClassName}>
+      <source srcSet={webpSrc} type="image/webp" />
+      <img src={src} alt={alt} decoding={decoding} {...imgProps} />
+    </picture>
+  );
+};
+
 interface SafeImageProps {
   src: string;
   alt: string;
@@ -8,6 +47,8 @@ interface SafeImageProps {
   aspectRatio?: string;
   categoryTag?: string;
   priority?: boolean;
+  width?: number;
+  height?: number;
 }
 
 export const SafeImage: React.FC<SafeImageProps> = ({
@@ -17,32 +58,26 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   aspectRatio = 'aspect-[16/10]',
   categoryTag,
   priority = false,
+  width,
+  height,
 }) => {
   const [hasError, setHasError] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   return (
     <div className={`relative overflow-hidden bg-[#163828]/10 ${aspectRatio} ${className}`}>
       {!hasError ? (
-        <>
-          {/* Subtle Skeleton Pulse while loading */}
-          {!isLoaded && (
-            <div className="absolute inset-0 bg-[#163828]/20 animate-pulse flex items-center justify-center">
-              <Sprout className="w-8 h-8 text-[#1d5337]/40 animate-spin" style={{ animationDuration: '3s' }} />
-            </div>
-          )}
-          <img
-            src={src}
-            alt={alt}
-            referrerPolicy="no-referrer"
-            loading={priority ? 'eager' : 'lazy'}
-            onLoad={() => setIsLoaded(true)}
-            onError={() => setHasError(true)}
-            className={`w-full h-full object-cover transition-all duration-700 ${
-              isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
-            }`}
-          />
-        </>
+        <PictureImg
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          referrerPolicy="no-referrer"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          decoding="async"
+          onError={() => setHasError(true)}
+          className="w-full h-full object-cover transition-transform duration-500"
+        />
       ) : (
         /* Graceful Botanical Fallback UI */
         <div className="absolute inset-0 bg-gradient-to-br from-[#163828] via-[#1A402E] to-[#06140F] p-6 flex flex-col justify-between text-white select-none">

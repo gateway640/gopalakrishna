@@ -17,23 +17,37 @@ import { TestimonialsCarousel } from '../components/sections/TestimonialsCarouse
 import { FaqAccordion } from '../components/sections/FaqAccordion';
 import { FinalCta } from '../components/sections/FinalCta';
 import { ContactSection } from '../components/sections/ContactSection';
-import { FAQS } from '../data/nurseryData';
+import { FAQS, PLANT_CATEGORIES } from '../data/nurseryData';
+import { toCanonicalUrl } from '../seo/seoConfig';
 
 interface HomePageProps {
   onOpenQuoteModal: (topic?: string) => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenQuoteModal }) => {
+  const homeOfferCatalog = {
+    '@type': 'ItemList',
+    name: 'Wholesale Plant Nursery Categories — Gopala Krishna Nursery Kadiyam',
+    numberOfItems: PLANT_CATEGORIES.length,
+    itemListElement: PLANT_CATEGORIES.map((cat, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: cat.name,
+      url: toCanonicalUrl(`/${cat.slug}/`),
+    })),
+  };
+
   return (
     <>
       <SeoHead
-        title="Gopala Krishna Nursery | Kadiyam Plant & Garden Nursery India"
-        description="Gopala Krishna Nursery (Kadiyam Plants Nursery) — Trusted wholesale & retail plant nursery in Kadiyam, Andhra Pradesh. 500+ garden plants, fruit grafts, flowering shrubs, palms & avenue trees delivered to Visakhapatnam (Vizag), Srikakulam, Hyderabad & pan-India."
-        keywords="Gopala Krishna Nursery, Kadiyam Plants Nursery, Plant Nursery, Garden Plants, Nursery in Vizag, Nursery in Visakhapatnam, Nursery in Srikakulam, Wholesale Plant Nursery in India, Fruit Plants, Flowering Plants, Landscaping Plants, Avenue Trees, Indoor Plants"
+        title="Wholesale Plant Nursery in India | Gopala Krishna Nursery Kadiyam"
+        description="Direct wholesale & garden plant nursery in Kadiyam, Andhra Pradesh (Est. 1998). Source 500+ bulk avenue trees, grafted fruit plants, palms, flowering shrubs & indoor foliage at farm-gate rates with pan-India truckload delivery."
+        keywords="Wholesale Plant Nursery in India, Wholesale Plants India, Bulk Plant Supplier India, Kadiyam Wholesale Plant Nursery, Gopala Krishna Nursery, Kadiyam Plants Nursery, Wholesale Avenue Trees, Wholesale Palms, Wholesale Fruit Plants, Landscaping Plants India, Nursery in Vizag, Nursery in Srikakulam"
         canonicalPath="/"
         ogImage="/nursery/hero-nursery.jpg"
-        ogImageAlt="Gopala Krishna Nursery in Kadiyam supplying garden and landscaping plants across Vizag, Srikakulam and India"
+        ogImageAlt="Gopala Krishna Nursery in Kadiyam supplying wholesale, garden and landscaping plants across India"
         faqs={FAQS}
+        jsonLd={homeOfferCatalog}
       />
 
       {/* 1. Full-Viewport Editorial Hero */}

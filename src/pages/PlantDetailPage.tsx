@@ -68,18 +68,15 @@ export const PlantDetailPage: React.FC<PlantDetailPageProps> = ({
         { '@type': 'PropertyValue', name: 'Mature Height', value: species.matureHeight },
         { '@type': 'PropertyValue', name: 'Recommended Spacing', value: species.recommendedSpacing },
       ],
-      offers: {
-        '@type': 'Offer',
-        availability: 'https://schema.org/InStock',
-        url: toCanonicalUrl(canonicalPath),
-        seller: { '@id': `${SITE_URL}/#organization` },
-        areaServed: 'IN',
-        priceSpecification: {
-          '@type': 'PriceSpecification',
-          priceCurrency: 'INR',
-          description: 'Direct Kadiyam nursery pricing based on bag size, maturity height, and quantity.',
-        },
-      },
+    },
+    {
+      '@type': 'Service',
+      name: `Wholesale & Retail Supply — ${species.name}`,
+      serviceType: 'Wholesale & Retail Nursery Plant Supply',
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: 'India',
+      url: toCanonicalUrl(canonicalPath),
+      description: `${species.summary} Direct Kadiyam farm-gate rates by bag size, stem caliper, and order quantity.`,
     },
   ];
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SERVICES } from '../../data/nurseryData';
 import { Link } from '../../context/RouterContext';
+import { PictureImg } from '../common/SafeImage';
 
 interface ServicesSectionProps {
   onOpenQuoteModal: (serviceName?: string) => void;
@@ -38,7 +39,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenQuoteMod
             >
               <div>
                 <div className="overflow-hidden aspect-[16/10] bg-[#F2EEE4]">
-                  <img
+                  <PictureImg
                     src={service.image}
                     alt={`${service.title} — ${service.subtitle} at Gopala Krishna Nursery`}
                     loading="lazy"

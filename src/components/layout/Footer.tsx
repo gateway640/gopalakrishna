@@ -96,6 +96,26 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                 </Link>
               </li>
               <li>
+                <Link href="/wholesale-plant-nursery-india/" className="hover:text-[#DFC07A] transition-colors">
+                  Wholesale Plant Nursery India
+                </Link>
+              </li>
+              <li>
+                <Link href="/wholesale-price-list/" className="hover:text-[#DFC07A] transition-colors">
+                  Wholesale Price &amp; Size Guide
+                </Link>
+              </li>
+              <li>
+                <Link href="/kadiyam-wholesale-plants/" className="hover:text-[#DFC07A] transition-colors">
+                  Kadiyam Wholesale Plants
+                </Link>
+              </li>
+              <li>
+                <Link href="/buy-bulk-plants-online-india/" className="hover:text-[#DFC07A] transition-colors">
+                  Buy Bulk Plants Online
+                </Link>
+              </li>
+              <li>
                 <Link href="/plant-catalogue/" className="hover:text-[#DFC07A] transition-colors">
                   Plants Catalogue
                 </Link>
@@ -190,8 +210,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuoteModal }) => {
                 </Link>
               </li>
               <li>
+                <Link href="/wholesale-palm-plants/" className="hover:text-[#DFC07A] transition-colors">
+                  Palms &amp; Cycads
+                </Link>
+              </li>
+              <li>
                 <Link href="/wholesale-landscaping-plants/" className="hover:text-[#DFC07A] transition-colors">
                   Landscaping Plants
+                </Link>
+              </li>
+              <li>
+                <Link href="/wholesale-plant-supplier-india/" className="hover:text-[#DFC07A] transition-colors">
+                  Reseller Nursery Supply
                 </Link>
               </li>
             </ul>

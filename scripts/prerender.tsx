@@ -96,7 +96,7 @@ const buildManagedHeadTags = (meta: ResolvedSeoMeta, isHome: boolean): string =>
 
   if (isHome) {
     tags.push(
-      `<link rel="preload" as="image" href="/nursery/hero-nursery.jpg" fetchpriority="high" />`
+      `<link rel="preload" as="image" href="/nursery/hero-nursery.webp" type="image/webp" fetchpriority="high" />`
     );
   }
 
@@ -214,6 +214,12 @@ const buildSitemaps = (): Record<string, string> => {
       lastmod: today,
       changefreq: 'weekly',
       priority: '0.98',
+    },
+    {
+      loc: `${SITE_URL}/wholesale-price-list/`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.97',
     },
     {
       loc: `${SITE_URL}/wholesale-plants-india/`,
@@ -414,6 +420,7 @@ const run = () => {
     '/plant-categories/',
     '/garden-plants/',
     '/wholesale-plant-nursery-india/',
+    '/wholesale-price-list/',
     '/wholesale-plants-india/',
     '/wholesale-plant-supplier-india/',
     '/services/',

@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
 import { NURSERY_IMAGES } from '../../data/nurseryImages';
+import { PictureImg } from '../common/SafeImage';
 
 export const CinematicBreak: React.FC = () => {
   return (
@@ -9,7 +10,7 @@ export const CinematicBreak: React.FC = () => {
       aria-label="Kadiyam Heritage Panorama"
       className="relative py-28 sm:py-36 lg:py-44 overflow-hidden bg-[#0B1D16]"
     >
-      <img
+      <PictureImg
         src={NURSERY_IMAGES.cinematicMist}
         alt="Morning mist over rows of nursery palm avenues in Kadiyam"
         loading="lazy"

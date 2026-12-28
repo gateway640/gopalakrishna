@@ -12,6 +12,7 @@ import { AboutPage } from './pages/AboutPage';
 import { PlantCataloguePage } from './pages/PlantCataloguePage';
 import { CategoriesDirectoryPage } from './pages/CategoriesDirectoryPage';
 import { WholesaleNurseryIndiaPage } from './pages/WholesaleNurseryIndiaPage';
+import { WholesalePriceListPage } from './pages/WholesalePriceListPage';
 import { WholesalePillarPage } from './pages/WholesalePillarPage';
 import { WholesaleSupplierPage } from './pages/WholesaleSupplierPage';
 import { CategoryDetailPage } from './pages/CategoryDetailPage';
@@ -132,6 +133,10 @@ function AppContent() {
 
     if (currentPath === '/wholesale-plant-nursery-india/') {
       return <WholesaleNurseryIndiaPage onOpenQuoteModal={handleOpenQuoteModal} />;
+    }
+
+    if (currentPath === '/wholesale-price-list/') {
+      return <WholesalePriceListPage onOpenQuoteModal={handleOpenQuoteModal} />;
     }
 
     if (currentPath === '/wholesale-plants-india/') {

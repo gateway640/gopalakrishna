@@ -242,4 +242,115 @@ export const PILLAR_TOPICS: PillarTopicData[] = [
       },
     ],
   },
+  {
+    slug: 'kadiyam-wholesale-plants',
+    path: '/kadiyam-wholesale-plants/',
+    metaTitle: 'Kadiyam Wholesale Plants & Direct Nursery Supply | Gopala Krishna Nursery',
+    metaDesc:
+      'Buy wholesale plants directly from Kadiyam, Andhra Pradesh—India’s nursery capital. Gopala Krishna Nursery supplies bulk avenue trees, palms, fruit grafts & flowering shrubs with live batch verification and pan-India truckload delivery.',
+    keywords:
+      'kadiyam wholesale plants, wholesale plants in kadiyam, kadiyam wholesale nursery, wholesale plant suppliers kadiyam, buy wholesale plants from kadiyam, Gopala Krishna Nursery Kadiyam',
+    badge: 'DIRECT FROM KADIYAM GROWERS · ZERO MIDDLEMEN',
+    heroH1: 'Kadiyam Wholesale Plants — Direct Farm-Gate Nursery Procurement',
+    heroSub:
+      'Source uniform avenue trees, architectural palms, certified fruit grafts, and flowering shrubs straight from Gopala Krishna Nursery’s Veeravaram Road growing blocks in Kadiyam with live batch inspection and pan-India dispatch.',
+    introHeading: 'Why B2B Buyers & Landscapers Procure Wholesale Directly from Kadiyam',
+    introParagraphs: [
+      'Across India, commercial builders, resort chains, NHAI contractors, and retail nursery dealers rely on Kadiyam (East Godavari, Andhra Pradesh) for bulk softscape procurement. Instead of paying marked-up rates at city holding yards, sourcing directly from a primary Kadiyam grower guarantees true-to-type mother stock, deeper fibrous root systems in Godavari alluvial silt, and 25%–40% cost efficiency.',
+      'At Gopala Krishna Nursery, buyers can walk our Veeravaram Road rows in person or inspect tagged batches over live WhatsApp video before loading—ensuring exact stem calipers, container volumes, and clear trunk heights arrive on site as specified.',
+    ],
+    highlightsTitle: 'What Sets Our Kadiyam Wholesale Operations Apart',
+    highlights: [
+      {
+        title: '500+ Grown Varieties Across 14 Specialized Categories',
+        detail: 'Consolidate avenue shade trees, Foxtail/Royal/Bismarckia palms, grafted mango & guava, bougainvillea medians, bamboo screens, and shade-net indoor foliage into a single truckload.',
+      },
+      {
+        title: 'Transparent Bag Sizes & Caliper Grading',
+        detail: 'Every quotation specifies exact polybag/HDPE grow-bag inches (6" sleeves up to 30" root-balled field specimens), clear stem height, and truckload capacity.',
+      },
+      {
+        title: 'Multi-Deck Ventilated Truck Loading (3 km off NH-16)',
+        detail: 'Root balls receive burlap wrapping and moisture polymers while upper tiers travel on cushioned wooden slats with 75% shade-net wind protection.',
+      },
+      {
+        title: 'Complete GST Billing & Interstate E-Way Compliance',
+        detail: 'Official GST tax invoices, delivery challans, and active e-way bills accompany every truckload for smooth corporate and government tender audits.',
+      },
+    ],
+    quickLinksTitle: 'Kadiyam Wholesale Tools & Directories',
+    quickLinks: [
+      { label: 'Wholesale Price List & Truckload Estimator', href: '/wholesale-price-list/' },
+      { label: 'Wholesale Plant Nursery India Hub', href: '/wholesale-plant-nursery-india/' },
+      { label: 'Avenue Trees Wholesale Specifications', href: '/wholesale-avenue-trees/' },
+      { label: 'Architectural Palms Wholesale', href: '/wholesale-palm-plants/' },
+      { label: 'Fruit Plants & Commercial Grafts', href: '/wholesale-fruit-plants/' },
+      { label: 'All 18 State & 53 City Freight Corridors', href: '/locations/' },
+    ],
+    faqs: [
+      {
+        question: 'Can we visit Gopala Krishna Nursery in Kadiyam to tag wholesale trees before dispatch?',
+        answer: 'Yes. Landscape architects, contractors, and farm owners visit our Veeravaram Road nursery daily between 7:00 AM and 7:00 PM IST (20 minutes from Rajahmundry Airport) or verify batches via live WhatsApp video.',
+      },
+      {
+        question: 'What is the minimum wholesale order for direct Kadiyam dispatch?',
+        answer: 'Wholesale rates generally start at 50+ mature avenue trees or palms, or 200–300+ mixed shrubs and fruit grafts. Consolidated multi-species truckloads are arranged nationwide.',
+      },
+    ],
+  },
+  {
+    slug: 'buy-bulk-plants-online-india',
+    path: '/buy-bulk-plants-online-india/',
+    metaTitle: 'Buy Bulk & Wholesale Plants Online in India | Gopala Krishna Nursery Kadiyam',
+    metaDesc:
+      'Order bulk wholesale plants online across India with live WhatsApp batch video verification, direct Kadiyam farm-gate rates, GST billing & 17ft/32ft highway truckload delivery.',
+    keywords:
+      'buy bulk plants online india, buy wholesale plants online india, wholesale plant nursery online, order bulk nursery plants kadiyam, online wholesale plant supplier india',
+    badge: 'LIVE VIDEO VERIFIED · PAN-INDIA TRUCK DISPATCH',
+    heroH1: 'Buy Bulk & Wholesale Plants Online Direct from Kadiyam, India',
+    heroSub:
+      'Skip middlemen without flying to Andhra Pradesh—submit your plant schedule online, review live video walkthroughs of your exact Kadiyam batch, and receive multi-tier truckload delivery anywhere in India.',
+    introHeading: 'How Remote B2B Plant Procurement Works Safely Across India',
+    introParagraphs: [
+      'Ordering thousands of live plants remotely used to feel risky when buyers only saw generic catalog photos. At Gopala Krishna Nursery, our digital wholesale desk replaces guesswork with complete visual proof: before loading, our horticulturists walk the exact Kadiyam rows with a measuring tape and share live photos/videos of stem caliper, foliage fullness, and polybag health.',
+      'Once approved, your consignment is hydrated, burlap-wrapped with moisture-retention polymers, and loaded onto dedicated 14ft, 17ft, 24ft, or 32ft highway trucks with driver GPS/phone tracking and full GST e-way bill documentation.',
+    ],
+    highlightsTitle: '4-Step Digital Wholesale Ordering Workflow',
+    highlights: [
+      {
+        title: '1. Submit Your BOQ or Estimate Load Online',
+        detail: 'Use our Wholesale Rate & Truckload Estimator or share your species list via WhatsApp (+91 98665 94908) with bag size and delivery city.',
+      },
+      {
+        title: '2. Receive Live Video Batch Proof & Farm-Gate Quote',
+        detail: 'Within 2–4 business hours, review itemized ex-nursery rates, available batch height photos, and freight options.',
+      },
+      {
+        title: '3. Moisture Conditioning & Multi-Tier Truck Loading',
+        detail: 'Plants are root-soaked, burlap-bound, and racked across ventilated wooden decks shaded from highway wind stress.',
+      },
+      {
+        title: '4. Doorstep Site Delivery & Receiving Support',
+        detail: 'Receive GST invoice, e-way bill, driver tracking, and direct horticultural unloading instructions for 98%+ transplant survival.',
+      },
+    ],
+    quickLinksTitle: 'Start Your Bulk Plant Order',
+    quickLinks: [
+      { label: 'Wholesale Price List & Truckload Estimator', href: '/wholesale-price-list/' },
+      { label: 'Browse Complete 14-Category Plant Catalogue', href: '/plant-catalogue/' },
+      { label: 'Commercial Sector Solutions (Builders, Resorts, NHAI)', href: '/wholesale-plants-india/' },
+      { label: 'Retail Nursery & Reseller Partner Supply', href: '/wholesale-plant-supplier-india/' },
+      { label: 'Explore Regional Freight Transit Windows', href: '/locations/' },
+    ],
+    faqs: [
+      {
+        question: 'How do I verify plant quality when buying bulk plants online from Kadiyam?',
+        answer: 'We share real-time date-stamped photographs and WhatsApp video walkthroughs showing measuring-tape height, trunk caliper, and root-ball integrity of your specific tagged lot before dispatch.',
+      },
+      {
+        question: 'Which Indian states do you deliver bulk online plant orders to?',
+        answer: 'We deliver across 28+ Indian states—including Andhra Pradesh, Telangana, Karnataka, Tamil Nadu, Kerala, Maharashtra, Gujarat, Odisha, West Bengal, Madhya Pradesh, Rajasthan, UP, and Delhi NCR.',
+      },
+    ],
+  },
 ];

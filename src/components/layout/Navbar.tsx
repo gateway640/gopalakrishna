@@ -20,15 +20,17 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
   const { currentPath } = useRouter();
-  const [activeDropdown, setActiveDropdown] = useState<'plants' | 'services' | null>(null);
+  const [activeDropdown, setActiveDropdown] = useState<'wholesale' | 'plants' | 'services' | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   const [mobileAccordion, setMobileAccordion] = useState<{
+    wholesale: boolean;
     plants: boolean;
     services: boolean;
   }>({
+    wholesale: false,
     plants: false,
     services: false,
   });
@@ -73,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const openMenu = (menu: 'plants' | 'services') => {
+  const openMenu = (menu: 'wholesale' | 'plants' | 'services') => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setActiveDropdown(menu);
   };
@@ -88,6 +90,39 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
     setActiveDropdown(null);
     setMobileMenuOpen(false);
   };
+
+  const wholesaleLinks = [
+    {
+      title: 'Wholesale Plant Nursery India',
+      path: '/wholesale-plant-nursery-india/',
+      desc: 'Direct farm-gate bulk supply & BOQ procurement',
+    },
+    {
+      title: 'Wholesale Price & Rate Guide',
+      path: '/wholesale-price-list/',
+      desc: 'Bag sizes, caliper grades, truck capacity & estimator',
+    },
+    {
+      title: 'Kadiyam Wholesale Plants',
+      path: '/kadiyam-wholesale-plants/',
+      desc: 'Direct Veeravaram farm blocks & batch tagging',
+    },
+    {
+      title: 'Buy Bulk Plants Online India',
+      path: '/buy-bulk-plants-online-india/',
+      desc: 'Live video verification & Pan-India FTL/PTL dispatch',
+    },
+    {
+      title: 'Commercial Sector Solutions',
+      path: '/wholesale-plants-india/',
+      desc: 'Builders, resorts, highways & CPCB greenbelts',
+    },
+    {
+      title: 'Reseller & Retail Nursery Supply',
+      path: '/wholesale-plant-supplier-india/',
+      desc: 'B2B partner sourcing for garden centers across India',
+    },
+  ];
 
   const plantLinks = [
     { name: 'Landscaping Plants', slug: 'wholesale-landscaping-plants' },
@@ -218,6 +253,71 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                 <span className="absolute bottom-1 left-3.5 right-3.5 h-[2px] rounded-full bg-[#DFC07A]" />
               )}
             </Link>
+
+            {/* Wholesale Dropdown Trigger */}
+            <div
+              className="relative"
+              onMouseEnter={() => openMenu('wholesale')}
+              onMouseLeave={scheduleCloseMenu}
+            >
+              <button
+                type="button"
+                onClick={() => setActiveDropdown(activeDropdown === 'wholesale' ? null : 'wholesale')}
+                className={`flex items-center gap-1 cursor-pointer ${navLinkClass(
+                  activeDropdown === 'wholesale' ||
+                    currentPath === '/wholesale-plant-nursery-india/' ||
+                    currentPath === '/wholesale-price-list/' ||
+                    currentPath === '/wholesale-plants-india/' ||
+                    currentPath === '/wholesale-plant-supplier-india/' ||
+                    currentPath === '/kadiyam-wholesale-plants/' ||
+                    currentPath === '/buy-bulk-plants-online-india/'
+                )}`}
+                aria-expanded={activeDropdown === 'wholesale'}
+              >
+                <span>Wholesale</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    activeDropdown === 'wholesale' ? 'rotate-180 text-[#DFC07A]' : 'opacity-85'
+                  }`}
+                />
+              </button>
+
+              {activeDropdown === 'wholesale' && (
+                <div
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-3.5 w-[440px] liquid-glass-dropdown text-[#1C241E] rounded-3xl p-5 z-50"
+                  onMouseEnter={() => openMenu('wholesale')}
+                  onMouseLeave={scheduleCloseMenu}
+                >
+                  <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#122B22]/12">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4F8A2C]">
+                      Direct Farm-Gate Wholesale
+                    </span>
+                    <Link
+                      href="/wholesale-price-list/"
+                      onClick={closeAll}
+                      className="text-xs font-semibold text-[#D95D24] hover:underline"
+                    >
+                      Rate &amp; Size Guide →
+                    </Link>
+                  </div>
+                  <div className="space-y-1">
+                    {wholesaleLinks.map((item) => (
+                      <Link
+                        key={item.path}
+                        href={item.path}
+                        onClick={closeAll}
+                        className="block p-2.5 rounded-xl hover:bg-[#122B22]/8 transition-colors group"
+                      >
+                        <div className="text-sm font-semibold text-[#122B22] group-hover:text-[#D95D24] transition-colors">
+                          {item.title}
+                        </div>
+                        <div className="text-xs text-[#515E55] mt-0.5">{item.desc}</div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* Plants Dropdown Trigger */}
             <div
@@ -364,14 +464,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
             </div>
 
             <Link
-              href="/#gallery"
-              onClick={closeAll}
-              className={navLinkClass(false)}
-            >
-              <span>Gallery</span>
-            </Link>
-
-            <Link
               href="/blog/"
               onClick={closeAll}
               className={navLinkClass(currentPath.startsWith('/blog/'))}
@@ -496,6 +588,38 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuoteModal }) => {
                 >
                   About the Nursery
                 </Link>
+
+                {/* Mobile Accordion: Wholesale */}
+                <div className="border-t border-[#122B22]/12 py-1 mt-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileAccordion((prev) => ({ ...prev, wholesale: !prev.wholesale }))
+                    }
+                    className="w-full min-h-[44px] px-3.5 rounded-xl font-semibold text-[#122B22] flex items-center justify-between"
+                  >
+                    <span>Wholesale Supply &amp; Rates</span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform ${
+                        mobileAccordion.wholesale ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {mobileAccordion.wholesale && (
+                    <div className="pl-4 pr-2 pb-2 space-y-1 text-sm text-[#515E55]">
+                      {wholesaleLinks.map((item) => (
+                        <Link
+                          key={item.path}
+                          href={item.path}
+                          onClick={closeAll}
+                          className="flex items-center min-h-[40px] hover:text-[#122B22]"
+                        >
+                          {item.title}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
 
                 {/* Mobile Accordion: Plants */}
                 <div className="border-y border-[#122B22]/12 py-1 my-1">

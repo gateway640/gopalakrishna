@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import {
   BreadcrumbSchemaItem,
   FaqSchemaItem,
@@ -36,7 +36,7 @@ export interface SeoHeadProps {
 }
 
 const DEFAULT_KEYWORDS =
-  'Gopala Krishna Nursery, Kadiyam Plants Nursery, Plant Nursery, Garden Plants, Nursery in Vizag, Nursery in Visakhapatnam, Nursery in Srikakulam, Wholesale Plant Nursery, Wholesale Plants India, Landscaping Plants, Fruit Plants, Avenue Trees, Palm Plants, Indoor Plants, Outdoor Plants';
+  'Wholesale Plant Nursery in India, Wholesale Plants India, Bulk Plant Supplier India, Kadiyam Wholesale Plant Nursery, Gopala Krishna Nursery, Kadiyam Plants Nursery, Landscaping Plants Wholesale, Avenue Trees Wholesale, Fruit Plants Wholesale, Palm Trees Wholesale, Flowering Shrubs Wholesale, Garden Plants, Nursery in Visakhapatnam, Nursery in Srikakulam';
 
 const upsertMetaTag = (
   selectorAttr: 'name' | 'property',
@@ -85,16 +85,22 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-  const jsonLdGraph = buildSeoGraph({
-    canonicalUrl,
-    title,
-    description,
-    ogImage: absoluteOgImage,
-    pageType,
-    breadcrumbs,
-    faqs,
-    extraSchemas: jsonLd,
-  });
+  const jsonLdGraph = useMemo(
+    () =>
+      buildSeoGraph({
+        canonicalUrl,
+        title,
+        description,
+        ogImage: absoluteOgImage,
+        pageType,
+        breadcrumbs,
+        faqs,
+        extraSchemas: jsonLd,
+      }),
+    [canonicalUrl, title, description, absoluteOgImage, pageType, breadcrumbs, faqs, jsonLd]
+  );
+
+  const jsonLdText = useMemo(() => JSON.stringify(jsonLdGraph), [jsonLdGraph]);
 
   const resolvedMeta: ResolvedSeoMeta = {
     title,
@@ -177,8 +183,24 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       scriptTag.setAttribute('id', 'dynamic-jsonld-schema');
       document.head.appendChild(scriptTag);
     }
-    scriptTag.textContent = JSON.stringify(resolvedMeta.jsonLdGraph);
-  });
+    scriptTag.textContent = jsonLdText;
+  }, [
+    resolvedMeta.title,
+    resolvedMeta.description,
+    resolvedMeta.keywords,
+    resolvedMeta.robots,
+    resolvedMeta.geoRegion,
+    resolvedMeta.geoPlacename,
+    resolvedMeta.geoPosition,
+    resolvedMeta.icbm,
+    resolvedMeta.canonicalUrl,
+    resolvedMeta.ogType,
+    resolvedMeta.ogImage,
+    resolvedMeta.ogImageAlt,
+    resolvedMeta.publishedTime,
+    resolvedMeta.modifiedTime,
+    jsonLdText,
+  ]);
 
   return null;
 };

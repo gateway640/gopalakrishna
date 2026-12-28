@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
 import { NURSERY_IMAGES } from '../../data/nurseryImages';
+import { PictureImg } from '../common/SafeImage';
 
 export const LegacyStory: React.FC = () => {
   return (
@@ -22,9 +23,11 @@ export const LegacyStory: React.FC = () => {
           >
             <figure className="relative">
               <div className="overflow-hidden rounded-2xl bg-[#F2EEE4] aspect-[3/4] shadow-sm">
-                <img
+                <PictureImg
                   src={NURSERY_IMAGES.legacyVertical}
                   alt="Rows of mature grafted palms and lush greenery growing in Godavari alluvial soil at Kadiyam"
+                  width={314}
+                  height={796}
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />

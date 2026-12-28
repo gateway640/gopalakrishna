@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { GALLERY_ITEMS } from '../../data/nurseryData';
 import { GalleryItem } from '../../types';
 import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
+import { PictureImg } from '../common/SafeImage';
 
 const FILTER_TABS: ('All' | GalleryItem['category'])[] = [
   'All',
@@ -127,7 +128,7 @@ export const GalleryMasonry: React.FC = () => {
               className="group relative break-inside-avoid w-full text-left overflow-hidden rounded-2xl bg-[#122B22] block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F8A2C]"
               aria-label={`View ${item.title} in lightbox`}
             >
-              <img
+              <PictureImg
                 src={item.image}
                 alt={`${item.title} — ${item.description}`}
                 loading="lazy"
@@ -235,7 +236,7 @@ export const GalleryMasonry: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="overflow-hidden rounded-xl max-h-[76vh] flex items-center justify-center">
-              <img
+              <PictureImg
                 src={activeLightboxItem.image}
                 alt={activeLightboxItem.title}
                 onClick={() => setIsZoomed((z) => !z)}

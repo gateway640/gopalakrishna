@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../../data/nurseryData';
 import { Link } from '../../context/RouterContext';
+import { PictureImg } from '../common/SafeImage';
 
 export const JournalBlog: React.FC = () => {
   const featuredArticles = BLOG_POSTS.slice(0, 4);
@@ -39,7 +40,7 @@ export const JournalBlog: React.FC = () => {
                   href={`/blog/${post.slug}/`}
                   className="block overflow-hidden rounded-xl aspect-[4/3] bg-[#F2EEE4]"
                 >
-                  <img
+                  <PictureImg
                     src={post.image}
                     alt={`${post.title} — ${post.category} guide by Kadiyam Plants Nursery`}
                     loading="lazy"

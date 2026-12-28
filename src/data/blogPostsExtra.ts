@@ -917,4 +917,180 @@ export const BLOG_POSTS_EXTRA: BlogPost[] = [
       { q: 'Does Gopala Krishna Nursery help first-time buyers pick the smartest bag size for their budget?', a: 'Yes! Our Kadiyam desk clarifies which species establish swiftly from economical 8" bags versus where mature 14"+ instant impact stock pays off.' },
     ],
   },
+  {
+    id: 'kadiyam-wholesale-plant-price-guide-bag-sizes-moq',
+    title: 'Kadiyam Wholesale Plant Price Guide: How Bag Grades, MOQs & Truckloads Affect Rates',
+    metaTitle: 'Kadiyam Wholesale Plant Price Guide & MOQs | Gopala Krishna Nursery',
+    metaDescription: 'Understand how Kadiyam wholesale plant rates are calculated by polybag inch grade, stem caliper, minimum lot quantity, and 17ft/32ft truck capacity.',
+    slug: 'kadiyam-wholesale-plant-price-guide-bag-sizes-moq',
+    targetKeyword: 'Kadiyam wholesale plant price list and bulk nursery rates India',
+    category: 'Wholesale Suppliers India',
+    readTime: '8 min read',
+    publishedDate: '2026-12-22',
+    author: 'Gopala Krishna Nursery · Wholesale Pricing Desk',
+    excerpt: 'A transparent procurement guide explaining what drives farm-gate wholesale plant pricing in Kadiyam—from 6" hedge sleeves to 24" cured palms and multi-tier truckload economics.',
+    toc: [
+      '1. Why Direct Kadiyam Farm-Gate Rates Save 25%–40% Over City Dealers',
+      '2. Four Core Cost Drivers: Bag Size, Age, Grafting & Curing Time',
+      '3. Standard Minimum Order Quantities (MOQs) & Consolidated Mixed Loads',
+      '4. Optimizing Per-Plant Landed Cost with 17ft vs. 32ft Multi-Tier Trucks',
+      '5. Requesting an Accurate Line-by-Line BOQ Quotation',
+    ],
+    keyTakeaways: [
+      'Same botanical species vary significantly in wholesale price depending on container inch size (6" sleeve vs. 21" HDPE bag) and trunk caliper.',
+      'Consolidating heavy palms on the truck floor and lighter shrubs on upper wooden tiers reduces landed freight cost per plant.',
+      'All commercial dispatches from Gopala Krishna Nursery include GST invoices and active e-way bills.',
+    ],
+    sections: [
+      {
+        heading: '1. Why Direct Kadiyam Farm-Gate Rates Save 25%–40% Over City Dealers',
+        body: [
+          'Urban plant yards across Hyderabad, Bengaluru, Chennai, Pune, and Delhi NCR routinely purchase bulk consignments from Kadiyam, unload them onto expensive leased city plots, and add distributor handling and retail markups. Buying directly from a primary Kadiyam grower like Gopala Krishna Nursery removes intermediary commissions while delivering fresher root balls straight out of Godavari delta cultivation blocks.',
+        ],
+      },
+      {
+        heading: '2. Four Core Cost Drivers: Bag Size, Age, Grafting & Curing Time',
+        body: [
+          'When requesting a wholesale plant price list in India, buyers get the sharpest quotes when they specify exact physical grades: 4"–6" plug sleeves used for groundcovers and highway hedging; 8"–12" commercial bags for grafted Mango/Guava and flowering shrubs; 14"–18" HDPE grow bags for instant podium greenery; and 21"–30" burlap-cured field root balls for 10–20 ft resort palms and avenue trees.',
+        ],
+      },
+      {
+        heading: '3. Standard Minimum Order Quantities (MOQs) & Consolidated Mixed Loads',
+        body: [
+          'Wholesale rates generally start around 50+ units for mature avenue trees or palms and 200–300+ units for smaller shrubs and fruit grafts. However, commercial landscapers and retail nurseries do not need 500 units of a single species—you can mix 15 to 40 different varieties into one consolidated truckload.',
+        ],
+      },
+      {
+        heading: '4. Optimizing Per-Plant Landed Cost with 17ft vs. 32ft Multi-Tier Trucks',
+        body: [
+          'A 17ft Eicher carries roughly 3,000–3,600 medium flowering sleeves or 1,100–1,400 standard 10"–12" saplings, while a 32ft multi-tier highway truck accommodates up to 7,500 polybag shrubs or 200–450 mature specimen trees. Matching order volume to vehicle capacity keeps freight cost per stem remarkably low across 1,000+ km corridors.',
+        ],
+      },
+      {
+        heading: '5. Requesting an Accurate Line-by-Line BOQ Quotation',
+        body: [
+          'Use our Wholesale Rate & Size Guide at /wholesale-price-list/ or send your species schedule on WhatsApp (+91 98665 94908) to receive itemized ex-nursery pricing, current batch photos, and estimated vehicle freight within 2–4 business hours.',
+        ],
+      },
+    ],
+    image: NURSERY_IMAGES.wholesaleTruckLoading,
+    faqs: [
+      {
+        q: 'Can Gopala Krishna Nursery quote a complete Bill of Quantities (BOQ) from Excel or PDF?',
+        a: 'Yes. Share your species list with bag diameters, plant heights, and destination city via WhatsApp or email (wholesaleplantsindia@gmail.com) for an itemized farm-gate quotation.',
+      },
+    ],
+  },
+  {
+    id: 'nhai-cpwd-avenue-trees-specification-wholesale-india',
+    title: 'NHAI, CPWD & Smart City Avenue Tree Specifications for Wholesale Buyers in India',
+    metaTitle: 'NHAI & CPWD Avenue Trees Wholesale Guide | Gopala Krishna Nursery',
+    metaDescription: 'Technical procurement guide covering stem height, collar caliper, clear trunk, staking, and GST documentation for NHAI highway, CPWD, and smart-city tree tenders.',
+    slug: 'nhai-cpwd-avenue-trees-specification-wholesale-india',
+    targetKeyword: 'NHAI CPWD avenue trees wholesale supplier India',
+    category: 'Commercial Landscape',
+    readTime: '8 min read',
+    publishedDate: '2026-12-22',
+    author: 'Gopala Krishna Nursery · Infrastructure Desk',
+    excerpt: 'Meet government, NHAI median, CPWD campus, and CPCB industrial greenbelt plantation norms smoothly with field-hardened Kadiyam avenue trees and compliant billing.',
+    toc: [
+      '1. Key Tender Parameters: Clear Trunk Height, Caliper & Bag Volume',
+      '2. Top Highway Median & Avenue Shade Trees Supplied Across India',
+      '3. CPCB Industrial Greenbelt & Pollution-Buffer Species',
+      '4. GST Tax Invoices, E-Way Bills & Multi-Phase Dispatch',
+    ],
+    keyTakeaways: [
+      'Infrastructure audits reject tall, thin shade-net saplings; insist on open-field sun-hardened stems with uniform collar girth.',
+      'Bougainvillea, Nerium Oleander, and Tecoma thrive in high-heat highway dividers alongside Neem, Pongamia, and Tabebuia canopies.',
+    ],
+    sections: [
+      {
+        heading: '1. Key Tender Parameters: Clear Trunk Height, Caliper & Bag Volume',
+        body: [
+          'Public infrastructure, Smart City, and NHAI highway contracts enforce strict inspection criteria: straight single leaders free of double forks below 5–6 feet, proportional stem girth at 30 cm above the collar, and dense root balls in 12"×14" to 21"×21" HDPE containers so saplings survive open roadside winds.',
+        ],
+      },
+      {
+        heading: '2. Top Highway Median & Avenue Shade Trees Supplied Across India',
+        body: [
+          'Our Kadiyam open-sky blocks cultivate large uniform batches of Tabebuia Rosea, Peltophorum Pterocarpum, Azadirachta Indica (Neem), Pongamia Pinnata, Alstonia Scholaris, Terminalia Mantaly, Cassia Fistula, and anti-glare median Bougainvillea, Nerium, and Tecoma Stans.',
+        ],
+      },
+      {
+        heading: '3. CPCB Industrial Greenbelt & Pollution-Buffer Species',
+        body: [
+          'SEZs, ports, pharma parks, and manufacturing units fulfilling CPCB 33% greenbelt requirements rely on dust-trapping dense evergreen canopies such as Neem, Pongamia, Ficus varieties, Mahogany, and Casuarina.',
+        ],
+      },
+      {
+        heading: '4. GST Tax Invoices, E-Way Bills & Multi-Phase Dispatch',
+        body: [
+          'Every government and EPC contractor consignment leaves Gopala Krishna Nursery with complete GST billing, delivery challans, active interstate e-way bills, and live WhatsApp batch inspection photos prior to truck dispatch.',
+        ],
+      },
+    ],
+    image: NURSERY_IMAGES.avenueTrees,
+    faqs: [
+      {
+        q: 'Can you hold reserved tender batches in Kadiyam while highway pits are excavated?',
+        a: 'Yes. Confirmed contract batches can be tagged and maintained in our Kadiyam fields for phased dispatch aligned with civil excavation and tanker schedules.',
+      },
+    ],
+  },
+  {
+    id: 'wholesale-nursery-reseller-stock-list-high-margin-plants',
+    title: 'Best Wholesale Plants to Stock in a Retail Nursery in India: High-Turnover SKU Guide',
+    metaTitle: 'Wholesale Nursery Reseller Stock List India | Gopala Krishna Nursery',
+    metaDescription: 'Learn which grafted fruit saplings, indoor air-purifiers, flowering shrubs, and specimen palms turn fastest for Indian retail garden centers buying wholesale from Kadiyam.',
+    slug: 'wholesale-nursery-reseller-stock-list-high-margin-plants',
+    targetKeyword: 'wholesale plants for retail nurseries reseller stock list India',
+    category: 'Wholesale Suppliers India',
+    readTime: '7 min read',
+    publishedDate: '2026-12-22',
+    author: 'Gopala Krishna Nursery · Reseller Desk',
+    excerpt: 'How retail garden centers and regional nursery dealers across India structure balanced, fast-selling consolidated Kadiyam truckloads for higher retail turnover.',
+    toc: [
+      '1. Structuring a Balanced Retail Garden Center Inventory',
+      '2. Fast-Moving Fruit Grafts & Flowering Impulse Varieties',
+      '3. High-Margin Indoor Air-Purifying Foliage for Apartment Buyers',
+      '4. Consolidating 20–40 Varieties in One Kadiyam Truck',
+    ],
+    keyTakeaways: [
+      'Balanced retail nursery loads combine 40% flowering & patio impulse buys, 30% indoor houseplants, 20% grafted fruit trees, and 10% focal palms & topiaries.',
+      'Pre-hardened Kadiyam alluvial stock reduces retail holding mortality during display weeks.',
+    ],
+    sections: [
+      {
+        heading: '1. Structuring a Balanced Retail Garden Center Inventory',
+        body: [
+          'Retail nursery owners across Tier-1 and Tier-2 Indian cities maximize cash flow by avoiding slow dead stock and curating varieties that appeal to both apartment balconies and villa homeowners.',
+        ],
+      },
+      {
+        heading: '2. Fast-Moving Fruit Grafts & Flowering Impulse Varieties',
+        body: [
+          'Grafted Banganapalli & Amrapali Mango, Taiwan Pink Guava, Kagzi Seedless Lemon, multi-grafted Bougainvillea, Pune/Hawaiian Hibiscus, and Mogra Jasmine consistently sell out fastest across regional garden centers.',
+        ],
+      },
+      {
+        heading: '3. High-Margin Indoor Air-Purifying Foliage for Apartment Buyers',
+        body: [
+          'Urban apartment shoppers seek clean, low-maintenance indoor foliage: Snake Plant (Sansevieria), Zamioculcas (ZZ Plant), Red Lipstick Aglaonema, Peace Lily, Fiddle Leaf Fig, and Golden Areca Palm—all raised inside our 75% shade-net polyhouses.',
+        ],
+      },
+      {
+        heading: '4. Consolidating 20–40 Varieties in One Kadiyam Truck',
+        body: [
+          'Our loading supervisors pack heavy fruit bags and palms along the truck floor while cradling delicate indoor pots and flowering bushes in ventilated upper racks—giving resellers diverse inventory on a single shared freight invoice.',
+        ],
+      },
+    ],
+    image: NURSERY_IMAGES.indoorPolyhouse,
+    faqs: [
+      {
+        q: 'What is the best truck size for a medium retail nursery restock order from Kadiyam?',
+        a: 'A 14ft or 17ft Eicher multi-tier truck carrying 1,200 to 2,500 mixed potted shrubs, fruit grafts, indoor pots, and compact palms is the most popular restock unit for regional retail nurseries.',
+      },
+    ],
+  },
 ];

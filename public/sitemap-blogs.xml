@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.wholesaleplantsindia.com/blog/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.86</priority>
   </url>
@@ -455,6 +455,36 @@
     <image:image>
       <image:loc>https://www.wholesaleplantsindia.com/nursery/gallery-3.jpeg</image:loc>
       <image:title>Direct Grower Buying Matrix: Understanding Polybag Inches, Stem Height &amp; Caliper Grades</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/blog/kadiyam-wholesale-plant-price-guide-bag-sizes-moq/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/best-wholesale.jpg</image:loc>
+      <image:title>Kadiyam Wholesale Plant Price Guide: How Bag Grades, MOQs &amp; Truckloads Affect Rates</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/blog/nhai-cpwd-avenue-trees-specification-wholesale-india/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/avenue-trees.png</image:loc>
+      <image:title>NHAI, CPWD &amp; Smart City Avenue Tree Specifications for Wholesale Buyers in India</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.wholesaleplantsindia.com/blog/wholesale-nursery-reseller-stock-list-high-margin-plants/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://www.wholesaleplantsindia.com/nursery/indoor-plants.png</image:loc>
+      <image:title>Best Wholesale Plants to Stock in a Retail Nursery in India: High-Turnover SKU Guide</image:title>
     </image:image>
   </url>
 </urlset>

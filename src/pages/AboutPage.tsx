@@ -2,7 +2,7 @@ import React from 'react';
 import { SeoHead } from '../components/common/SeoHead';
 import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { NURSERY_CONTACT, NURSERY_TEAM } from '../data/nurseryData';
-import { SafeImage } from '../components/common/SafeImage';
+import { SafeImage, PictureImg } from '../components/common/SafeImage';
 import { SITE_URL, toAbsoluteUrl } from '../seo/seoConfig';
 import { 
   Award, 
@@ -70,9 +70,11 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#E1E5DC] shadow-lg aspect-[16/10] relative group bg-[#0A1F18]">
-              <img
+              <PictureImg
                 src="/team/aboutimg1.jpeg"
                 alt="Gopala Krishna Nursery farm fields in Kadiyam"
+                width={1600}
+                height={720}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
                 onError={(e) => {
@@ -136,7 +138,7 @@ export const AboutPage: React.FC<{ onOpenQuoteModal: () => void }> = ({ onOpenQu
               >
                 {/* Photo Portrait Container */}
                 <div className="relative aspect-[3/4] bg-[#06140F] overflow-hidden">
-                  <img
+                  <PictureImg
                     src={member.image}
                     alt={`${member.name} — ${member.role} at Gopala Krishna Nursery Kadiyam`}
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"

@@ -100,12 +100,14 @@ export const PlantSearchModal: React.FC<PlantSearchModalProps> = ({ isOpen, onCl
               </div>
               <div className="flex flex-wrap gap-2">
                 {[
+                  { label: 'Wholesale Price & Rate Guide', url: '/wholesale-price-list/' },
+                  { label: 'Wholesale Nursery India', url: '/wholesale-plant-nursery-india/' },
+                  { label: 'Kadiyam Wholesale Plants', url: '/kadiyam-wholesale-plants/' },
                   { label: 'Fruit Plants', url: '/wholesale-fruit-plants/' },
                   { label: 'Avenue Trees', url: '/wholesale-avenue-trees/' },
                   { label: 'Royal Palms', url: '/wholesale-palm-plants/' },
                   { label: 'Flowering Shrubs', url: '/wholesale-flowering-plants/' },
-                  { label: 'Bougainvillea', url: '/wholesale-flowering-plants/' },
-                  { label: 'Banganapalli Mango', url: '/wholesale-fruit-plants/' },
+                  { label: 'Banganapalli Mango', url: '/plants/banganapalli-mango/' },
                   { label: 'Bamboo Plants', url: '/wholesale-bamboo-plants/' },
                   { label: 'Hyderabad Supply', url: '/wholesale-plants-india/telangana/hyderabad/' },
                   { label: 'Bengaluru Supply', url: '/wholesale-plants-india/karnataka/bengaluru/' },

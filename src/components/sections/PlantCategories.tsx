@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../context/RouterContext';
 import { NURSERY_IMAGES } from '../../data/nurseryImages';
+import { PictureImg } from '../common/SafeImage';
 
 interface CollectionTile {
   title: string;
@@ -154,7 +155,7 @@ export const PlantCategories: React.FC = () => {
                 href={tile.href}
                 className="group plant-card-lift relative overflow-hidden rounded-2xl bg-[#122B22] block w-full h-full"
               >
-                <img
+                <PictureImg
                   src={tile.image}
                   alt={`${tile.title} — ${tile.subtitle} at Gopala Krishna Nursery Kadiyam`}
                   loading="lazy"
@@ -201,7 +202,7 @@ export const PlantCategories: React.FC = () => {
                 href={tile.href}
                 className="group plant-card-lift relative overflow-hidden rounded-xl bg-[#122B22] aspect-[4/3] block"
               >
-                <img
+                <PictureImg
                   src={tile.image}
                   alt={`${tile.title} — ${tile.subtitle} at Gopala Krishna Nursery Kadiyam`}
                   loading="lazy"
