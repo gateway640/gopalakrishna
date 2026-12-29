@@ -619,13 +619,28 @@ export const PanIndiaSupply: React.FC = () => {
               </div>
             </div>
 
-            {/* Direct City Hub Internal Links for Crawlability & Fast Discovery */}
+            {/* Direct Flagship City Hub Internal Links (full 53 cities directory lives on /locations/ & Footer) */}
             <div className="pt-1">
               <div className="text-xs font-semibold uppercase tracking-wider text-[#515E55] mb-2.5">
-                Direct Nursery &amp; Garden Plant Delivery Pages:
+                Priority Regional Nursery &amp; Wholesale Delivery Hubs:
               </div>
               <div className="flex flex-wrap gap-2">
-                {CITY_LOCATIONS.map((cityItem) => (
+                {CITY_LOCATIONS.filter((c) =>
+                  [
+                    'visakhapatnam',
+                    'srikakulam',
+                    'vizianagaram',
+                    'kakinada',
+                    'rajahmundry',
+                    'vijayawada',
+                    'hyderabad',
+                    'bengaluru',
+                    'chennai',
+                    'mumbai',
+                    'pune',
+                    'bhubaneswar',
+                  ].includes(c.slug)
+                ).map((cityItem) => (
                   <Link
                     key={cityItem.slug}
                     href={cityItem.path}
@@ -638,6 +653,13 @@ export const PanIndiaSupply: React.FC = () => {
                     {cityItem.city === 'Visakhapatnam' ? 'Visakhapatnam (Vizag)' : cityItem.city}
                   </Link>
                 ))}
+                <Link
+                  href="/locations/"
+                  className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F2EEE4] text-[#122B22] border border-[#DFC07A] hover:bg-[#E7E0CF] transition-colors inline-flex items-center gap-1"
+                >
+                  <span>All {CITY_LOCATIONS.length} Cities &amp; 18 States</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
               </div>
             </div>
           </div>

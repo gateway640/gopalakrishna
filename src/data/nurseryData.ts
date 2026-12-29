@@ -71,6 +71,8 @@ export const NURSERY_CONTACT = {
     linkedin: 'https://www.linkedin.com/in/kadiyam-nursery-india-9b1913417/',
     x: 'https://x.com/GopalaKrlsri',
     pinterest: 'https://in.pinterest.com/gopalakrishnanursery/_profile/',
+    // Populate with verified official @handle URL to activate the live YouTube button
+    youtube: '',
   },
 };
 

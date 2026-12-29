@@ -63,6 +63,7 @@ export const buildOrganizationSchema = (): Record<string, any> => {
     NURSERY_CONTACT.social.linkedin,
     NURSERY_CONTACT.social.x,
     NURSERY_CONTACT.social.pinterest,
+    NURSERY_CONTACT.social.youtube,
   ].filter(Boolean);
 
   return {

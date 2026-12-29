@@ -10,6 +10,7 @@ import {
   resolveRegionalCityDisplay,
 } from '../data/regionalMatrixData';
 import { CITY_LOCATIONS, NURSERY_CONTACT, PLANT_SPECIES } from '../data/nurseryData';
+import { CONTAINER_BAG_SPECS } from '../data/wholesaleCatalogData';
 import { SITE_URL, toCanonicalUrl } from '../seo/seoConfig';
 import {
   MapPin,
@@ -21,6 +22,7 @@ import {
   MessageCircle,
   Phone,
   Sprout,
+  FileSpreadsheet,
 } from 'lucide-react';
 
 interface RegionalSupplyPageProps {
@@ -57,7 +59,10 @@ export const RegionalSupplyPage: React.FC<RegionalSupplyPageProps> = ({
     ) && c.slug !== cityData.slug
   );
 
-  const seoTitle = `${category.titlePrefix} in ${cityLabel} | Gopala Krishna Nursery Kadiyam`;
+  const seoTitle =
+    category.matrixSlug === 'home-garden-plants'
+      ? `Home & Garden Plants in ${cityLabel} (Wholesale & Retail) | Kadiyam`
+      : `Wholesale ${category.titlePrefix} in ${cityLabel} | Gopala Krishna Nursery`;
   const seoDesc = `Order fresh Kadiyam ${category.titlePrefix.toLowerCase()} in ${cityLabel}, ${cityData.state}: ${category.varieties
     .slice(0, 4)
     .join(', ')}. ${cityData.transitTime} from Gopala Krishna Nursery.`;
@@ -247,6 +252,29 @@ export const RegionalSupplyPage: React.FC<RegionalSupplyPageProps> = ({
                 <Phone className="w-3.5 h-3.5" />
                 <span>{activePhone}</span>
               </a>
+            </div>
+
+            <div className="p-5 rounded-xl bg-[#FAF8F4] border border-[#E3DFD4] space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#1E4E3B]">
+                  Standard Wholesale Bag &amp; Freight Grades
+                </div>
+                <Link
+                  href="/wholesale-price-list/"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#B86B45] hover:underline"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5" />
+                  <span>Full Size &amp; Truckload Calculator</span>
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px]">
+                {CONTAINER_BAG_SPECS.slice(1, 4).map((spec) => (
+                  <div key={spec.grade} className="p-2.5 rounded-lg bg-white border border-[#E3DFD4]">
+                    <div className="font-semibold text-[#122B22]">{spec.grade}</div>
+                    <div className="text-[#515E55] mt-0.5">{spec.truck17ftCapacity} / 17ft</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
