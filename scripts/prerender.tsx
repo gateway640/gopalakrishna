@@ -56,6 +56,30 @@ const stripManagedHeadTags = (headHtml: string): string => {
     .replace(/<script[^>]+id="dynamic-jsonld-schema"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
 };
 
+const extractPriorityTopHeadTags = (headHtml: string): { topTags: string; remainingHead: string } => {
+  const priorityChunks: string[] = [];
+  let remaining = headHtml;
+
+  const pull = (pattern: RegExp) => {
+    const match = remaining.match(pattern);
+    if (match) {
+      priorityChunks.push(match[0].trim());
+      remaining = remaining.replace(pattern, '');
+    }
+  };
+
+  pull(/<meta[^>]+charset=[^>]*\/?>/i);
+  pull(/<meta[^>]+name="viewport"[^>]*\/?>/i);
+  pull(
+    /(?:<!--\s*Google Tag Manager\s*-->\s*)?<script[^>]+googletagmanager\.com\/gtm\.js[^>]*><\/script>\s*(?:<script>[\s\S]*?dataLayer[\s\S]*?<\/script>)?/i
+  );
+
+  return {
+    topTags: priorityChunks.join('\n    '),
+    remainingHead: remaining,
+  };
+};
+
 const buildManagedHeadTags = (meta: ResolvedSeoMeta, isHome: boolean): string => {
   const tags: string[] = [
     `<title>${escapeHtmlAttr(meta.title)}</title>`,
@@ -129,8 +153,9 @@ const renderRouteHtml = (template: string, routePath: string): { html: string; m
   }
 
   const cleanedHead = stripManagedHeadTags(headMatch[1]);
+  const { topTags, remainingHead } = extractPriorityTopHeadTags(cleanedHead);
   const injectedHeadTags = buildManagedHeadTags(collectedMeta, routePath === '/');
-  const nextHead = `<head>\n    ${injectedHeadTags}\n    ${cleanedHead.trim()}\n  </head>`;
+  const nextHead = `<head>\n    ${topTags}\n    ${injectedHeadTags}\n    ${remainingHead.trim()}\n  </head>`;
 
   let html = template.replace(/<head>[\s\S]*?<\/head>/i, () => nextHead);
   const rootPattern = /<div id="root">\s*<\/div>/i;
